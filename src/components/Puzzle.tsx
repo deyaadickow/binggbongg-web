@@ -72,18 +72,19 @@ export function PuzzlePieceArt({ size = 72, color = "gold", mark = "?" }: { size
 }
 
 /** The item's picture: the photo (thumb or full), else its emoji. */
-export function PuzzleItemPicture({ item, size = 56, full = false, dim = false }: { item: PzItem; size?: number; full?: boolean; dim?: boolean }) {
+/** Always full colour, never dimmed (Steve 11-28: "the image will still look its best"); the 512 px picture is offered for sharp high-density screens. */
+export function PuzzleItemPicture({ item, size = 56, full = false }: { item: PzItem; size?: number; full?: boolean }) {
   const [broken, setBroken] = useState(false);
   const raw = full ? item.image ?? item.thumb : item.thumb ?? item.image;
   const src = raw ? mediaUrl(raw) : null;
+  const big = !full && item.image && item.thumb && item.image !== item.thumb ? mediaUrl(item.image) : null;
   return (
     <span style={{
       width: size, height: size, flex: "none", borderRadius: Math.round(size * 0.18), background: "#fff",
       display: "inline-flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
-      filter: dim ? "grayscale(1) opacity(.45)" : undefined,
     }}>
       {src && !broken
-        ? <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+        ? <img src={src} srcSet={big ? `${src} 256w, ${big} 512w` : undefined} sizes={big ? `${size}px` : undefined} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
         : <span style={{ fontSize: Math.round(size * 0.62), lineHeight: 1 }}>{item.emoji}</span>}
     </span>
   );
