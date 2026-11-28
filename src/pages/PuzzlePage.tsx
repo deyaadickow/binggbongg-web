@@ -211,21 +211,21 @@ function Line({ it, focus, onSend }: { it: PzItem; focus: boolean; onSend?: () =
   const spares = Math.max(0, (it.copies ?? 0) - 1);
   return (
     <div id={`pz-${it.no}`} data-testid={`pz-line-${it.no}`} style={{
-      // Steve 11-28: every row black with a thin gold border and the photo at its best; a caught row's border turns white.
+      // Steve 11-28: every row black with a thin gold border and the photo at its best; a caught row turns WHITE (gold border kept).
       display: "flex", alignItems: "center", gap: 10, padding: it.got && !focus ? "7.5px 9.5px" : "8px 10px", borderRadius: 14,
-      background: it.got ? "rgba(255,255,255,.04)" : "#000",
-      border: `${focus ? 3 : it.got ? 2 : 1.5}px solid ${it.got ? "#FFFFFF" : "#D4AF37"}`,
-      boxShadow: focus ? `0 0 16px ${it.got ? "rgba(255,255,255,.55)" : "rgba(240,196,32,.7)"}` : undefined,
+      background: it.got ? "#FFFFFF" : "#000",
+      border: `${focus ? 3 : it.got ? 2 : 1.5}px solid #D4AF37`,
+      boxShadow: focus ? "0 0 16px rgba(240,196,32,.7)" : undefined,
     }}>
-      <span style={{ width: 44, textAlign: "right", color: "#F0C420", fontWeight: 900, fontSize: 15, flex: "none" }}>#{it.no}</span>
+      <span style={{ width: 44, textAlign: "right", color: it.got ? "#111" : "#F0C420", fontWeight: 900, fontSize: 15, flex: "none" }}>#{it.no}</span>
       <PuzzleItemPicture item={it} size={56} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 15, overflow: "hidden", textOverflow: "ellipsis" }}>{it.name}</div>
+        <div style={{ color: it.got ? "#111" : "#fff", fontWeight: 800, fontSize: 15, overflow: "hidden", textOverflow: "ellipsis" }}>{it.name}</div>
         {it.got ? (
-          <div style={{ color: "#FFDD55", fontWeight: 900, fontSize: 13 }}>
+          <div style={{ color: "#8A6500", fontWeight: 900, fontSize: 13 }}>
             ✓ {t("pz_got")}
-            {spares > 0 && <span style={{ color: "#fff", fontWeight: 700 }}> · {t("pz_spares", spares)}</span>}
-            {it.from && <span style={{ color: "#ccc", fontWeight: 600 }}> · {t("pz_from", it.from)}</span>}
+            {spares > 0 && <span style={{ color: "#333", fontWeight: 700 }}> · {t("pz_spares", spares)}</span>}
+            {it.from && <span style={{ color: "#555", fontWeight: 600 }}> · {t("pz_from", it.from)}</span>}
           </div>
         ) : <div style={{ color: "#A8925A", fontSize: 12.5, fontWeight: 600 }}>{t("pz_missing")}</div>}
       </div>
