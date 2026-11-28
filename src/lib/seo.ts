@@ -12,6 +12,7 @@ const HOME_DESC = "Make friends all over the world: go live, chat in 53 language
 const PAGES: Record<string, [string, string]> = {
   // The ads' landing page (Steve, 2026-10-31). No money wording: Meta reviews this page too.
   "/ph": ["Bingg Bongg – The New Social Media App", "Go live, chat and share videos with friends all over the world. Free on Google Play and the App Store."],
+  "/agencies": ["Agency Partner Program – Bingg Bongg", "Advertising agencies: earn a 5% bonus commission on everything each member you sign up earns on Bingg Bongg, up to $1,000,000 USD in total."],
   "/features": ["Bingg Bongg Features – Every Way to Go Live, Battle and Make Friends", "Every Bingg Bongg feature in one place: going live, 20 battle modes, videos, Green Screen, face filters, translation and more."],
   "/feature-videos": ["Bingg Bongg Feature Videos – See Every Feature in 60 Seconds", "Watch a 60-second video of every Bingg Bongg feature: live streaming, battles, videos, Green Screen and more."],
   "/contests": ["Contests – Bingg Bongg", "Bingg Bongg talent contests, where members vote for their favourites."],

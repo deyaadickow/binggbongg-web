@@ -130,6 +130,33 @@ export function seoStaticContent(): Plugin {
         .replace(/<div id="root">[\s\S]*?<\/div>\s*(<script|<\/body>)/, `<div id="root"><main><h1>${esc(title)}</h1><p>${esc(desc)}</p><p><a href="${PLAY}">Get it on Google Play</a> · <a href="${APPSTORE}">Download on the App Store</a></p></main></div>\n$1`);
       fs.mkdirSync(path.join(out, "ph"), { recursive: true });
       fs.writeFileSync(path.join(out, "ph", "index.html"), html);
+
+      // Agency Partner Program (2026-11-28): /agencies gets its own head too, so the link in the agency
+      // outreach email previews with the explainer video's poster, title and offer (same folder trick).
+      {
+        const t = "Bingg Bongg – Agency Partner Program";
+        const d = "Advertising agencies: earn a 5% bonus commission on everything each member you sign up earns on Bingg Bongg — no limit per member — up to $1,000,000 USD in total. Watch the 2-minute overview.";
+        const u = `${SITE}/agencies`;
+        const img = `${SITE}/agencies/og.jpg`;
+        let ag = fs.readFileSync(home, "utf8");
+        ag = ag
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(d)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${u}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${u}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(t)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(d)}$2`)
+          .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${img}$2`)
+          .replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${esc(t)}$2`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(t)}$2`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(d)}$2`)
+          .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`)
+          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, "")
+          .replace(/<div id="root">[\s\S]*?<\/div>\s*(<script|<\/body>)/, `<div id="root"><main><h1>${esc(t)}</h1><p>${esc(d)}</p>` +
+            `<p>Bingg Bongg Inc. · a Michigan corporation (USA) · Sterling Heights, Michigan, USA · D-U-N-S® 119210588 · <a href="mailto:steve@binggbongg.com">steve@binggbongg.com</a> · www.BinggBongg.com</p></main></div>\n$1`);
+        fs.mkdirSync(path.join(out, "agencies"), { recursive: true });
+        fs.writeFileSync(path.join(out, "agencies", "index.html"), ag);
+      }
     },
   };
 }

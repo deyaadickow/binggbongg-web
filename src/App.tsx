@@ -59,6 +59,7 @@ import { MemberBadgesPage } from "./pages/MemberBadgesPage";
 import { PostAnalyticsPage } from "./pages/PostAnalyticsPage";
 import { AdAnalyticsPage } from "./pages/AdAnalyticsPage";
 import { LandingPage } from "./pages/LandingPage";
+import { AgenciesPage } from "./pages/AgenciesPage";
 import { useEffect, type ReactNode } from "react";
 import { post } from "./lib/api";
 import { pixelPageView } from "./lib/pixel";
@@ -120,7 +121,11 @@ import { BraggingRightsPage } from "./pages/BraggingRightsPage";
  *  download button (Steve, 2026-10-31). Everything else gets the normal site. */
 function LandingSwitch({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  return pathname.replace(/\/+$/, "") === "/ph" ? <LandingPage /> : <>{children}</>;
+  const p = pathname.replace(/\/+$/, "");
+  if (p === "/ph") return <LandingPage />;
+  // Agency Partner Program (2026-11-28): the page the agency outreach email links to — on its own too.
+  if (p === "/agencies") return <AgenciesPage />;
+  return <>{children}</>;
 }
 
 /** Someone arriving on the website from one of our ads (Facebook adds fbclid, TikTok ttclid; our own links add

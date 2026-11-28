@@ -9,6 +9,8 @@
 const EXACT = new Set<string>([
   // The ads' landing page (LandingSwitch in App.tsx). Meta reviews it.
   "/ph",
+  // Agency Partner Program (2026-11-28): the page the agency outreach email links to.
+  "/agencies",
   // What Bingg Bongg is: the feature directory the build-time SEO page is made from, the
   // 60-second feature videos, and the explainer. All three are in sitemap.xml.
   "/features",
