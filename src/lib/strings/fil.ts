@@ -3219,6 +3219,7 @@ export const fil = {
   pz_new_badge: "BAGONG PIRASO!",
   pz_repeat_badge: "MERON KA NA NITO",
   pz_got: "Nakuha Ko Na",
+  pz_got_this: "Nakuha Na",
   pz_missing: "Wala pa",
   pz_progress: "%1$s / %2$s ang nahanap",
   pz_left: "%1$s pa ang hahanapin",

@@ -2926,6 +2926,7 @@ export const es = {
   pz_new_badge: "¡PIEZA NUEVA!",
   pz_repeat_badge: "YA LA TIENES",
   pz_got: "Ya la tengo",
+  pz_got_this: "Ya la tengo",
   pz_missing: "Falta",
   pz_progress: "%1$s / %2$s encontradas",
   pz_left: "Faltan %1$s",

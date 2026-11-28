@@ -4009,6 +4009,7 @@ export const en = {
   pz_new_badge: "NEW PIECE!",
   pz_repeat_badge: "YOU HAVE THIS ONE",
   pz_got: "Got This One",
+  pz_got_this: "Got This",
   pz_missing: "Still missing",
   pz_progress: "%1$s / %2$s found",
   pz_left: "%1$s left to find",

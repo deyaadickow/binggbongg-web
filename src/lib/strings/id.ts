@@ -2966,6 +2966,7 @@ export const id = {
   pz_new_badge: "KEPINGAN BARU!",
   pz_repeat_badge: "SUDAH PUNYA",
   pz_got: "Sudah Dapat",
+  pz_got_this: "Sudah Dapat",
   pz_missing: "Belum ketemu",
   pz_progress: "%1$s / %2$s ditemukan",
   pz_left: "%1$s lagi yang dicari",
