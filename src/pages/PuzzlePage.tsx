@@ -222,20 +222,18 @@ function Line({ it, focus, onSend }: { it: PzItem; focus: boolean; onSend?: () =
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ color: "#fff", fontWeight: 800, fontSize: 15, overflow: "hidden", textOverflow: "ellipsis" }}>{it.name}</div>
         {it.got ? (
-          (spares > 0 || it.from) && (
-            <div style={{ color: "#C9B47A", fontSize: 12.5, fontWeight: 600 }}>
-              {[spares > 0 ? t("pz_spares", spares) : "", it.from ? t("pz_from", it.from) : ""].filter(Boolean).join(" · ")}
-            </div>
-          )
+          it.from && <div style={{ color: "#C9B47A", fontSize: 12.5, fontWeight: 600 }}>{t("pz_from", it.from)}</div>
         ) : <div style={{ color: "#A8925A", fontSize: 12.5, fontWeight: 600 }}>{t("pz_missing")}</div>}
       </div>
-      {it.got && <span data-testid="pz-got-this" style={{ color: "#E53935", fontWeight: 900, fontSize: 15, flex: "none", whiteSpace: "nowrap" }}>{t("pz_got_this")}</span>}
       {it.got && it.link && (
         <a href={it.link} target="_blank" rel="noopener noreferrer sponsored" className="btn" style={{ minHeight: 34, padding: "0 12px", fontSize: 13 }}>{t("pz_visit")}</a>
       )}
-      {spares > 0 && onSend && (
-        <button type="button" className="btn gold" onClick={onSend} style={{ minHeight: 34, padding: "0 12px", fontSize: 13 }}>🎁 {t("pz_send_btn")}</button>
-      )}
+      {/* Steve 11-28: one gold pill — "Got This", or "Send N" (N = spares) when they caught it more than once. */}
+      {it.got && (spares > 0 && onSend ? (
+        <button type="button" data-testid="pz-send-n" className="btn gold" onClick={onSend} style={{ minHeight: 34, padding: "0 14px", fontSize: 14, fontWeight: 900, flex: "none", whiteSpace: "nowrap" }}>{t("pz_send_btn")} {spares}</button>
+      ) : (
+        <span data-testid="pz-got-this" style={{ background: "#F0C420", color: "#000", borderRadius: 999, minHeight: 34, padding: "0 14px", display: "inline-flex", alignItems: "center", fontSize: 14, fontWeight: 900, flex: "none", whiteSpace: "nowrap" }}>{t("pz_got_this")}</span>
+      ))}
     </div>
   );
 }
@@ -259,6 +257,10 @@ function Leader({ l, you }: { l: PzBoard["leaders"][number]; you?: boolean }) {
 
 function SendSheet({ item, userId, onClose, onSent }: { item: PzItem; userId: number; onClose: () => void; onSent: () => void }) {
   const { t, lang } = useT();
+  // The sheet stays open after each send so every spare can go to a different friend; it closes once none are left.
+  const start = Math.max(0, (item.copies ?? 0) - 1);
+  const [left, setLeft] = useState(start);
+  const close = left < start ? onSent : onClose;   // reload the page if anything was sent
   const [q, setQ] = useState("");
   const [friends, setFriends] = useState<PzUser[] | null>(null);
   const [msg, setMsg] = useState("");
@@ -272,15 +274,20 @@ function SendSheet({ item, userId, onClose, onSent }: { item: PzItem; userId: nu
     const r = await sendPiece(userId, item.no, f.id, lang);
     setBusy(0);
     setMsg(r.message);
-    if (r.ok) window.setTimeout(onSent, 1400);
+    if (r.ok) {
+      setFriends((list) => (list ?? []).filter((x) => x.id !== f.id));
+      const l = left - 1;
+      setLeft(l);
+      if (l <= 0) window.setTimeout(onSent, 1400);
+    }
   }
   return (
-    <div role="dialog" aria-modal="true" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9002, background: "rgba(0,0,0,.7)", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+    <div role="dialog" aria-modal="true" onClick={close} style={{ position: "fixed", inset: 0, zIndex: 9002, background: "rgba(0,0,0,.7)", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 100%)", maxHeight: "80vh", overflowY: "auto", background: "#000", border: "2px solid #F0C420", borderRadius: "20px 20px 0 0", padding: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <PuzzleItemPicture item={item} size={56} />
-          <div style={{ flex: 1, color: "#FFDD55", fontWeight: 900, fontSize: 18 }}>{t("pz_send_title", item.no)}<div style={{ color: "#fff", fontSize: 14 }}>{item.name}</div></div>
-          <button className="btn" onClick={onClose}>{t("pz_close")}</button>
+          <div style={{ flex: 1, color: "#FFDD55", fontWeight: 900, fontSize: 18 }}>{t("pz_send_title", item.no)}<div style={{ color: "#fff", fontSize: 14 }}>{item.name}</div><div style={{ color: "#C9B47A", fontSize: 13, fontWeight: 700 }}>{t("pz_spares", left)}</div></div>
+          <button className="btn" onClick={close}>{t("pz_close")}</button>
         </div>
         <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("pz_search")} style={{ width: "100%", margin: "12px 0" }} />
         {msg && <div style={{ color: "#FFDD55", fontWeight: 800, marginBottom: 10 }}>{msg}</div>}
@@ -290,7 +297,7 @@ function SendSheet({ item, userId, onClose, onSent }: { item: PzItem; userId: nu
               <div key={f.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: 8, borderRadius: 12, background: "#111" }}>
                 <Avatar user={asUser(f)} />
                 <span style={{ flex: 1, color: "#fff", fontWeight: 800 }}>{displayName(asUser(f))}</span>
-                <button className="btn gold" disabled={busy > 0} onClick={() => void send(f)}>{busy === f.id ? "…" : t("pz_send_btn")}</button>
+                <button className="btn gold" disabled={busy > 0 || left <= 0} onClick={() => void send(f)}>{busy === f.id ? "…" : t("pz_send_btn")}</button>
               </div>
             ))}
           </div>
