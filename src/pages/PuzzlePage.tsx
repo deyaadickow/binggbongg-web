@@ -211,13 +211,13 @@ function Line({ it, focus, onSend }: { it: PzItem; focus: boolean; onSend?: () =
   const spares = Math.max(0, (it.copies ?? 0) - 1);
   return (
     <div id={`pz-${it.no}`} data-testid={`pz-line-${it.no}`} style={{
-      // Steve 11-28: every row black with a thin gold border and the photo at its best; a caught row turns WHITE (gold border kept).
+      // Steve 11-28: missing rows = the dark-gold row (gradient + gold border) with the photo at its best; a caught row turns WHITE (same gold border) so it pops.
       display: "flex", alignItems: "center", gap: 10, padding: it.got && !focus ? "7.5px 9.5px" : "8px 10px", borderRadius: 14,
-      background: it.got ? "#FFFFFF" : "#000",
-      border: `${focus ? 3 : it.got ? 2 : 1.5}px solid #D4AF37`,
+      background: it.got ? "#FFFFFF" : "linear-gradient(90deg, rgba(240,196,32,.28), rgba(240,196,32,.08))",
+      border: `${focus ? 3 : it.got ? 2 : 1.5}px solid #F0C420`,
       boxShadow: focus ? "0 0 16px rgba(240,196,32,.7)" : undefined,
     }}>
-      <span style={{ width: 44, textAlign: "right", color: it.got ? "#111" : "#F0C420", fontWeight: 900, fontSize: 15, flex: "none" }}>#{it.no}</span>
+      <span style={{ width: 44, textAlign: "right", color: it.got ? "#111" : "#FFDD55", fontWeight: 900, fontSize: 15, flex: "none" }}>#{it.no}</span>
       <PuzzleItemPicture item={it} size={56} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ color: it.got ? "#111" : "#fff", fontWeight: 800, fontSize: 15, overflow: "hidden", textOverflow: "ellipsis" }}>{it.name}</div>
@@ -227,7 +227,7 @@ function Line({ it, focus, onSend }: { it: PzItem; focus: boolean; onSend?: () =
             {spares > 0 && <span style={{ color: "#333", fontWeight: 700 }}> · {t("pz_spares", spares)}</span>}
             {it.from && <span style={{ color: "#555", fontWeight: 600 }}> · {t("pz_from", it.from)}</span>}
           </div>
-        ) : <div style={{ color: "#A8925A", fontSize: 12.5, fontWeight: 600 }}>{t("pz_missing")}</div>}
+        ) : <div style={{ color: "#D8C27E", fontSize: 12.5, fontWeight: 600 }}>{t("pz_missing")}</div>}
       </div>
       {it.got && it.link && (
         <a href={it.link} target="_blank" rel="noopener noreferrer sponsored" className="btn" style={{ minHeight: 34, padding: "0 12px", fontSize: 13 }}>{t("pz_visit")}</a>
