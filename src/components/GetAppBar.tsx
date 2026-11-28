@@ -14,6 +14,8 @@ export function GetAppBar() {
   // The invite page has its own store button, with the inviter's code in the link.
   // The sign-up wall has its own store badges; the bar is only for the public pages.
   if (isLoggedIn || !os || !isPublicPath(pathname) || pathname.startsWith("/invite/")) return null;
+  // The Agency Partner Program page (2026-11-28) is for agencies, not app installs: it has its own store badges.
+  if (pathname.replace(/\/+$/, "") === "/agencies") return null;
   return (
     <>
       <div className="get-app-spacer" aria-hidden="true" />
