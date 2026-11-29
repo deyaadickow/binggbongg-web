@@ -25,6 +25,9 @@ import { InviteLinkCard } from "../components/InviteLinkCard";
 import { useSpeedDatingEnabled } from "../lib/speedDating";
 import { MemberCountBox } from "../components/MemberCountBox";
 import { fetchDmSettings, setDmBlock, setDmOpen, type DmSettings } from "../lib/dm";
+import { fetchFeatureVideos, featureVideoSources } from "../lib/featureVideos";
+import { FeatureVideoPlayer, type PlayerItem } from "../components/FeatureVideoPlayer";
+import { translate } from "../lib/i18n";
 
 const SITE = "https://www.binggbongg.com";
 
@@ -108,7 +111,58 @@ export function SettingsHubPage() {
   // member's language (locale-aware, case- and accent-insensitive; a leading emoji or symbol is ignored).
   const collator = new Intl.Collator(currentLang(), { sensitivity: "base", numeric: true });
   const sortKey = (l: SideLink) => t(l.label as StringKey).replace(/^[^\p{L}\p{N}]+/u, "");
-  const featuresAZ = [...features, ...tiles].sort((a, b) => collator.compare(sortKey(a), sortKey(b)));
+  // Steve, 2026-11-29: "clean up this page [the Bingg Bongg popup], whatever features and video there is here i
+  // want them on the next page" — the popup's three links that were not Features rows yet come here too.
+  const extras = ([
+    { to: "/ads-for-referrals?video=en", label: "ic_million", icon: "💰" },
+    { to: `/country-battle?country=${encodeURIComponent("Philippines vs Indonesia")}&watch=1`, label: "ic_id_vs_ph", icon: "🇮🇩" },
+    { to: "/one-video", label: "ic_one_video", icon: "🎬" },
+  ] as SideLink[]).filter((l) => !names.has(t(l.label as StringKey)));
+  const featuresAZ = [...features, ...tiles, ...extras].sort((a, b) => collator.compare(sortKey(a), sortKey(b)));
+  // Steve, 2026-11-29: "Feature on the left and add the video for that feature on the right." Each row's
+  // video is its directory tile's (same key on the phones): by the tile's exact link, then its name, then its page.
+  const vkByHref = new Map<string, string>();
+  const vkByBase = new Map<string, string>();
+  const vkByLabel = new Map<string, string>();
+  FEATURES.flatMap((sec) => sec.features).forEach((f) => {
+    const vk = f.videoKey ?? f.nameKey;
+    const href = featureHref(f, user?.id ?? null);
+    if (href && !vkByHref.has(href)) vkByHref.set(href, vk);
+    if (href && !vkByBase.has(href.split("?")[0])) vkByBase.set(href.split("?")[0], vk);
+    vkByLabel.set(f.labelKey ?? f.nameKey, vk);
+  });
+  const EXTRA_VK: Record<string, string> = { ic_million: "fname_referral_program", ic_id_vs_ph: "fname_country_vs_country",
+    ic_one_video: "all_features_video", acb_tab: "fname_country_board", cb_title: "fname_country_board", acb_filter_vs: "fname_country_vs_country",
+    everything_bingg_bongg_does: "fname_feature_videos_page" };
+  const vkFor = (l: SideLink) => EXTRA_VK[l.label] ?? vkByHref.get(l.to) ?? vkByLabel.get(l.label) ?? vkByBase.get(l.to.split("?")[0]);
+  const { lang } = useT();
+  const [videos, setVideos] = useState<Record<string, string>>({});
+  const [playing, setPlaying] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetchFeatureVideos(lang).then((v) => { if (live) setVideos(v); });
+    return () => { live = false; };
+  }, [lang]);
+  // One feed in the list's order, so the player scrolls on to the next feature's video.
+  const feed: { key: string; item: PlayerItem }[] = [];
+  featuresAZ.forEach((l) => {
+    const vk = vkFor(l);
+    if (!vk || !videos[vk] || feed.some((x) => x.key === l.to + l.label)) return;
+    feed.push({ key: l.to + l.label, item: { url: videos[vk], title: t(l.label as StringKey), sources: featureVideoSources[vk], trackKey: vk, trackLabel: translate("en", l.label as StringKey) } });
+  });
+  const featureRow = (l: SideLink) => {
+    const at = feed.findIndex((x) => x.key === l.to + l.label);
+    return (
+      <div key={l.to + l.label} className="feat-video-row">
+        <div className="feat-video-row-link"><SideLinkItem link={l} onSignOut={signOut} big /></div>
+        {at >= 0 && (
+          <button type="button" className="feat-video-btn" onClick={() => setPlaying(at)} aria-label={`${t("video")} · ${t(l.label as StringKey)}`}>
+            ▶ {t("video")}
+          </button>
+        )}
+      </div>
+    );
+  };
   const row = (l: SideLink) => <SideLinkItem key={l.to + l.label} link={l} onSignOut={signOut} big />;
   const box2 = pick(BOX_SETTINGS);
   const box5 = pick(BOX_LAST);
@@ -138,7 +192,10 @@ export function SettingsHubPage() {
           counting." Everyone sees it; information only, so Delete Account stays the first button. */}
       <MemberCountBox />
       {boxTop.length > 0 && <SettingsBox>{boxTop.map(row)}</SettingsBox>}
-      <SettingsBox id="features" title={t("set_box_features")}>{featuresAZ.map(row)}</SettingsBox>
+      <SettingsBox id="features" title={t("set_box_features")}>{featuresAZ.map(featureRow)}</SettingsBox>
+      {playing != null && feed.length > 0 && (
+        <FeatureVideoPlayer items={feed.map((x) => x.item)} start={playing} onClose={() => setPlaying(null)} country={user?.country} />
+      )}
       {isLoggedIn && <SettingsBox title={t("set_box_switches")}><SettingsSwitches /></SettingsBox>}
       {box2.length > 0 && <SettingsBox title={t("set_box_settings")}>{box2.map(row)}</SettingsBox>}
       <SettingsBox title={t("general")}>{pick(BOX_GENERAL).map(row)}{store.map(row)}</SettingsBox>

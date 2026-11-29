@@ -7,10 +7,8 @@ import { tt, useT, type StringKey } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
 import { requireVerified } from "../lib/verifyEmail";
 import { StartPodcastLink } from "./PodcastPages";
-import { InfoBanner } from "./InformationCenterPage";
 import { SingingRecorder } from "../components/SingingRecorder";
-import { scDemo, useSingingContestEnabled } from "../lib/singingContest";
-import { partnerEntryVisible, useMyPartnership } from "../lib/partnership";
+import { scDemo } from "../lib/singingContest";
 import { SD_MODE, saveSpeedDatingBirthday, sdReasonText, useSpeedDatingEnabled } from "../lib/speedDating";
 import { SpeedDatingBirthdaySheet, SpeedDatingToggle } from "../components/SpeedDating";
 
@@ -19,36 +17,17 @@ import { SpeedDatingBirthdaySheet, SpeedDatingToggle } from "../components/Speed
  *  Information Center's gold box with a red star each side, All Country Battles included (no longer
  *  blue), plus a new "Features" box that opens Settings at its Features list. Country VS Country is back
  *  (2026-11-25, Philippines vs Indonesia only): the "Indonesia VS Philippines" box is its entry here. */
+// Steve, 2026-11-29: "This is getting too confusing, I want to clean up this page, what ever features and video
+// there is here i want the on the next page" — every feature and video link moved to Settings > Features (each row
+// with its video on the right). Only Upload Videos, Upload Photos and Go Live stay, plus one Features box to them.
 const BB_LINKS: { to: string; key: StringKey }[] = [
-  { to: "/ads-for-referrals?video=en", key: "ic_million" },
-  { to: "/country-battles", key: "acb_tab" },
-  // Steve, 2026-11-25: "Add to the BINGG BONGG popup: 'Indonesia VS Philippines' 'Battle every day at 8pm'".
-  // Steve, 2026-11-25: it opens the Philippines vs Indonesia Country VS Country battle itself (the only
-  // CvC pair for now, 8 PM Manila) — the rival card's own route: the battle page for that pair, straight
-  // into the room once it is open (?watch=1), its countdown until then. This box IS the popup's CvC entry.
-  { to: `/country-battle?country=${encodeURIComponent("Philippines vs Indonesia")}&watch=1`, key: "ic_id_vs_ph" },
   { to: "/settings#features", key: "set_box_features" },
-  { to: "/features", key: "tab_70_features" },
-  { to: "/feature-videos", key: "tab_70_videos" },
-  { to: "/one-video", key: "ic_one_video" },
 ];
 
 function BinggBonggLinks() {
   const { t } = useT();
-  const { user } = useSession();
-  // Partnership Program (Steve, 2026-11-27): "Become a Bingg Bongg Partner" (or "My Partnership" once they are
-  // in), first in the list, only while the program switch is on.
-  const partner = useMyPartnership(user?.id);
-  const inProgram = partner?.status === "approved" || partner?.status === "member" || partner?.status === "pending";
   return (
     <nav className="ic-list" style={{ marginTop: 12 }} aria-label={t("information_center")}>
-      {partnerEntryVisible(partner) && (
-        <Link to="/partnership" className="ic-btn">
-          <span className="ic-star" aria-hidden>★</span>
-          <span className="ic-label">🤝 {t(inProgram ? "pt_my_title" : "pt_become_title")}</span>
-          <span className="ic-star" aria-hidden>★</span>
-        </Link>
-      )}
       {BB_LINKS.map((it) => (
         <Link key={it.key} to={it.to} className="ic-btn">
           <span className="ic-star" aria-hidden>★</span>
@@ -65,11 +44,6 @@ function BinggBonggLinks() {
  *  sidebar's Upload Video / Upload Photos open. Same gold box with red stars as the links below. */
 function UploadButtons() {
   const { t } = useT();
-  const { user } = useSession();
-  // Same day: "We also need to add another button for Singing Contest" — by the uploads ("Info popup, by
-  // uploads"), only while the contest switch is on. It opens the contest page (go live, Bingg Bongg
-  // records), never the upload flow: contestants can't enter a ready-made video.
-  const singingOn = useSingingContestEnabled(user?.id);
   return (
     <div className="ic-list" style={{ margin: "12px 0" }}>
       <Link to="/upload" className="ic-btn">
@@ -82,13 +56,6 @@ function UploadButtons() {
         <span className="ic-label">📷 {t("upload_photos_2")}</span>
         <span className="ic-star" aria-hidden>★</span>
       </Link>
-      {singingOn && (
-        <Link to="/singing-contest" className="ic-btn">
-          <span className="ic-star" aria-hidden>★</span>
-          <span className="ic-label">🎤 {t("fname_singing_contest")}</span>
-          <span className="ic-star" aria-hidden>★</span>
-        </Link>
-      )}
     </div>
   );
 }
@@ -173,7 +140,6 @@ export function GoLivePage() {
   if (!isLoggedIn) return (
     <div className="page" style={{ maxWidth: 560 }}>
       <PageTitle>{t("go_live")}</PageTitle>
-      <InfoBanner />
       <UploadButtons />
       <Notice>{tn("sign_in_to_go_live", <Link to="/login">{t("sign_in")}</Link>)}</Notice>
       <BinggBonggLinks />
@@ -189,7 +155,7 @@ export function GoLivePage() {
           <div style={{ fontSize: 18, fontWeight: 900 }}>{t("sc_live_tag")}</div>
           <div style={{ fontSize: 14, marginTop: 4 }}>{t("sc_golive_note")}</div>
         </div>
-      ) : <><InfoBanner /><UploadButtons /></>}
+      ) : <UploadButtons />}
       <div className="card" style={{ aspectRatio: "9 / 12", background: "#000", display: "grid", placeItems: "center" }}>
         {previewError ? <p className="muted center" style={{ padding: 20 }}>{previewError}</p> : <video ref={videoRef} autoPlay muted playsInline style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
       </div>

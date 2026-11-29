@@ -2444,3 +2444,10 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .sd-toggle-text b { font-size: 16px; font-weight: 900; }
 .sd-toggle-text small { color: var(--gold); opacity: .9; font-size: 12.5px; font-weight: 700; }
 .sd-live-tag { display: inline-block; background: #000; color: var(--gold); border: 1.5px solid var(--gold); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 900; }
+
+/* Settings > Features (Steve, 2026-11-29): the feature on the left, its video on the right. */
+.feat-video-row { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 0; }
+.feat-video-row-link { flex: 1; min-width: 0; }
+.feat-video-row-link .side-link { overflow: hidden; text-overflow: ellipsis; }
+.feat-video-btn { flex: 0 0 auto; margin-bottom: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #F0C420; background: #000; color: #F0C420; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.feat-video-btn:hover { background: #F0C420; color: #000; }
