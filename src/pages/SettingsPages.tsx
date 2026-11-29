@@ -136,7 +136,7 @@ export function SettingsHubPage() {
     vkByLabel.set(f.labelKey ?? f.nameKey, vk);
   });
   const EXTRA_VK: Record<string, string> = { ic_million: "fname_referral_program", ic_id_vs_ph: "fname_country_vs_country",
-    ic_one_video: "all_features_video", acb_tab: "fname_country_board", cb_title: "fname_country_board", acb_filter_vs: "fname_country_vs_country",
+    ic_one_video: "all_features_video", acb_tab: "fname_country_board", cb_title: "fname_country_board", acb_filter_vs: "fname_country_vs_country", cb2_board: "fname_bragging_rights_board",
     everything_bingg_bongg_does: "fname_feature_videos_page" };
   const vkFor = (l: SideLink) => EXTRA_VK[l.label] ?? vkByHref.get(l.to) ?? vkByLabel.get(l.label) ?? vkByBase.get(l.to.split("?")[0]);
   const { lang } = useT();
