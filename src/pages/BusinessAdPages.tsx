@@ -133,7 +133,12 @@ function PinMap({ lat, lng, onMove, readOnly }: { lat: number; lng: number; onMo
     mk.on("dragend", () => { const p = mk.getLatLng(); onMove?.(p.lat, p.lng); });
     if (!readOnly) m.on("click", (e: L.LeafletMouseEvent) => { mk.setLatLng(e.latlng); onMove?.(e.latlng.lat, e.latlng.lng); });
     map.current = m; marker.current = mk;
-    return () => { m.remove(); map.current = null; };
+    // The box may still be laying out on the first draw: re-measure so every tile loads and the pin sits right.
+    const fix = () => { m.invalidateSize(); m.setView(mk.getLatLng(), m.getZoom()); };
+    const t1 = window.setTimeout(fix, 250), t2 = window.setTimeout(fix, 1200);
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => m.invalidateSize()) : null;
+    ro?.observe(el.current);
+    return () => { window.clearTimeout(t1); window.clearTimeout(t2); ro?.disconnect(); m.remove(); map.current = null; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!marker.current || !map.current) return;
