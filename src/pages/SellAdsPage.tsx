@@ -16,6 +16,7 @@ import { useSession } from "../lib/session";
 import { fetchAdPricingTiers, type AdPricingTier } from "../lib/videoads";
 import { PageTitle } from "../components/PageTitle";
 import { showGoldAlert } from "../components/GoldToast";
+import { MyBusinesses } from "./BusinessAdPages";
 
 type L = "en" | "tl" | "id" | "es";
 const TX: Record<L, {
@@ -198,20 +199,13 @@ export function SellAdsPage() {
         ) : <p className="muted" style={{ margin: 0 }}>{isLoggedIn ? "…" : <Link to="/login">{t.signIn}</Link>}</p>}
       </div>
 
-      {isLoggedIn && (
+      <h3 className="sa-h">{t.mineTitle}</h3>
+      {isLoggedIn ? (
         <>
-          <h3 className="sa-h">{t.mineTitle}</h3>
-          <div className="card">
-            {mine === null ? <p className="muted" style={{ padding: 14 }}>…</p> : mine.length === 0 ? <p className="muted" style={{ padding: 14 }}>{t.mineEmpty}</p> : mine.map((a, i) => (
-              <div key={i} className="row" style={{ padding: "10px 14px", borderBottom: "1px solid var(--line)" }}>
-                <b style={{ flex: 1 }}>{a.advertiser_name ?? `Ad #${a.video_ad_id ?? i + 1}`}</b>
-                <b style={{ color: "var(--gold)" }}>{money(Number(a.total) || 0)}</b>
-              </div>
-            ))}
-            <Link to="/wallet/ad-referrals" className="sa-all">{t.seeAll} →</Link>
-          </div>
+          <MyBusinesses lang={lang} />
+          {mine && mine.length > 0 && <Link to="/wallet/ad-referrals" className="sa-all">{t.seeAll} →</Link>}
         </>
-      )}
+      ) : <p className="muted"><Link to="/login">{t.signIn}</Link></p>}
 
       <h3 className="sa-h">{t.ideasTitle}</h3>
       <div className="sa-chips">{t.ideas.map((x) => <span key={x}>{x}</span>)}</div>

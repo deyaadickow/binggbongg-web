@@ -40,6 +40,8 @@ const PREFIXES = [
   // The public share pages of a member's Bingg Bongg Song and Bingg Bongg Video Ad.
   "/song/",
   "/ad/",
+  // Sell Ads in Your Town (2026-11-29): the business owner's page — watch the ad Bingg Bongg made, then sign up and run it.
+  "/business-ad/",
 ];
 
 function clean(pathname: string): string {
