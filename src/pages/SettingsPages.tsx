@@ -148,7 +148,7 @@ export function SettingsHubPage() {
     find_a_battle: "fname_find_a_battle", my_virtual_battles: "fname_virtual_battles", advertise: "fname_advertise_your_video",
     ads_you_can_print: "fname_printable_flyers", bingg_bongg_business: "fname_business_pages", bingg_bongg_shop: "fname_bingg_bongg_shop",
     to_do_list: "fname_to_do_list", go_live_on_6_platforms: "fname_go_live_on_6_platforms", upload_video: "fname_videos", tp_title: "fname_text_post",
-    ss_title: "fname_photo_slideshow", upload_photos: "fname_photos", announcements: "fname_announcements", my_virtual_battle_look: "fname_virtual_look" };
+    ss_title: "fname_photo_slideshow", upload_photos: "fname_photos", announcements: "fname_announcements", my_virtual_battle_look: "fname_virtual_look", contest_pending_requests: "fname_contest_invitations" };
   const vkFor = (l: SideLink) => EXTRA_VK[l.label] ?? vkByHref.get(l.to) ?? vkByLabel.get(l.label) ?? vkByBase.get(l.to.split("?")[0]);
   const { lang } = useT();
   const [videos, setVideos] = useState<Record<string, string>>({});
