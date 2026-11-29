@@ -3189,6 +3189,8 @@ export const fil = {
   pt_err_missing_country: "Ilagay ang bansa mo.",
   pt_err_bad_birthdate: "Ilagay ang petsa ng kapanganakan mo.",
   pt_err_too_young: "Dapat 18 taong gulang ka o higit pa para maging Bingg Bongg Partner.",
+  fname_advertising_agencies: "Mga Advertising Agency",
+  fblurb_advertising_agencies: "Kikita ang mga agency ng 5% ng kinikita ng bawat member na ma-sign up nila, hanggang $1,000,000, at may komisyon sa bawat ad na dala nila. Buong paliwanag at videos sa wika mo.",
   fname_partnership: "Bingg Bongg Partner",
   fblurb_partnership: "Ang mga creator na maraming followers ay nagla-live at nagba-battle kasama ang 1 hanggang 3 member na dala nila, at mas malaki ang kita sa bawat gift na natatanggap nila sa mga battle sa limitadong panahon. Mag-apply gamit ang social accounts mo.",
   // Bingg Bongg Speed Dating (2026-11-28).

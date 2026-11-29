@@ -3979,6 +3979,8 @@ export const en = {
   pt_err_missing_country: "Enter your country.",
   pt_err_bad_birthdate: "Enter your date of birth.",
   pt_err_too_young: "You must be 18 or older to become a Bingg Bongg Partner.",
+  fname_advertising_agencies: "Advertising Agencies",
+  fblurb_advertising_agencies: "Agencies earn 5% of what every member they sign up earns, up to $1,000,000, plus a commission on every ad they bring. Full explainer and videos in your language.",
   fname_partnership: "Bingg Bongg Partner",
   fblurb_partnership: "Creators with a big following go live and battle with 1 to 3 members they bring, and earn more from every gift they receive in battles for a limited time. Apply with your social accounts.",
   // Bingg Bongg Speed Dating (2026-11-28).

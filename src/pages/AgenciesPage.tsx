@@ -373,12 +373,45 @@ const TX = {
   },
 } as const;
 
+const ES = ["mexico", "spain", "colombia", "argentina", "peru", "venezuela", "chile", "ecuador", "guatemala", "cuba", "bolivia",
+  "dominican republic", "honduras", "paraguay", "el salvador", "nicaragua", "costa rica", "panama", "uruguay", "puerto rico", "equatorial guinea"];
+const PT = ["brazil", "brasil", "portugal", "angola", "mozambique", "cape verde", "guinea-bissau", "sao tome and principe", "timor-leste"];
+const FR = ["morocco", "tunisia", "france", "belgium", "haiti", "senegal", "ivory coast", "cote d'ivoire", "côte d'ivoire", "cameroon",
+  "mali", "burkina faso", "niger", "guinea", "benin", "togo", "gabon", "congo", "democratic republic of the congo", "madagascar", "monaco", "luxembourg"];
+const AR = ["saudi arabia", "united arab emirates", "uae", "egypt", "iraq", "jordan", "kuwait", "qatar", "bahrain", "oman", "yemen", "syria",
+  "lebanon", "palestine", "libya", "algeria", "sudan", "mauritania"];
+/** The member's country (their saved session), else the device's time zone, as an agency page language. */
+function countryLang(): Lang | null {
+  let c = "";
+  try { c = String(JSON.parse(localStorage.getItem("bb.session") || "{}")?.user?.country || "").trim().toLowerCase(); } catch { /* none */ }
+  if (c === "philippines" || c === "ph") return "tl";
+  if (c === "indonesia" || c === "id") return "id";
+  if (ES.includes(c)) return "es";
+  if (PT.includes(c)) return "pt";
+  if (FR.includes(c)) return "fr";   // Morocco and Tunisia get French (Steve's agency emails, 11-29)
+  if (AR.includes(c)) return "ar";
+  if (c) return "en";
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* old browser */ }
+  if (tz === "Asia/Manila") return "tl";
+  if (["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"].includes(tz)) return "id";
+  if (tz.startsWith("America/Sao_Paulo") || ["America/Fortaleza", "America/Recife", "America/Bahia", "America/Manaus", "America/Belem", "Europe/Lisbon"].includes(tz)) return "pt";
+  if (["Africa/Casablanca", "Africa/Tunis", "Europe/Paris", "Europe/Brussels", "Africa/Dakar", "Africa/Abidjan"].includes(tz)) return "fr";
+  if (["Asia/Riyadh", "Asia/Dubai", "Africa/Cairo", "Asia/Baghdad", "Asia/Amman", "Asia/Kuwait", "Asia/Qatar", "Asia/Bahrain", "Asia/Muscat", "Asia/Beirut", "Africa/Algiers", "Africa/Tripoli", "Africa/Khartoum"].includes(tz)) return "ar";
+  if (["America/Mexico_City", "America/Bogota", "America/Lima", "America/Argentina/Buenos_Aires", "America/Santiago", "America/Caracas", "America/Guayaquil", "America/Guatemala", "America/Havana", "America/La_Paz", "America/Santo_Domingo", "America/Tegucigalpa", "America/Asuncion", "America/El_Salvador", "America/Managua", "America/Costa_Rica", "America/Panama", "America/Montevideo", "Europe/Madrid"].includes(tz)) return "es";
+  return null;
+}
+
 function startLang(): Lang {
   try {
     const q = new URLSearchParams(window.location.search).get("lang");
     if (q === "id" || q === "en" || q === "tl" || q === "es" || q === "pt" || q === "ar" || q === "fr") return q;
     if (q === "fil") return "tl";
   } catch { /* old browser */ }
+  // Steve, 2026-11-29: "it will link them to that country's language by default" — the signed-in member's
+  // profile country first, then the device's time zone, then the browser's language.
+  const byCountry = countryLang();
+  if (byCountry) return byCountry;
   const langs = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map((l) => l.toLowerCase());
   if (langs[0]?.startsWith("fil") || langs[0]?.startsWith("tl")) return "tl";
   if (langs[0]?.startsWith("es")) return "es";

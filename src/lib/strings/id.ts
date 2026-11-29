@@ -2936,6 +2936,8 @@ export const id = {
   pt_err_missing_country: "Masukkan negaramu.",
   pt_err_bad_birthdate: "Masukkan tanggal lahirmu.",
   pt_err_too_young: "Kamu harus berusia 18 tahun atau lebih untuk menjadi Partner Bingg Bongg.",
+  fname_advertising_agencies: "Agensi Periklanan",
+  fblurb_advertising_agencies: "Agensi mendapat 5% dari penghasilan setiap member yang mereka daftarkan, hingga $1.000.000, plus komisi untuk setiap iklan yang mereka bawa. Penjelasan lengkap dan video dalam bahasamu.",
   fname_partnership: "Partner Bingg Bongg",
   fblurb_partnership: "Kreator dengan banyak pengikut live dan battle bersama 1 sampai 3 anggota yang mereka ajak, dan mendapat lebih banyak dari setiap hadiah yang mereka terima di battle untuk waktu terbatas. Daftar dengan akun media sosialmu.",
   // Bingg Bongg Speed Dating (2026-11-28).

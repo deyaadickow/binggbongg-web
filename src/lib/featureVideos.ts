@@ -8,11 +8,15 @@ import { post, mediaUrl } from "./api";
  *  English, Tagalog and Indonesia. on our Bingg Bongg Features. and will show each country with their
  *  language by default.", then "Please add the Spanish language as well." and "Also Arabic."), in the
  *  order it shows them. Names are not translated. */
-export type VideoLang = "en" | "fil" | "id" | "es" | "ar";
+export type VideoLang = "en" | "fil" | "id" | "es" | "ar" | "pt" | "fr";
 export const VIDEO_LANGS: { code: VideoLang; label: string }[] = [
   { code: "en", label: "English" }, { code: "fil", label: "Tagalog" }, { code: "id", label: "Indonesia" },
   { code: "es", label: "Español" }, { code: "ar", label: "العربية" },
+  // Portuguese + French (2026-11-29): the Advertising Agencies videos.
+  { code: "pt", label: "Português" }, { code: "fr", label: "Français" },
 ];
+const PORTUGUESE_COUNTRIES = ["brazil", "brasil", "portugal", "angola", "mozambique", "cape verde"];
+const FRENCH_COUNTRIES = ["france", "belgium", "haiti", "senegal", "ivory coast", "cote d'ivoire", "côte d'ivoire", "cameroon", "mali", "burkina faso", "niger", "benin", "togo", "gabon", "madagascar"];
 
 const SPANISH_COUNTRIES = ["mexico", "spain", "colombia", "argentina", "peru", "venezuela", "chile", "ecuador",
   "guatemala", "cuba", "bolivia", "dominican republic", "honduras", "paraguay", "el salvador", "nicaragua",
@@ -55,6 +59,8 @@ export function defaultVideoLang(country?: string | null): VideoLang {
   if (c === "indonesia" || c === "id") return "id";
   if (SPANISH_COUNTRIES.includes(c)) return "es";
   if (ARABIC_COUNTRIES.includes(c)) return "ar";
+  if (PORTUGUESE_COUNTRIES.includes(c)) return "pt";
+  if (FRENCH_COUNTRIES.includes(c)) return "fr";
   let tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* old browser */ }
   if (tz === "Asia/Manila") return "fil";
@@ -63,6 +69,8 @@ export function defaultVideoLang(country?: string | null): VideoLang {
   const langs = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map((l) => l.toLowerCase());
   if (langs[0]?.startsWith("es")) return "es";
   if (langs[0]?.startsWith("ar")) return "ar";
+  if (langs[0]?.startsWith("pt")) return "pt";
+  if (langs[0]?.startsWith("fr")) return "fr";
   return "en";
 }
 

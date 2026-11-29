@@ -2896,6 +2896,8 @@ export const es = {
   pt_err_missing_country: "Escribe tu país.",
   pt_err_bad_birthdate: "Escribe tu fecha de nacimiento.",
   pt_err_too_young: "Debes tener 18 años o más para ser Socio de Bingg Bongg.",
+  fname_advertising_agencies: "Agencias de Publicidad",
+  fblurb_advertising_agencies: "Las agencias ganan el 5% de lo que gana cada miembro que inscriben, hasta $1.000.000, más una comisión por cada anuncio que traen. Explicación completa y videos en tu idioma.",
   fname_partnership: "Socio de Bingg Bongg",
   fblurb_partnership: "Creadores con muchos seguidores transmiten en vivo y compiten con 1 a 3 miembros que traen, y ganan más con cada regalo que reciben en batallas por tiempo limitado. Solicítalo con tus redes sociales.",
   // Bingg Bongg Speed Dating (2026-11-28).

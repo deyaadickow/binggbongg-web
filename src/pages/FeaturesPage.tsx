@@ -95,6 +95,9 @@ export const FEATURES: Section[] = [
       { icon: "💸", nameKey: "fname_referral_program", blurbKey: "fblurb_referral_program", to: "/referral-program" },
       // Partnership Program (Steve, 2026-11-27). Hidden until partner_program_enabled is on.
       { icon: "🤝", nameKey: "fname_partnership", blurbKey: "fblurb_partnership", to: "/partnership", partnerOnly: true },
+      // Advertising Agencies (Steve, 2026-11-29: "Advertising Agencies -------- Videos"): the agency explainer page in the
+      // member's country language (its own picker), and the agency videos in every language.
+      { icon: "🏢", nameKey: "fname_advertising_agencies", blurbKey: "fblurb_advertising_agencies", to: "/agencies" },
       // Bingg Bongg Speed Dating (Steve, 2026-11-28): opens Go Live with Speed Dating on. Hidden until speed_dating_enabled is on.
       { icon: "💛", nameKey: "fname_speed_dating", blurbKey: "fblurb_speed_dating", to: "/go-live?speed_dating=1", speedDatingOnly: true },
       // Steve, 2026-11-23: "Remove BB Algorithm from here [the Information Center] and add it to 100+
