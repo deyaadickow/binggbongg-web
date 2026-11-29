@@ -104,7 +104,11 @@ export function SettingsHubPage() {
     .filter((f) => (!f.contestOnly || contestOn) && (!f.podcastOnly || podcastOn) && (!f.singingOnly || singingOn) && (!f.partnerOnly || partnerOn) && (!f.speedDatingOnly || speedDatingOn))
     .forEach((f) => {
       const href = featureHref(f, user?.id ?? null);
-      if (!href || !fresh(href, f.labelKey ?? f.nameKey)) return;
+      // Steve, 2026-11-29: "We should have well over a 100 features by now" — every tile is its own feature, even
+      // when several open the same page (the battle modes, the games); only the same NAME twice is one row.
+      const name = t((f.labelKey ?? f.nameKey) as StringKey);
+      if (!href || names.has(name)) return;
+      names.add(name);
       tiles.push({ to: href, label: f.labelKey ?? f.nameKey, icon: f.icon === "bingo_card" ? "🎱" : f.icon === "gold_nugget" ? "⛏️" : f.icon });
     });
   // Steve, 2026-11-28: "Please make all these features in alphabetical order." A→Z by the label as shown, in the
