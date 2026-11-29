@@ -12,6 +12,11 @@ function shouldShow(): boolean {
   if (typeof window === "undefined") return false;
   // Agency Partner Program page (2026-11-28): business visitors from an email, no panda splash.
   if (window.location.pathname.replace(/\/+$/, "") === "/agencies") return false;
+  // Steve, 2026-11-29: "Yes, skip the loading screen" — pages the phones open inside the app (Advertising Agent, Sell
+  // Ads, Advertising Agencies, ...) go straight to the page: the member already saw the app's own splash. Android's
+  // WebView says "; wv)"; iOS WKWebView has no "Safari/" in its user agent (Safari and Chrome on iPhone do).
+  const ua = navigator.userAgent;
+  if (/; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua))) return false;
   if (navigator.webdriver || /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return false;
   try {
     if (sessionStorage.getItem(KEY)) return false;
