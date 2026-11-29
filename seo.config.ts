@@ -135,7 +135,7 @@ export function seoStaticContent(): Plugin {
       // outreach email previews with the explainer video's poster, title and offer (same folder trick).
       {
         const t = "Bingg Bongg – Agency Partner Program";
-        const d = "Advertising agencies: earn a 5% bonus commission on everything each member you sign up earns on Bingg Bongg — no limit per member — up to $1,000,000 USD in total. Watch the 2-minute overview.";
+        const d = "Advertising agencies: earn a 5% bonus commission on everything each member you sign up earns on Bingg Bongg — no limit per member — up to $1,000,000 USD in total. Watch the overview video.";
         const u = `${SITE}/agencies`;
         const img = `${SITE}/agencies/og.jpg`;
         let ag = fs.readFileSync(home, "utf8");

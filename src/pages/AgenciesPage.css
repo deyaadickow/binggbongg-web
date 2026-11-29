@@ -69,3 +69,20 @@
 .ag-co b { font-size: 24px; color: var(--gold, #F0C420); }
 .ag-foot { text-align: center; padding: 26px 16px 34px; font-size: 13px; color: #8d8570; border-top: 1px solid #2d2618; }
 .ag-foot a { color: #b9ae8e; }
+/* 3 languages (11-29): let the switcher wrap on phones; influencer section */
+.ag-langs { flex-wrap: wrap; justify-content: flex-end; }
+.ag-infl .ag-lead { margin-bottom: 22px; }
+@media (max-width: 520px) { .ag-langs button { padding: 5px 9px; font-size: 12px; } }
+/* advertisers table + early-bird band (11-29) */
+.ag-adv-wrap { overflow-x: auto; margin-top: 22px; }
+.ag-adv-table { width: 100%; max-width: 760px; margin: 0 auto; border-collapse: separate; border-spacing: 0; border: 1px solid #8a6d22; border-radius: 16px; background: rgba(20, 18, 16, .85); font-variant-numeric: tabular-nums; }
+.ag-adv-table th, .ag-adv-table td { padding: 14px 18px; text-align: right; border-bottom: 1px solid #2d2618; }
+.ag-adv-table tr:last-child th, .ag-adv-table tr:last-child td { border-bottom: 0; }
+.ag-adv-table thead th { font-size: 14px; color: #cfc4a3; font-weight: 700; }
+.ag-adv-table tbody th { text-align: left; color: #f3ecd8; font-weight: 600; }
+.ag-adv-table td { color: var(--gold, #F0C420); font-size: 26px; font-weight: 800; }
+.ag-early { margin: 48px 0 0; padding: 28px 26px; border-radius: 18px; background: var(--gold, #F0C420); color: #111; text-align: center; }
+.ag-early h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #111; }
+.ag-early-big { margin: 0 0 8px; font-size: 26px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.ag-early p { margin: 0; color: #111; }
+@media (max-width: 520px) { .ag-adv-table th, .ag-adv-table td { padding: 12px 10px; } .ag-adv-table td { font-size: 20px; } .ag-early-big { font-size: 21px; } }
