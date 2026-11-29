@@ -3979,6 +3979,8 @@ export const en = {
   pt_err_missing_country: "Enter your country.",
   pt_err_bad_birthdate: "Enter your date of birth.",
   pt_err_too_young: "You must be 18 or older to become a Bingg Bongg Partner.",
+  fname_sell_ads: "Sell Ads in Your Town",
+  fblurb_sell_ads: "Sign up local businesses for a Bingg Bongg ad and earn a commission on every ad they buy. You never pay anything.",
   fname_advertising_agencies: "Advertising Agencies",
   fblurb_advertising_agencies: "Agencies earn 5% of what every member they sign up earns, up to $1,000,000, plus a commission on every ad they bring. Full explainer and videos in your language.",
   fname_partnership: "Bingg Bongg Partner",

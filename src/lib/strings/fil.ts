@@ -3189,6 +3189,8 @@ export const fil = {
   pt_err_missing_country: "Ilagay ang bansa mo.",
   pt_err_bad_birthdate: "Ilagay ang petsa ng kapanganakan mo.",
   pt_err_too_young: "Dapat 18 taong gulang ka o higit pa para maging Bingg Bongg Partner.",
+  fname_sell_ads: "Magbenta ng Ads sa Bayan Mo",
+  fblurb_sell_ads: "Mag-sign up ng mga lokal na negosyo para sa Bingg Bongg ad at kumita ng komisyon sa bawat ad na bibilhin nila. Wala kang babayaran.",
   fname_advertising_agencies: "Mga Advertising Agency",
   fblurb_advertising_agencies: "Kikita ang mga agency ng 5% ng kinikita ng bawat member na ma-sign up nila, hanggang $1,000,000, at may komisyon sa bawat ad na dala nila. Buong paliwanag at videos sa wika mo.",
   fname_partnership: "Bingg Bongg Partner",

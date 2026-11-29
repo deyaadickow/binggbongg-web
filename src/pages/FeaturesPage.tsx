@@ -98,6 +98,8 @@ export const FEATURES: Section[] = [
       // Advertising Agencies (Steve, 2026-11-29: "Advertising Agencies -------- Videos"): the agency explainer page in the
       // member's country language (its own picker), and the agency videos in every language.
       { icon: "🏢", nameKey: "fname_advertising_agencies", blurbKey: "fblurb_advertising_agencies", to: "/agencies" },
+      // Sell Ads in Your Town (Steve, 2026-11-29): members sign up local businesses and earn the ad commission.
+      { icon: "🏪", nameKey: "fname_sell_ads", blurbKey: "fblurb_sell_ads", to: "/sell-ads" },
       // Bingg Bongg Speed Dating (Steve, 2026-11-28): opens Go Live with Speed Dating on. Hidden until speed_dating_enabled is on.
       { icon: "💛", nameKey: "fname_speed_dating", blurbKey: "fblurb_speed_dating", to: "/go-live?speed_dating=1", speedDatingOnly: true },
       // Steve, 2026-11-23: "Remove BB Algorithm from here [the Information Center] and add it to 100+

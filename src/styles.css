@@ -2452,3 +2452,22 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .feat-video-btn { flex: 0 0 auto; margin-bottom: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #F0C420; background: #000; color: #F0C420; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .feat-video-btn:hover { background: #F0C420; color: #000; }
 .feat-count { margin: 0 0 10px; padding: 10px 14px; border: 1.5px solid #F0C420; border-radius: 12px; background: #000; color: #F0C420; font-weight: 800; font-size: 17px; text-align: center; }
+
+/* Sell Ads in Your Town (2026-11-29) */
+.sell-ads .sa-hero { border: 1.5px solid #F0C420; }
+.sell-ads .sa-big { font-size: 20px; font-weight: 800; color: var(--gold); text-wrap: balance; }
+.sell-ads .sa-never { margin: 8px 0 0; color: var(--text-soft); }
+.sell-ads .sa-h { color: var(--gold); margin: 18px 0 8px; font-size: 17px; }
+.sell-ads .sa-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.sell-ads .sa-steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--gold-border); border-radius: 12px; background: #0d0d0d; }
+.sell-ads .sa-n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: #F0C420; color: #000; font-weight: 900; display: grid; place-items: center; }
+.sell-ads .sa-table { display: grid; }
+.sell-ads .sa-tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: center; font-variant-numeric: tabular-nums; }
+.sell-ads .sa-th { font-size: 12px; color: var(--text-dim); border-top: 0; }
+.sell-ads .sa-tr small { display: block; font-size: 11px; color: var(--text-dim); font-weight: 400; }
+.sell-ads .sa-earn { color: #F0C420; font-weight: 900; font-size: 18px; }
+.sell-ads .sa-code { font-size: 26px; font-weight: 900; letter-spacing: .06em; color: #F0C420; text-align: center; padding: 8px; border: 1.5px dashed #F0C420; border-radius: 12px; margin-bottom: 8px; }
+.sell-ads .sa-all { display: block; padding: 12px 14px; color: var(--gold); font-weight: 700; }
+.sell-ads .sa-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sell-ads .sa-chips span { padding: 6px 12px; border: 1px solid var(--gold-border); border-radius: 999px; font-size: 13px; }
+.sell-ads .sa-rules { margin: 0; padding-left: 20px; color: var(--text-soft); display: grid; gap: 6px; }

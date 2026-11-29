@@ -56,7 +56,8 @@ export function CreateVideoAdPage() {
   const [citiesError, setCitiesError] = useState<string | null>(null);
 
   const [targets, setTargets] = useState<PendingTarget[]>([]);
-  const [referralCode, setReferralCode] = useState("");
+  // Sell Ads in Your Town (2026-11-29): the member's link (?ref=CODE) fills their code in for the business.
+  const [referralCode, setReferralCode] = useState(() => { try { return new URLSearchParams(window.location.search).get("ref") ?? ""; } catch { return ""; } });
 
   const [file, setFile] = useState<File | null>(null);
   const [duration, setDuration] = useState<number | null>(null);

@@ -2896,6 +2896,8 @@ export const es = {
   pt_err_missing_country: "Escribe tu país.",
   pt_err_bad_birthdate: "Escribe tu fecha de nacimiento.",
   pt_err_too_young: "Debes tener 18 años o más para ser Socio de Bingg Bongg.",
+  fname_sell_ads: "Vende Anuncios en tu Ciudad",
+  fblurb_sell_ads: "Inscribe negocios locales en un anuncio de Bingg Bongg y gana una comisión por cada anuncio que compren. Tú nunca pagas nada.",
   fname_advertising_agencies: "Agencias de Publicidad",
   fblurb_advertising_agencies: "Las agencias ganan el 5% de lo que gana cada miembro que inscriben, hasta $1.000.000, más una comisión por cada anuncio que traen. Explicación completa y videos en tu idioma.",
   fname_partnership: "Socio de Bingg Bongg",
