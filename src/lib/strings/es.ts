@@ -2899,6 +2899,8 @@ export const es = {
   fname_sell_ads: "Vende Anuncios en tu Ciudad",
   fblurb_sell_ads: "Inscribe negocios locales en un anuncio de Bingg Bongg y gana una comisión por cada anuncio que compren. Tú nunca pagas nada.",
   fname_advertising_agencies: "Agencias de Publicidad",
+  fname_ad_agent: "Agente de Publicidad",
+  fblurb_ad_agent: "Todo miembro puede serlo: inscribe negocios locales (hacemos su anuncio gratis), trae anunciantes y nuevos miembros, y gana de cada uno.",
   fblurb_advertising_agencies: "Las agencias ganan el 5% de lo que gana cada miembro que inscriben, hasta $1.000.000, más una comisión por cada anuncio que traen. Explicación completa y videos en tu idioma.",
   fname_partnership: "Socio de Bingg Bongg",
   fblurb_partnership: "Creadores con muchos seguidores transmiten en vivo y compiten con 1 a 3 miembros que traen, y ganan más con cada regalo que reciben en batallas por tiempo limitado. Solicítalo con tus redes sociales.",

@@ -2939,6 +2939,8 @@ export const id = {
   fname_sell_ads: "Jual Iklan di Kotamu",
   fblurb_sell_ads: "Ajak bisnis lokal beriklan di Bingg Bongg dan dapatkan komisi dari setiap iklan yang mereka beli. Kamu tidak membayar apa pun.",
   fname_advertising_agencies: "Agensi Periklanan",
+  fname_ad_agent: "Agen Iklan",
+  fblurb_ad_agent: "Setiap member bisa: daftarkan bisnis lokal (kami buatkan iklannya gratis), ajak pengiklan dan member baru, dan dapatkan dari masing-masing.",
   fblurb_advertising_agencies: "Agensi mendapat 5% dari penghasilan setiap member yang mereka daftarkan, hingga $1.000.000, plus komisi untuk setiap iklan yang mereka bawa. Penjelasan lengkap dan video dalam bahasamu.",
   fname_partnership: "Partner Bingg Bongg",
   fblurb_partnership: "Kreator dengan banyak pengikut live dan battle bersama 1 sampai 3 anggota yang mereka ajak, dan mendapat lebih banyak dari setiap hadiah yang mereka terima di battle untuk waktu terbatas. Daftar dengan akun media sosialmu.",

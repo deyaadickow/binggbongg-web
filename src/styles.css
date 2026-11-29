@@ -2497,3 +2497,16 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 @keyframes ic-blink-border { 0%, 49.9% { border-color: #F0C420; } 50%, 100% { border-color: #E53935; } }
 .ic-btn.ic-blink { border-width: 3px; animation: ic-blink-border 1s steps(1, end) infinite; }
 @media (prefers-reduced-motion: reduce) { .ic-btn.ic-blink { animation-duration: 2s; } }
+
+/* Advertising Agent (Steve, 2026-11-29). Reuses the Sell Ads look (.sa-*). */
+.aa-langs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+.aa-langs button { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold-border); background: transparent; color: var(--gold); font-weight: 700; cursor: pointer; }
+.aa-langs button.on { background: var(--gold); color: #000; }
+.aa-ways { display: grid; gap: 12px; }
+.aa-way p { margin: 8px 0 12px; line-height: 1.5; }
+.aa-way-h { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--gold); }
+.aa-icon { font-size: 24px; }
+.aa-note { font-size: 13px; color: var(--gold-bright, var(--gold)); font-weight: 700; }
+.aa-kit-row { display: grid; gap: 8px; margin-top: 14px; }
+.aa-kit-row .input { width: 100%; box-sizing: border-box; }
+.aa-kit-label { font-size: 13px; color: var(--muted, #aaa); font-weight: 700; }

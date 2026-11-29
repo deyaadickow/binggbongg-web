@@ -3982,6 +3982,8 @@ export const en = {
   fname_sell_ads: "Sell Ads in Your Town",
   fblurb_sell_ads: "Sign up local businesses for a Bingg Bongg ad and earn a commission on every ad they buy. You never pay anything.",
   fname_advertising_agencies: "Advertising Agencies",
+  fname_ad_agent: "Advertising Agent",
+  fblurb_ad_agent: "Every member can become one: sign up local businesses (we make their ad free), bring advertisers and new members, and earn from each.",
   fblurb_advertising_agencies: "Agencies earn 5% of what every member they sign up earns, up to $1,000,000, plus a commission on every ad they bring. Full explainer and videos in your language.",
   fname_partnership: "Bingg Bongg Partner",
   fblurb_partnership: "Creators with a big following go live and battle with 1 to 3 members they bring, and earn more from every gift they receive in battles for a limited time. Apply with your social accounts.",

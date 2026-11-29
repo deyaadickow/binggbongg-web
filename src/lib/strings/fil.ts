@@ -3192,6 +3192,8 @@ export const fil = {
   fname_sell_ads: "Magbenta ng Ads sa Bayan Mo",
   fblurb_sell_ads: "Mag-sign up ng mga lokal na negosyo para sa Bingg Bongg ad at kumita ng komisyon sa bawat ad na bibilhin nila. Wala kang babayaran.",
   fname_advertising_agencies: "Mga Advertising Agency",
+  fname_ad_agent: "Advertising Agent",
+  fblurb_ad_agent: "Puwede ang bawat miyembro: mag-sign up ng mga lokal na negosyo (kami ang gagawa ng ad nila nang libre), magdala ng advertiser at bagong miyembro, at kumita sa bawat isa.",
   fblurb_advertising_agencies: "Kikita ang mga agency ng 5% ng kinikita ng bawat member na ma-sign up nila, hanggang $1,000,000, at may komisyon sa bawat ad na dala nila. Buong paliwanag at videos sa wika mo.",
   fname_partnership: "Bingg Bongg Partner",
   fblurb_partnership: "Ang mga creator na maraming followers ay nagla-live at nagba-battle kasama ang 1 hanggang 3 member na dala nila, at mas malaki ang kita sa bawat gift na natatanggap nila sa mga battle sa limitadong panahon. Mag-apply gamit ang social accounts mo.",

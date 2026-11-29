@@ -98,6 +98,8 @@ export const FEATURES: Section[] = [
       // Advertising Agencies (Steve, 2026-11-29: "Advertising Agencies -------- Videos"): the agency explainer page in the
       // member's country language (its own picker), and the agency videos in every language.
       { icon: "🏢", nameKey: "fname_advertising_agencies", blurbKey: "fblurb_advertising_agencies", to: "/agencies" },
+      // Advertising Agent (Steve, 2026-11-29: "'Advertising Agent': every member can become one."), next to the other two.
+      { icon: "🧑‍💼", nameKey: "fname_ad_agent", blurbKey: "fblurb_ad_agent", to: "/ad-agent" },
       // Sell Ads in Your Town (Steve, 2026-11-29): members sign up local businesses and earn the ad commission.
       { icon: "🏪", nameKey: "fname_sell_ads", blurbKey: "fblurb_sell_ads", to: "/sell-ads" },
       // Bingg Bongg Speed Dating (Steve, 2026-11-28): opens Go Live with Speed Dating on. Hidden until speed_dating_enabled is on.

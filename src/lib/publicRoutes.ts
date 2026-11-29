@@ -13,6 +13,7 @@ const EXACT = new Set<string>([
   "/agencies",
   // Sell Ads in Your Town (2026-11-29): the phones open it in their own web view, signed out.
   "/sell-ads",
+  "/ad-agent",
   // What Bingg Bongg is: the feature directory the build-time SEO page is made from, the
   // 60-second feature videos, and the explainer. All three are in sitemap.xml.
   "/features",
