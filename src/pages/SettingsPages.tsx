@@ -192,6 +192,11 @@ export function SettingsHubPage() {
           counting." Everyone sees it; information only, so Delete Account stays the first button. */}
       <MemberCountBox />
       {boxTop.length > 0 && <SettingsBox>{boxTop.map(row)}</SettingsBox>}
+      {/* Steve, 2026-11-29: "On top you can add exactly how many features and videos Bingg Bongg has in real time."
+          Counted from this list and the server's feature videos each time the page opens. */}
+      {Object.keys(videos).length > 0 && (
+        <div className="feat-count">{featuresAZ.length.toLocaleString()} {t("set_box_features")} · {Object.keys(videos).length.toLocaleString()} {t("videos")}</div>
+      )}
       <SettingsBox id="features" title={t("set_box_features")}>{featuresAZ.map(featureRow)}</SettingsBox>
       {playing != null && feed.length > 0 && (
         <FeatureVideoPlayer items={feed.map((x) => x.item)} start={playing} onClose={() => setPlaying(null)} country={user?.country} />
