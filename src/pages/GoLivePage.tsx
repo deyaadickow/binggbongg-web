@@ -29,7 +29,7 @@ function BinggBonggLinks() {
   return (
     <nav className="ic-list" style={{ marginTop: 12 }} aria-label={t("information_center")}>
       {BB_LINKS.map((it) => (
-        <Link key={it.key} to={it.to} className="ic-btn">
+        <Link key={it.key} to={it.to} className={it.key === "set_box_features" ? "ic-btn ic-blink" : "ic-btn"}>
           <span className="ic-star" aria-hidden>★</span>
           <span className="ic-label">{t(it.key)}</span>
           <span className="ic-star" aria-hidden>★</span>
