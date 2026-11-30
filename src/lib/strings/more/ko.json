@@ -2080,5 +2080,9 @@
  "online_line_chess": "체스 할래?",
  "online_line_wordsearch": "단어 찾기 할래?",
  "online_sent": "보냄",
- "online_line_pick": "메시지 선택"
+ "online_line_pick": "메시지 선택",
+ "online_ans_accept": "수락",
+ "online_ans_decline": "거절",
+ "online_ans_not_now": "지금은 안 돼",
+ "online_ans_maybe_later": "나중에"
 }

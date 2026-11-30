@@ -2080,5 +2080,9 @@
  "online_line_chess": "Quer jogar xadrez?",
  "online_line_wordsearch": "Quer jogar caça-palavras?",
  "online_sent": "Enviado",
- "online_line_pick": "Escolha uma mensagem"
+ "online_line_pick": "Escolha uma mensagem",
+ "online_ans_accept": "Aceitar",
+ "online_ans_decline": "Recusar",
+ "online_ans_not_now": "Agora não",
+ "online_ans_maybe_later": "Talvez mais tarde"
 }

@@ -2080,5 +2080,9 @@
  "online_line_chess": "क्या आप शतरंज खेलना चाहेंगे?",
  "online_line_wordsearch": "क्या आप वर्ड सर्च खेलना चाहेंगे?",
  "online_sent": "भेज दिया",
- "online_line_pick": "संदेश चुनें"
+ "online_line_pick": "संदेश चुनें",
+ "online_ans_accept": "स्वीकार करें",
+ "online_ans_decline": "अस्वीकार करें",
+ "online_ans_not_now": "अभी नहीं",
+ "online_ans_maybe_later": "शायद बाद में"
 }

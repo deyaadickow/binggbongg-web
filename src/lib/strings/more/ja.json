@@ -2079,5 +2079,9 @@
  "online_line_chess": "チェスしない？",
  "online_line_wordsearch": "ワードサーチしない？",
  "online_sent": "送信しました",
- "online_line_pick": "メッセージを選ぶ"
+ "online_line_pick": "メッセージを選ぶ",
+ "online_ans_accept": "受ける",
+ "online_ans_decline": "断る",
+ "online_ans_not_now": "今はやめておく",
+ "online_ans_maybe_later": "また今度"
 }

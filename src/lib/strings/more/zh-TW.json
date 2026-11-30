@@ -2080,5 +2080,9 @@
  "online_line_chess": "想下西洋棋嗎？",
  "online_line_wordsearch": "想玩找單字嗎？",
  "online_sent": "已傳送",
- "online_line_pick": "選擇一則訊息"
+ "online_line_pick": "選擇一則訊息",
+ "online_ans_accept": "接受",
+ "online_ans_decline": "拒絕",
+ "online_ans_not_now": "現在不行",
+ "online_ans_maybe_later": "以後再說"
 }

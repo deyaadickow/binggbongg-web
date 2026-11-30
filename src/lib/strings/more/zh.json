@@ -2080,5 +2080,9 @@
  "online_line_chess": "想下国际象棋吗？",
  "online_line_wordsearch": "想玩找单词吗？",
  "online_sent": "已发送",
- "online_line_pick": "选择一条消息"
+ "online_line_pick": "选择一条消息",
+ "online_ans_accept": "接受",
+ "online_ans_decline": "拒绝",
+ "online_ans_not_now": "现在不行",
+ "online_ans_maybe_later": "以后再说"
 }

@@ -2080,5 +2080,9 @@
  "online_line_chess": "Tu veux jouer aux échecs ?",
  "online_line_wordsearch": "Tu veux jouer aux mots mêlés ?",
  "online_sent": "Envoyé",
- "online_line_pick": "Choisis un message"
+ "online_line_pick": "Choisis un message",
+ "online_ans_accept": "Accepter",
+ "online_ans_decline": "Refuser",
+ "online_ans_not_now": "Pas maintenant",
+ "online_ans_maybe_later": "Peut-être plus tard"
 }

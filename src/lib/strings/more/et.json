@@ -2077,5 +2077,9 @@
  "online_line_chess": "Kas tahad malet mängida?",
  "online_line_wordsearch": "Kas tahad sõnaotsingut mängida?",
  "online_sent": "Saadetud",
- "online_line_pick": "Vali sõnum"
+ "online_line_pick": "Vali sõnum",
+ "online_ans_accept": "Nõustu",
+ "online_ans_decline": "Keeldu",
+ "online_ans_not_now": "Mitte praegu",
+ "online_ans_maybe_later": "Võib-olla hiljem"
 }

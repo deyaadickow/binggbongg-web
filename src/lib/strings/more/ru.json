@@ -2079,5 +2079,9 @@
  "online_line_chess": "Хочешь сыграть в шахматы?",
  "online_line_wordsearch": "Хочешь сыграть в поиск слов?",
  "online_sent": "Отправлено",
- "online_line_pick": "Выбери сообщение"
+ "online_line_pick": "Выбери сообщение",
+ "online_ans_accept": "Принять",
+ "online_ans_decline": "Отклонить",
+ "online_ans_not_now": "Не сейчас",
+ "online_ans_maybe_later": "Может, позже"
 }

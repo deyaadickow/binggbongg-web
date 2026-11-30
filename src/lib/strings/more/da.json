@@ -2077,5 +2077,9 @@
  "online_line_chess": "Vil du spille skak?",
  "online_line_wordsearch": "Vil du spille ordjagt?",
  "online_sent": "Sendt",
- "online_line_pick": "Vælg en besked"
+ "online_line_pick": "Vælg en besked",
+ "online_ans_accept": "Accepter",
+ "online_ans_decline": "Afvis",
+ "online_ans_not_now": "Ikke nu",
+ "online_ans_maybe_later": "Måske senere"
 }

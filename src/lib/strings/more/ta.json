@@ -2080,5 +2080,9 @@
  "online_line_chess": "சதுரங்கம் விளையாடலாமா?",
  "online_line_wordsearch": "சொல் தேடல் விளையாடலாமா?",
  "online_sent": "அனுப்பப்பட்டது",
- "online_line_pick": "செய்தியைத் தேர்ந்தெடுக்கவும்"
+ "online_line_pick": "செய்தியைத் தேர்ந்தெடுக்கவும்",
+ "online_ans_accept": "ஏற்கிறேன்",
+ "online_ans_decline": "மறுக்கிறேன்",
+ "online_ans_not_now": "இப்போது இல்லை",
+ "online_ans_maybe_later": "பின்னர் பார்க்கலாம்"
 }

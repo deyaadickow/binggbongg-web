@@ -2080,5 +2080,9 @@
  "online_line_chess": "Wil je schaken?",
  "online_line_wordsearch": "Wil je woordzoeker spelen?",
  "online_sent": "Verstuurd",
- "online_line_pick": "Kies een bericht"
+ "online_line_pick": "Kies een bericht",
+ "online_ans_accept": "Accepteren",
+ "online_ans_decline": "Weigeren",
+ "online_ans_not_now": "Niet nu",
+ "online_ans_maybe_later": "Misschien later"
 }

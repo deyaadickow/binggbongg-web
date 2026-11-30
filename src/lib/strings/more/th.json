@@ -2078,5 +2078,9 @@
  "online_line_chess": "อยากเล่นหมากรุกไหม?",
  "online_line_wordsearch": "อยากเล่นหาคำศัพท์ไหม?",
  "online_sent": "ส่งแล้ว",
- "online_line_pick": "เลือกข้อความ"
+ "online_line_pick": "เลือกข้อความ",
+ "online_ans_accept": "ยอมรับ",
+ "online_ans_decline": "ปฏิเสธ",
+ "online_ans_not_now": "ไม่ใช่ตอนนี้",
+ "online_ans_maybe_later": "ไว้ทีหลัง"
 }

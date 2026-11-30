@@ -2079,5 +2079,9 @@
  "online_line_chess": "Хочеш зіграти в шахи?",
  "online_line_wordsearch": "Хочеш зіграти в пошук слів?",
  "online_sent": "Надіслано",
- "online_line_pick": "Обери повідомлення"
+ "online_line_pick": "Обери повідомлення",
+ "online_ans_accept": "Прийняти",
+ "online_ans_decline": "Відхилити",
+ "online_ans_not_now": "Не зараз",
+ "online_ans_maybe_later": "Можливо, пізніше"
 }

@@ -108,6 +108,7 @@ import { rememberAdSource } from "./lib/getApp";
 import { PageTracking } from "./components/PageTracking";
 import { SignupNudges } from "./components/SignupNudges";
 import { VerifyEmailModal } from "./components/VerifyEmailModal";
+import { OnlineLinePrompt } from "./components/OnlineLinePrompt";
 import { PodcastEpisodePage, PodcastsPage, StartPodcastPage } from "./pages/PodcastPages";
 import { PodcastPlayerProvider } from "./lib/podcastPlayer";
 import { PodcastMiniBar } from "./components/PodcastBits";
@@ -204,6 +205,7 @@ export default function App() {
         {/* Partnership Program (2026-11-27): the one-time card after a new sign-up, only while the program is on. */}
         <PartnerSignupCard />
         <VerifyEmailModal />
+        <OnlineLinePrompt />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/exciting-news" element={<ExcitingNewsPage />} />

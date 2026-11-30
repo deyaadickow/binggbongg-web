@@ -2080,5 +2080,9 @@
  "online_line_chess": "ਸ਼ਤਰੰਜ ਖੇਡਣੀ ਹੈ?",
  "online_line_wordsearch": "ਸ਼ਬਦ ਖੋਜ ਖੇਡਣੀ ਹੈ?",
  "online_sent": "ਭੇਜਿਆ ਗਿਆ",
- "online_line_pick": "ਸੁਨੇਹਾ ਚੁਣੋ"
+ "online_line_pick": "ਸੁਨੇਹਾ ਚੁਣੋ",
+ "online_ans_accept": "ਸਵੀਕਾਰ ਕਰੋ",
+ "online_ans_decline": "ਇਨਕਾਰ ਕਰੋ",
+ "online_ans_not_now": "ਹੁਣ ਨਹੀਂ",
+ "online_ans_maybe_later": "ਸ਼ਾਇਦ ਬਾਅਦ ਵਿੱਚ"
 }

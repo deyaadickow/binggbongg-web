@@ -2080,5 +2080,9 @@
  "online_line_chess": "کیا آپ شطرنج کھیلنا چاہیں گے؟",
  "online_line_wordsearch": "کیا آپ لفظ تلاش کھیلنا چاہیں گے؟",
  "online_sent": "بھیج دیا گیا",
- "online_line_pick": "پیغام منتخب کریں"
+ "online_line_pick": "پیغام منتخب کریں",
+ "online_ans_accept": "قبول کریں",
+ "online_ans_decline": "انکار کریں",
+ "online_ans_not_now": "ابھی نہیں",
+ "online_ans_maybe_later": "شاید بعد میں"
 }

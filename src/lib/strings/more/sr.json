@@ -2080,5 +2080,9 @@
  "online_line_chess": "Хоћеш да играмо шах?",
  "online_line_wordsearch": "Хоћеш да играмо осмосмерку?",
  "online_sent": "Послато",
- "online_line_pick": "Изабери поруку"
+ "online_line_pick": "Изабери поруку",
+ "online_ans_accept": "Прихвати",
+ "online_ans_decline": "Одбиј",
+ "online_ans_not_now": "Не сада",
+ "online_ans_maybe_later": "Можда касније"
 }

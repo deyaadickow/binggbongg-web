@@ -2079,5 +2079,9 @@
  "online_line_chess": "দাবা খেলবে?",
  "online_line_wordsearch": "শব্দ খোঁজা খেলবে?",
  "online_sent": "পাঠানো হয়েছে",
- "online_line_pick": "একটি বার্তা বেছে নিন"
+ "online_line_pick": "একটি বার্তা বেছে নিন",
+ "online_ans_accept": "গ্রহণ",
+ "online_ans_decline": "প্রত্যাখ্যান",
+ "online_ans_not_now": "এখন না",
+ "online_ans_maybe_later": "হয়তো পরে"
 }

@@ -2078,5 +2078,9 @@
  "online_line_chess": "Wil jy skaak speel?",
  "online_line_wordsearch": "Wil jy woordsoek speel?",
  "online_sent": "Gestuur",
- "online_line_pick": "Kies 'n boodskap"
+ "online_line_pick": "Kies 'n boodskap",
+ "online_ans_accept": "Aanvaar",
+ "online_ans_decline": "Weier",
+ "online_ans_not_now": "Nie nou nie",
+ "online_ans_maybe_later": "Miskien later"
 }

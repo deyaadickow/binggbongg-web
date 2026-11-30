@@ -2451,5 +2451,9 @@
  "online_line_chess": "هل تريد أن تلعب الشطرنج؟",
  "online_line_wordsearch": "هل تريد أن تلعب البحث عن الكلمات؟",
  "online_sent": "تم الإرسال",
- "online_line_pick": "اختر رسالة"
+ "online_line_pick": "اختر رسالة",
+ "online_ans_accept": "قبول",
+ "online_ans_decline": "رفض",
+ "online_ans_not_now": "ليس الآن",
+ "online_ans_maybe_later": "ربما لاحقًا"
 }

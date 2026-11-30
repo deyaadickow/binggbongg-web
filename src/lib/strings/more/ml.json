@@ -2075,5 +2075,9 @@
  "online_line_chess": "ചെസ്സ് കളിക്കണോ?",
  "online_line_wordsearch": "വാക്ക് തിരയൽ കളിക്കണോ?",
  "online_sent": "അയച്ചു",
- "online_line_pick": "സന്ദേശം തിരഞ്ഞെടുക്കുക"
+ "online_line_pick": "സന്ദേശം തിരഞ്ഞെടുക്കുക",
+ "online_ans_accept": "സ്വീകരിക്കുക",
+ "online_ans_decline": "നിരസിക്കുക",
+ "online_ans_not_now": "ഇപ്പോൾ വേണ്ട",
+ "online_ans_maybe_later": "പിന്നീട് ആകാം"
 }

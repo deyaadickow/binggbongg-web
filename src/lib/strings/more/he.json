@@ -2076,5 +2076,9 @@
  "online_line_chess": "רוצה לשחק שחמט?",
  "online_line_wordsearch": "רוצה לשחק תפזורת?",
  "online_sent": "נשלח",
- "online_line_pick": "בחר הודעה"
+ "online_line_pick": "בחר הודעה",
+ "online_ans_accept": "אשר",
+ "online_ans_decline": "דחה",
+ "online_ans_not_now": "לא עכשיו",
+ "online_ans_maybe_later": "אולי אחר כך"
 }

@@ -2080,5 +2080,9 @@
  "online_line_chess": "Искаш ли да играем шах?",
  "online_line_wordsearch": "Искаш ли да играем търсене на думи?",
  "online_sent": "Изпратено",
- "online_line_pick": "Избери съобщение"
+ "online_line_pick": "Избери съобщение",
+ "online_ans_accept": "Приеми",
+ "online_ans_decline": "Откажи",
+ "online_ans_not_now": "Не сега",
+ "online_ans_maybe_later": "Може би по-късно"
 }

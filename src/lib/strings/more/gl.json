@@ -2076,5 +2076,9 @@
  "online_line_chess": "Queres xogar ao xadrez?",
  "online_line_wordsearch": "Queres xogar a sopa de letras?",
  "online_sent": "Enviado",
- "online_line_pick": "Escolle unha mensaxe"
+ "online_line_pick": "Escolle unha mensaxe",
+ "online_ans_accept": "Aceptar",
+ "online_ans_decline": "Rexeitar",
+ "online_ans_not_now": "Agora non",
+ "online_ans_maybe_later": "Quizais máis tarde"
 }

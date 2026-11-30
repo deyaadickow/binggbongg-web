@@ -2643,3 +2643,14 @@ button.ic-btn { font-family: inherit; cursor: pointer; }
 .online-row { position: relative; overflow: visible; }
 .online-row.open { z-index: 40; }
 .online-drop-wrap { position: relative; width: 100%; }
+/* Online Now answer card (Steve, 2026-11-30: Accept / Decline / Not Now / Maybe Later). */
+.ol-prompt-back { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.72); display: grid; place-items: center; padding: 16px; }
+.ol-prompt { width: min(100%, 380px); background: #000; border: 2px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 14px; box-shadow: 0 0 28px rgba(234,190,60,.25); }
+.ol-prompt-who { display: flex; align-items: center; gap: 12px; }
+.ol-prompt-name { color: var(--gold); font-weight: 800; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-prompt-user { color: var(--gold); opacity: .7; font-size: 13px; }
+.ol-prompt-line { color: #fff; font-size: 19px; font-weight: 700; text-align: center; text-wrap: balance; }
+.ol-prompt-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ol-prompt-btn { padding: 11px 8px; border-radius: 12px; border: 2px solid var(--gold); background: #000; color: var(--gold); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.ol-prompt-btn.main { background: var(--gold); color: #000; }
+.ol-prompt-btn:disabled { opacity: .6; }

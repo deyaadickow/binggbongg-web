@@ -2079,5 +2079,9 @@
  "online_line_chess": "Chceš si zahrát šachy?",
  "online_line_wordsearch": "Chceš si zahrát osmisměrku?",
  "online_sent": "Odesláno",
- "online_line_pick": "Vyber zprávu"
+ "online_line_pick": "Vyber zprávu",
+ "online_ans_accept": "Přijmout",
+ "online_ans_decline": "Odmítnout",
+ "online_ans_not_now": "Teď ne",
+ "online_ans_maybe_later": "Možná později"
 }

@@ -2083,5 +2083,9 @@
  "online_line_chess": "Möchtest du Schach spielen?",
  "online_line_wordsearch": "Möchtest du Wortsuche spielen?",
  "online_sent": "Gesendet",
- "online_line_pick": "Nachricht wählen"
+ "online_line_pick": "Nachricht wählen",
+ "online_ans_accept": "Annehmen",
+ "online_ans_decline": "Ablehnen",
+ "online_ans_not_now": "Nicht jetzt",
+ "online_ans_maybe_later": "Vielleicht später"
 }

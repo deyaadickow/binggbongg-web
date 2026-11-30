@@ -2080,5 +2080,9 @@
  "online_line_chess": "Satranç oynamak ister misin?",
  "online_line_wordsearch": "Kelime avı oynamak ister misin?",
  "online_sent": "Gönderildi",
- "online_line_pick": "Bir mesaj seç"
+ "online_line_pick": "Bir mesaj seç",
+ "online_ans_accept": "Kabul et",
+ "online_ans_decline": "Reddet",
+ "online_ans_not_now": "Şimdi değil",
+ "online_ans_maybe_later": "Belki sonra"
 }

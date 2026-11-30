@@ -2080,5 +2080,9 @@
  "online_line_chess": "Nak main catur?",
  "online_line_wordsearch": "Nak main cari kata?",
  "online_sent": "Dihantar",
- "online_line_pick": "Pilih mesej"
+ "online_line_pick": "Pilih mesej",
+ "online_ans_accept": "Terima",
+ "online_ans_decline": "Tolak",
+ "online_ans_not_now": "Bukan sekarang",
+ "online_ans_maybe_later": "Mungkin nanti"
 }

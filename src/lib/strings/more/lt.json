@@ -2077,5 +2077,9 @@
  "online_line_chess": "Nori pažaisti šachmatais?",
  "online_line_wordsearch": "Nori pažaisti žodžių paiešką?",
  "online_sent": "Išsiųsta",
- "online_line_pick": "Pasirink žinutę"
+ "online_line_pick": "Pasirink žinutę",
+ "online_ans_accept": "Priimti",
+ "online_ans_decline": "Atmesti",
+ "online_ans_not_now": "Ne dabar",
+ "online_ans_maybe_later": "Gal vėliau"
 }

@@ -2071,5 +2071,9 @@
  "online_line_chess": "Haluatko pelata shakkia?",
  "online_line_wordsearch": "Haluatko pelata sanaristikkoa?",
  "online_sent": "Lähetetty",
- "online_line_pick": "Valitse viesti"
+ "online_line_pick": "Valitse viesti",
+ "online_ans_accept": "Hyväksy",
+ "online_ans_decline": "Hylkää",
+ "online_ans_not_now": "Ei nyt",
+ "online_ans_maybe_later": "Ehkä myöhemmin"
 }

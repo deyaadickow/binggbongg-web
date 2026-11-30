@@ -2076,5 +2076,9 @@
  "online_line_chess": "Gribi uzspēlēt šahu?",
  "online_line_wordsearch": "Gribi spēlēt vārdu meklēšanu?",
  "online_sent": "Nosūtīts",
- "online_line_pick": "Izvēlies ziņu"
+ "online_line_pick": "Izvēlies ziņu",
+ "online_ans_accept": "Pieņemt",
+ "online_ans_decline": "Noraidīt",
+ "online_ans_not_now": "Ne tagad",
+ "online_ans_maybe_later": "Varbūt vēlāk"
 }

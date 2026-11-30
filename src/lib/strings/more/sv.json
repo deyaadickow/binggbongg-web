@@ -2078,5 +2078,9 @@
  "online_line_chess": "Vill du spela schack?",
  "online_line_wordsearch": "Vill du spela ordletning?",
  "online_sent": "Skickat",
- "online_line_pick": "Välj ett meddelande"
+ "online_line_pick": "Välj ett meddelande",
+ "online_ans_accept": "Acceptera",
+ "online_ans_decline": "Avböj",
+ "online_ans_not_now": "Inte nu",
+ "online_ans_maybe_later": "Kanske senare"
 }

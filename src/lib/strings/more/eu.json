@@ -2080,5 +2080,9 @@
  "online_line_chess": "Xakean jokatu nahi duzu?",
  "online_line_wordsearch": "Hitz-zopan jokatu nahi duzu?",
  "online_sent": "Bidalita",
- "online_line_pick": "Aukeratu mezu bat"
+ "online_line_pick": "Aukeratu mezu bat",
+ "online_ans_accept": "Onartu",
+ "online_ans_decline": "Ukatu",
+ "online_ans_not_now": "Orain ez",
+ "online_ans_maybe_later": "Agian geroago"
 }

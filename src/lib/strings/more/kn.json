@@ -2078,5 +2078,9 @@
  "online_line_chess": "ಚೆಸ್ ಆಡೋಣವಾ?",
  "online_line_wordsearch": "ಪದ ಹುಡುಕಾಟ ಆಡೋಣವಾ?",
  "online_sent": "ಕಳುಹಿಸಲಾಗಿದೆ",
- "online_line_pick": "ಸಂದೇಶ ಆಯ್ಕೆಮಾಡಿ"
+ "online_line_pick": "ಸಂದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+ "online_ans_accept": "ಸ್ವೀಕರಿಸಿ",
+ "online_ans_decline": "ನಿರಾಕರಿಸಿ",
+ "online_ans_not_now": "ಈಗ ಬೇಡ",
+ "online_ans_maybe_later": "ಬಹುಶಃ ನಂತರ"
 }

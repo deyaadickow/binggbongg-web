@@ -2080,5 +2080,9 @@
  "online_line_chess": "చెస్ ఆడదామా?",
  "online_line_wordsearch": "పద శోధన ఆడదామా?",
  "online_sent": "పంపబడింది",
- "online_line_pick": "సందేశం ఎంచుకోండి"
+ "online_line_pick": "సందేశం ఎంచుకోండి",
+ "online_ans_accept": "అంగీకరించు",
+ "online_ans_decline": "తిరస్కరించు",
+ "online_ans_not_now": "ఇప్పుడు కాదు",
+ "online_ans_maybe_later": "తర్వాత చూద్దాం"
 }

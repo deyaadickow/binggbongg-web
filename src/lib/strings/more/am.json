@@ -2080,5 +2080,9 @@
  "online_line_chess": "ቼዝ መጫወት ትፈልጋለህ?",
  "online_line_wordsearch": "የቃል ፍለጋ መጫወት ትፈልጋለህ?",
  "online_sent": "ተልኳል",
- "online_line_pick": "መልእክት ይምረጡ"
+ "online_line_pick": "መልእክት ይምረጡ",
+ "online_ans_accept": "ተቀበል",
+ "online_ans_decline": "አትቀበል",
+ "online_ans_not_now": "አሁን አይደለም",
+ "online_ans_maybe_later": "ምናልባት በኋላ"
 }

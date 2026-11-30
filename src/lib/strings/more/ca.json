@@ -2079,5 +2079,9 @@
  "online_line_chess": "Vols jugar a escacs?",
  "online_line_wordsearch": "Vols jugar a sopa de lletres?",
  "online_sent": "Enviat",
- "online_line_pick": "Tria un missatge"
+ "online_line_pick": "Tria un missatge",
+ "online_ans_accept": "Accepta",
+ "online_ans_decline": "Rebutja",
+ "online_ans_not_now": "Ara no",
+ "online_ans_maybe_later": "Potser més tard"
 }

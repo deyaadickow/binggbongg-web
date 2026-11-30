@@ -2077,5 +2077,9 @@
  "online_line_chess": "Viltu tefla skák?",
  "online_line_wordsearch": "Viltu spila orðaleit?",
  "online_sent": "Sent",
- "online_line_pick": "Veldu skilaboð"
+ "online_line_pick": "Veldu skilaboð",
+ "online_ans_accept": "Samþykkja",
+ "online_ans_decline": "Hafna",
+ "online_ans_not_now": "Ekki núna",
+ "online_ans_maybe_later": "Kannski seinna"
 }

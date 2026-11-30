@@ -2074,5 +2074,9 @@
  "online_line_chess": "बुद्धिबळ खेळायचं?",
  "online_line_wordsearch": "शब्द शोध खेळायचा?",
  "online_sent": "पाठवले",
- "online_line_pick": "संदेश निवडा"
+ "online_line_pick": "संदेश निवडा",
+ "online_ans_accept": "स्वीकारा",
+ "online_ans_decline": "नाकारा",
+ "online_ans_not_now": "आत्ता नाही",
+ "online_ans_maybe_later": "कदाचित नंतर"
 }
