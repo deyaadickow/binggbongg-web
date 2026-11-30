@@ -14,10 +14,12 @@ import { requireVerified } from "../lib/verifyEmail";
 
 /** Steve, 2026-11-30: the line(s) a member can send from the Online Now list. He will say what
  *  else goes in here — add it to this list. */
-const QUICK_LINES = ["online_line_battle", "online_line_chat", "online_line_chess", "online_line_wordsearch"] as const;
+const QUICK_LINES = ["online_line_battle", "online_line_chat", "online_line_chess", "online_line_wordsearch", "online_line_custom"] as const;
 /** The server's name for each line (OnlineLines::KEYS). */
 const LINE_KEY: Record<(typeof QUICK_LINES)[number], string> = {
   online_line_battle: "battle", online_line_chat: "chat", online_line_chess: "chess", online_line_wordsearch: "wordsearch",
+  // Steve, 2026-11-30: "add a note so they can add their own message to send".
+  online_line_custom: "custom",
 };
 interface CountryOpt { name: string; flag: string; members: number; online: number; live: number }
 
@@ -360,6 +362,8 @@ function OnlineRow({ u }: { u: UserSummary }) {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const [note, setNote] = useState("");
+  const custom = line === "online_line_custom";
   const boxRef = useRef<HTMLDivElement>(null);
   const live = Number(u.is_live) === 1;
   const isOnline = live || Number((u as { is_online?: number }).is_online ?? 1) === 1;
@@ -373,10 +377,12 @@ function OnlineRow({ u }: { u: UserSummary }) {
     if (state === "sending") return;
     if (!user) { window.location.href = "/login"; return; }
     if (!requireVerified()) return;
+    if (custom && !note.trim()) { setState("error"); setMsg(t("online_note_hint")); return; }
     setState("sending"); setMsg("");
     try {
-      const r = await post<unknown>("sendOnlineLine", { my_user_id: user.id, to_user_id: u.id, line: LINE_KEY[line] });
+      const r = await post<unknown>("sendOnlineLine", { my_user_id: user.id, to_user_id: u.id, line: LINE_KEY[line], ...(custom ? { note: note.trim() } : {}) });
       if (!r.status) { setState("error"); setMsg(r.message || t("online_cant_send")); return; }
+      if (custom) setNote("");
       setState("sent");
       window.setTimeout(() => setState("idle"), 3000);
     } catch (e) {
@@ -408,6 +414,10 @@ function OnlineRow({ u }: { u: UserSummary }) {
           </div>
         )}
         </div>
+        {custom && (
+          <textarea className="online-note" rows={2} maxLength={200} placeholder={t("online_note_hint")} value={note}
+            onChange={(e) => setNote(e.target.value)} aria-label={t("online_note_hint")} />
+        )}
         <button type="button" className="btn small" disabled={state === "sending"} onClick={() => void send()}>
           {state === "sending" ? "…" : state === "sent" ? "✓ " + t("online_sent") : t("online_send")}
         </button>

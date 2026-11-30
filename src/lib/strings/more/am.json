@@ -2084,5 +2084,8 @@
  "online_ans_accept": "ተቀበል",
  "online_ans_decline": "አትቀበል",
  "online_ans_not_now": "አሁን አይደለም",
- "online_ans_maybe_later": "ምናልባት በኋላ"
+ "online_ans_maybe_later": "ምናልባት በኋላ",
+ "online_line_custom": "✏️ የራስዎን መልእክት ይጻፉ",
+ "online_note_hint": "መልእክትዎን ይጻፉ…",
+ "online_ans_stop": "ዛሬ መልእክቶችን አቁም"
 }

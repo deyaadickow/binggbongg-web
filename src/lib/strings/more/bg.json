@@ -2084,5 +2084,8 @@
  "online_ans_accept": "Приеми",
  "online_ans_decline": "Откажи",
  "online_ans_not_now": "Не сега",
- "online_ans_maybe_later": "Може би по-късно"
+ "online_ans_maybe_later": "Може би по-късно",
+ "online_line_custom": "✏️ Напиши свое съобщение",
+ "online_note_hint": "Напиши съобщението си…",
+ "online_ans_stop": "Спри съобщенията днес"
 }

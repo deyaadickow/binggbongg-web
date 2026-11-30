@@ -11,6 +11,7 @@ import { Avatar } from "./Common";
 interface PendingLine {
   id: number;
   line: string;
+  note?: string | null;
   from: { id: number; fullname: string; username: string; profile_image: string | null; country: string };
 }
 
@@ -70,13 +71,15 @@ export function OnlineLinePrompt() {
             <div className="ol-prompt-user">@{item.from.username}</div>
           </div>
         </div>
-        <div className="ol-prompt-line">{t(LINE_TEXT[item.line] ?? "online_line_battle")}</div>
+        <div className="ol-prompt-line">{item.line === "custom" ? (item.note ?? "") : t(LINE_TEXT[item.line] ?? "online_line_battle")}</div>
         <div className="ol-prompt-btns">
           {ANSWERS.map((a) => (
             <button key={a.key} type="button" className={"ol-prompt-btn" + (a.key === "accept" ? " main" : "")}
               disabled={busy} onClick={() => void answer(a.key)}>{t(a.label)}</button>
           ))}
         </div>
+        {/* Steve, 2026-11-30: "stop his messages ... for the rest of the day". */}
+        <button type="button" className="ol-prompt-stop" disabled={busy} onClick={() => void answer("stop")}>🚫 {t("online_ans_stop")}</button>
       </div>
     </div>
   );

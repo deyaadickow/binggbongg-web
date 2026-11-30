@@ -2081,5 +2081,8 @@
  "online_ans_accept": "Godta",
  "online_ans_decline": "Avslå",
  "online_ans_not_now": "Ikke nå",
- "online_ans_maybe_later": "Kanskje senere"
+ "online_ans_maybe_later": "Kanskje senere",
+ "online_line_custom": "✏️ Skriv din egen melding",
+ "online_note_hint": "Skriv meldingen din…",
+ "online_ans_stop": "Stopp meldinger i dag"
 }

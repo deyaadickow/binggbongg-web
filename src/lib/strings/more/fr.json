@@ -2084,5 +2084,8 @@
  "online_ans_accept": "Accepter",
  "online_ans_decline": "Refuser",
  "online_ans_not_now": "Pas maintenant",
- "online_ans_maybe_later": "Peut-être plus tard"
+ "online_ans_maybe_later": "Peut-être plus tard",
+ "online_line_custom": "✏️ Écris ton propre message",
+ "online_note_hint": "Écris ton message…",
+ "online_ans_stop": "Bloquer ses messages aujourd'hui"
 }

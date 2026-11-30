@@ -2079,5 +2079,8 @@
  "online_ans_accept": "സ്വീകരിക്കുക",
  "online_ans_decline": "നിരസിക്കുക",
  "online_ans_not_now": "ഇപ്പോൾ വേണ്ട",
- "online_ans_maybe_later": "പിന്നീട് ആകാം"
+ "online_ans_maybe_later": "പിന്നീട് ആകാം",
+ "online_line_custom": "✏️ സ്വന്തം സന്ദേശം എഴുതുക",
+ "online_note_hint": "നിങ്ങളുടെ സന്ദേശം എഴുതുക…",
+ "online_ans_stop": "ഇന്ന് സന്ദേശങ്ങൾ നിർത്തുക"
 }
