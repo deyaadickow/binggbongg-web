@@ -2085,5 +2085,9 @@
  "online_ans_maybe_later": "ไว้ทีหลัง",
  "online_line_custom": "✏️ เขียนข้อความเอง",
  "online_note_hint": "พิมพ์ข้อความของคุณ…",
- "online_ans_stop": "หยุดข้อความวันนี้"
+ "online_ans_stop": "หยุดข้อความวันนี้",
+ "online_waiting_for": "กำลังรอ %1$s…",
+ "online_not_available": "ตอนนี้ %1$s ไม่ว่าง ลองใหม่ภายหลัง",
+ "online_accepted_battle": "%1$s ยอมรับแบทเทิลของคุณแล้ว! ⚔️",
+ "online_go_battle": "ไปแบทเทิล"
 }

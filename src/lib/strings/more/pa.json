@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "ਸ਼ਾਇਦ ਬਾਅਦ ਵਿੱਚ",
  "online_line_custom": "✏️ ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ",
  "online_note_hint": "ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ…",
- "online_ans_stop": "ਅੱਜ ਸੁਨੇਹੇ ਬੰਦ ਕਰੋ"
+ "online_ans_stop": "ਅੱਜ ਸੁਨੇਹੇ ਬੰਦ ਕਰੋ",
+ "online_waiting_for": "%1$s ਦੀ ਉਡੀਕ…",
+ "online_not_available": "%1$s ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ। ਬਾਅਦ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+ "online_accepted_battle": "%1$s ਨੇ ਤੁਹਾਡੀ ਬੈਟਲ ਮੰਨ ਲਈ! ⚔️",
+ "online_go_battle": "ਬੈਟਲ ਕਰੋ"
 }

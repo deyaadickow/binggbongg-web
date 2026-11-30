@@ -2084,5 +2084,9 @@
  "online_ans_maybe_later": "Kanskje senere",
  "online_line_custom": "✏️ Skriv din egen melding",
  "online_note_hint": "Skriv meldingen din…",
- "online_ans_stop": "Stopp meldinger i dag"
+ "online_ans_stop": "Stopp meldinger i dag",
+ "online_waiting_for": "Venter på %1$s…",
+ "online_not_available": "%1$s er ikke tilgjengelig nå. Prøv igjen senere.",
+ "online_accepted_battle": "%1$s har godtatt battlen din! ⚔️",
+ "online_go_battle": "Til battle"
 }

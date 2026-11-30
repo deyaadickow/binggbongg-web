@@ -83,6 +83,8 @@ export function GoLivePage() {
   // the live room records it (?singing=1 carried on). DEV ONLY ?scdemo=rec shows the REC pill right here.
   const [search] = useSearchParams();
   const singing = search.get("singing") === "1";
+  // Online Now battle (2026-11-30): "Go Battle" lands here with ?challenge=<id> and goes live at once.
+  const challenge = Number(search.get("challenge") ?? 0) || 0;
   const recDemo = import.meta.env.DEV && singing && scDemo() === "rec";
   // Multi-live 24 (2026-11-05): the host picks how many are on camera, him included (4 = today).
   // Bingg Bongg Speed Dating (Steve, 2026-11-28): the gold choice, only while the admin switch is on;
@@ -128,12 +130,19 @@ export function GoLivePage() {
       if (!res.status && sdOn && reason) throw new Error(sdReasonText(reason, res.message ?? null));
       if (!res.status || !roomName) throw new Error(res.message ?? tt("couldn_t_start_the_stream"));
       streamRef.current?.getTracks().forEach((t) => t.stop()); // the room takes the camera over
-      navigate(`/live/${encodeURIComponent(roomName)}?host=1${singing ? "&singing=1" : ""}`, { replace: true });
+      navigate(`/live/${encodeURIComponent(roomName)}?host=1${singing ? "&singing=1" : ""}${challenge ? `&challenge=${challenge}` : ""}`, { replace: true });
     } catch (e) {
       setError((e as Error).message);
       setBusy(false);
     }
   }
+
+  const challengeStarted = useRef(false);
+  useEffect(() => {
+    if (!challenge || !user || challengeStarted.current) return;
+    challengeStarted.current = true;
+    void goLive();
+  }, [challenge, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Signed out: the banner and the links still show (the main page no longer has an Information
   // Center button), with the sign-in note where the camera would be.

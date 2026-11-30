@@ -2083,5 +2083,9 @@
  "online_ans_maybe_later": "Quizais máis tarde",
  "online_line_custom": "✏️ Escribe a túa mensaxe",
  "online_note_hint": "Escribe a túa mensaxe…",
- "online_ans_stop": "Parar as mensaxes hoxe"
+ "online_ans_stop": "Parar as mensaxes hoxe",
+ "online_waiting_for": "Agardando por %1$s…",
+ "online_not_available": "%1$s non está dispoñible agora. Proba máis tarde.",
+ "online_accepted_battle": "%1$s aceptou a túa batalla! ⚔️",
+ "online_go_battle": "Á batalla"
 }

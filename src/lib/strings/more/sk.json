@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Možno neskôr",
  "online_line_custom": "✏️ Napíš vlastnú správu",
  "online_note_hint": "Napíš svoju správu…",
- "online_ans_stop": "Zastaviť správy na dnes"
+ "online_ans_stop": "Zastaviť správy na dnes",
+ "online_waiting_for": "Čaká sa na %1$s…",
+ "online_not_available": "%1$s teraz nie je k dispozícii. Skús neskôr.",
+ "online_accepted_battle": "%1$s prijal(a) tvoj battle! ⚔️",
+ "online_go_battle": "Do battlu"
 }

@@ -2086,5 +2086,9 @@
  "online_ans_maybe_later": "Ίσως αργότερα",
  "online_line_custom": "✏️ Γράψε δικό σου μήνυμα",
  "online_note_hint": "Γράψε το μήνυμά σου…",
- "online_ans_stop": "Σταμάτα τα μηνύματα σήμερα"
+ "online_ans_stop": "Σταμάτα τα μηνύματα σήμερα",
+ "online_waiting_for": "Αναμονή για %1$s…",
+ "online_not_available": "Ο/Η %1$s δεν είναι διαθέσιμος/η τώρα. Δοκίμασε αργότερα.",
+ "online_accepted_battle": "Ο/Η %1$s δέχτηκε τη μάχη σου! ⚔️",
+ "online_go_battle": "Στη μάχη"
 }

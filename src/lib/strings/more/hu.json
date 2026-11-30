@@ -2080,5 +2080,9 @@
  "online_ans_maybe_later": "Talán később",
  "online_line_custom": "✏️ Írd meg a saját üzeneted",
  "online_note_hint": "Írd meg az üzeneted…",
- "online_ans_stop": "Üzenetek leállítása mára"
+ "online_ans_stop": "Üzenetek leállítása mára",
+ "online_waiting_for": "Várakozás: %1$s…",
+ "online_not_available": "%1$s most nem elérhető. Próbáld később.",
+ "online_accepted_battle": "%1$s elfogadta a battle-t! ⚔️",
+ "online_go_battle": "Irány a battle"
 }

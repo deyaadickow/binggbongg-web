@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Misschien later",
  "online_line_custom": "✏️ Schrijf je eigen bericht",
  "online_note_hint": "Schrijf je bericht…",
- "online_ans_stop": "Berichten vandaag stoppen"
+ "online_ans_stop": "Berichten vandaag stoppen",
+ "online_waiting_for": "Wachten op %1$s…",
+ "online_not_available": "%1$s is nu niet beschikbaar. Probeer het later.",
+ "online_accepted_battle": "%1$s heeft je battle geaccepteerd! ⚔️",
+ "online_go_battle": "Naar de battle"
 }

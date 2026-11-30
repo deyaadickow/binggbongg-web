@@ -2086,5 +2086,9 @@
  "online_ans_maybe_later": "Potser més tard",
  "online_line_custom": "✏️ Escriu el teu missatge",
  "online_note_hint": "Escriu el teu missatge…",
- "online_ans_stop": "Atura els missatges avui"
+ "online_ans_stop": "Atura els missatges avui",
+ "online_waiting_for": "Esperant %1$s…",
+ "online_not_available": "%1$s no està disponible ara. Torna-ho a provar més tard.",
+ "online_accepted_battle": "%1$s ha acceptat la teva batalla! ⚔️",
+ "online_go_battle": "A la batalla"
 }

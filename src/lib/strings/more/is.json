@@ -2084,5 +2084,9 @@
  "online_ans_maybe_later": "Kannski seinna",
  "online_line_custom": "✏️ Skrifaðu eigin skilaboð",
  "online_note_hint": "Skrifaðu skilaboðin þín…",
- "online_ans_stop": "Stöðva skilaboð í dag"
+ "online_ans_stop": "Stöðva skilaboð í dag",
+ "online_waiting_for": "Bíð eftir %1$s…",
+ "online_not_available": "%1$s er ekki laus núna. Reyndu síðar.",
+ "online_accepted_battle": "%1$s samþykkti battle-ið! ⚔️",
+ "online_go_battle": "Í battle"
 }

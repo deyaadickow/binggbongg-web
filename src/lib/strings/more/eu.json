@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Agian geroago",
  "online_line_custom": "✏️ Idatzi zure mezua",
  "online_note_hint": "Idatzi zure mezua…",
- "online_ans_stop": "Gelditu mezuak gaur"
+ "online_ans_stop": "Gelditu mezuak gaur",
+ "online_waiting_for": "%1$s itxaroten…",
+ "online_not_available": "%1$s ez dago orain eskuragarri. Saiatu geroago.",
+ "online_accepted_battle": "%1$s(e)k zure borroka onartu du! ⚔️",
+ "online_go_battle": "Borrokara"
 }

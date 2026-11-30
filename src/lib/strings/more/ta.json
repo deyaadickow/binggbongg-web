@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "பின்னர் பார்க்கலாம்",
  "online_line_custom": "✏️ உங்கள் சொந்த செய்தியை எழுதுங்கள்",
  "online_note_hint": "உங்கள் செய்தியை எழுதுங்கள்…",
- "online_ans_stop": "இன்று செய்திகளை நிறுத்து"
+ "online_ans_stop": "இன்று செய்திகளை நிறுத்து",
+ "online_waiting_for": "%1$s க்காக காத்திருக்கிறது…",
+ "online_not_available": "%1$s இப்போது இல்லை. பின்னர் முயற்சிக்கவும்.",
+ "online_accepted_battle": "%1$s உங்கள் பேட்டிலை ஏற்றார்! ⚔️",
+ "online_go_battle": "பேட்டில் தொடங்கு"
 }

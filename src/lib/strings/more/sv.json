@@ -2085,5 +2085,9 @@
  "online_ans_maybe_later": "Kanske senare",
  "online_line_custom": "✏️ Skriv ditt eget meddelande",
  "online_note_hint": "Skriv ditt meddelande…",
- "online_ans_stop": "Stoppa meddelanden i dag"
+ "online_ans_stop": "Stoppa meddelanden i dag",
+ "online_waiting_for": "Väntar på %1$s…",
+ "online_not_available": "%1$s är inte tillgänglig just nu. Försök senare.",
+ "online_accepted_battle": "%1$s accepterade din battle! ⚔️",
+ "online_go_battle": "Till battle"
 }

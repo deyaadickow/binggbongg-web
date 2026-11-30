@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Peut-être plus tard",
  "online_line_custom": "✏️ Écris ton propre message",
  "online_note_hint": "Écris ton message…",
- "online_ans_stop": "Bloquer ses messages aujourd'hui"
+ "online_ans_stop": "Bloquer ses messages aujourd'hui",
+ "online_waiting_for": "En attente de %1$s…",
+ "online_not_available": "%1$s n'est pas disponible. Réessaie plus tard.",
+ "online_accepted_battle": "%1$s a accepté ta battle ! ⚔️",
+ "online_go_battle": "Go battle"
 }

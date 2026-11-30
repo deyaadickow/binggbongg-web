@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Mungkin nanti",
  "online_line_custom": "✏️ Tulis mesej anda sendiri",
  "online_note_hint": "Tulis mesej anda…",
- "online_ans_stop": "Hentikan mesej hari ini"
+ "online_ans_stop": "Hentikan mesej hari ini",
+ "online_waiting_for": "Menunggu %1$s…",
+ "online_not_available": "%1$s tidak tersedia sekarang. Cuba lagi nanti.",
+ "online_accepted_battle": "%1$s terima battle anda! ⚔️",
+ "online_go_battle": "Jom Battle"
 }

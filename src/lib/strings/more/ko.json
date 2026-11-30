@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "나중에",
  "online_line_custom": "✏️ 직접 메시지 쓰기",
  "online_note_hint": "메시지를 입력하세요…",
- "online_ans_stop": "오늘은 메시지 그만 받기"
+ "online_ans_stop": "오늘은 메시지 그만 받기",
+ "online_waiting_for": "%1$s님을 기다리는 중…",
+ "online_not_available": "%1$s님은 지금 참여할 수 없어요. 나중에 다시 시도하세요.",
+ "online_accepted_battle": "%1$s님이 배틀을 수락했어요! ⚔️",
+ "online_go_battle": "배틀 시작"
 }

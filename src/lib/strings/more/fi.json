@@ -2078,5 +2078,9 @@
  "online_ans_maybe_later": "Ehkä myöhemmin",
  "online_line_custom": "✏️ Kirjoita oma viesti",
  "online_note_hint": "Kirjoita viestisi…",
- "online_ans_stop": "Estä viestit tänään"
+ "online_ans_stop": "Estä viestit tänään",
+ "online_waiting_for": "Odotetaan: %1$s…",
+ "online_not_available": "%1$s ei ole nyt tavoitettavissa. Yritä myöhemmin.",
+ "online_accepted_battle": "%1$s hyväksyi battlesi! ⚔️",
+ "online_go_battle": "Battleen"
 }

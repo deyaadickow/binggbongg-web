@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "شاید بعد میں",
  "online_line_custom": "✏️ اپنا پیغام لکھیں",
  "online_note_hint": "اپنا پیغام لکھیں…",
- "online_ans_stop": "آج پیغامات روکیں"
+ "online_ans_stop": "آج پیغامات روکیں",
+ "online_waiting_for": "%1$s کا انتظار…",
+ "online_not_available": "%1$s ابھی دستیاب نہیں۔ بعد میں کوشش کریں۔",
+ "online_accepted_battle": "%1$s نے آپ کی بیٹل قبول کر لی! ⚔️",
+ "online_go_battle": "بیٹل کریں"
 }

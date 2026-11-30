@@ -2090,5 +2090,9 @@
  "online_ans_maybe_later": "Vielleicht später",
  "online_line_custom": "✏️ Eigene Nachricht schreiben",
  "online_note_hint": "Schreib deine Nachricht…",
- "online_ans_stop": "Nachrichten heute stoppen"
+ "online_ans_stop": "Nachrichten heute stoppen",
+ "online_waiting_for": "Warte auf %1$s…",
+ "online_not_available": "%1$s ist gerade nicht da. Versuch es später.",
+ "online_accepted_battle": "%1$s hat dein Battle angenommen! ⚔️",
+ "online_go_battle": "Zum Battle"
 }

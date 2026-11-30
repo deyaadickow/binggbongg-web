@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "以后再说",
  "online_line_custom": "✏️ 自己写消息",
  "online_note_hint": "输入你的消息…",
- "online_ans_stop": "今天不再接收消息"
+ "online_ans_stop": "今天不再接收消息",
+ "online_waiting_for": "正在等待 %1$s…",
+ "online_not_available": "%1$s 现在不在，请稍后再试。",
+ "online_accepted_battle": "%1$s 接受了你的对战！⚔️",
+ "online_go_battle": "开始对战"
 }

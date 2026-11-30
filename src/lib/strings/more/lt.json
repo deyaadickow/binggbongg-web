@@ -2084,5 +2084,9 @@
  "online_ans_maybe_later": "Gal vėliau",
  "online_line_custom": "✏️ Parašyk savo žinutę",
  "online_note_hint": "Parašyk savo žinutę…",
- "online_ans_stop": "Sustabdyti žinutes šiandien"
+ "online_ans_stop": "Sustabdyti žinutes šiandien",
+ "online_waiting_for": "Laukiama %1$s…",
+ "online_not_available": "%1$s dabar nepasiekiamas. Bandyk vėliau.",
+ "online_accepted_battle": "%1$s priėmė tavo battle! ⚔️",
+ "online_go_battle": "Į battle"
 }

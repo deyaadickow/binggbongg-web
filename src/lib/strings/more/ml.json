@@ -2082,5 +2082,9 @@
  "online_ans_maybe_later": "പിന്നീട് ആകാം",
  "online_line_custom": "✏️ സ്വന്തം സന്ദേശം എഴുതുക",
  "online_note_hint": "നിങ്ങളുടെ സന്ദേശം എഴുതുക…",
- "online_ans_stop": "ഇന്ന് സന്ദേശങ്ങൾ നിർത്തുക"
+ "online_ans_stop": "ഇന്ന് സന്ദേശങ്ങൾ നിർത്തുക",
+ "online_waiting_for": "%1$s നായി കാത്തിരിക്കുന്നു…",
+ "online_not_available": "%1$s ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
+ "online_accepted_battle": "%1$s നിങ്ങളുടെ ബാറ്റിൽ സ്വീകരിച്ചു! ⚔️",
+ "online_go_battle": "ബാറ്റിൽ തുടങ്ങൂ"
 }

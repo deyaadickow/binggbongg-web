@@ -59,7 +59,7 @@ import { Avatar, Notice } from "../components/Common";
 import { DogRaceGrid, DogRaceLobbyCard, DogRaceResults, DogRaceStartDialog, useDogRace } from "../components/DogRace";
 import { WatchersList } from "../components/WatchersList";
 import { ReportDialog } from "../components/ReportDialog";
-import { InviteOverlay, WhosPlayingOverlay } from "../components/RoomPeople";
+import { InviteOverlay, WhosPlayingOverlay, inviteToLive } from "../components/RoomPeople";
 import { PickerSheet } from "../components/PickerSheet";
 import { TRANSLATION_LANGUAGES, defaultTargetLanguage, languageName, translateChatMessage, type TranslationResult } from "../lib/translate";
 import { tt, useT  } from "../lib/i18n";
@@ -365,6 +365,23 @@ export function LiveViewerPage() {
   const [heldTwo, setHeldTwo] = useState<{ d: Battle2v2Data; until: number } | null>(null);
   const onAnyBattleStarted = useCallback(() => { setIntroQueue((n) => n + 1); setHeldSeries(null); setHeldTwo(null); }, []);
   const battle = useBattle(roomName, user?.id ?? null, isPublisher, isLoggedIn && !roomClosed, onBattleCompleted, onAnyBattleStarted);
+  // Online Now "Do you wanna battle?" accepted (Steve, 2026-11-30): /live/<room>?host=1&challenge=<id> —
+  // invite them into this room, then start the battle the moment they are on camera (the server starts it
+  // straight away for a pair that just agreed, so they get no second question).
+  const challengeId = role === "host" ? Number(search.get("challenge") ?? 0) : 0;
+  const challengeStep = useRef(0);
+  useEffect(() => {
+    if (!challengeId || !user || role !== "host" || !members) return;
+    if (challengeStep.current === 0) {
+      challengeStep.current = 1;
+      inviteToLive(user.id, roomName, challengeId).catch(() => { challengeStep.current = 0; });
+      return;
+    }
+    if (challengeStep.current === 1 && live.tiles.some((t) => t.userId === challengeId)) {
+      challengeStep.current = 2;
+      battle.inviteOpponent(challengeId).catch(() => { challengeStep.current = 1; });
+    }
+  }, [challengeId, user, role, members, live.tiles]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The other four engines: Best Out Of, 2v2, No Time Limit, 5-5-5. One result overlay at a time.
   const [result, setResult] = useState<{

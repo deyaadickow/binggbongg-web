@@ -2458,5 +2458,9 @@
  "online_ans_maybe_later": "ربما لاحقًا",
  "online_line_custom": "✏️ اكتب رسالتك الخاصة",
  "online_note_hint": "اكتب رسالتك…",
- "online_ans_stop": "أوقف الرسائل اليوم"
+ "online_ans_stop": "أوقف الرسائل اليوم",
+ "online_waiting_for": "بانتظار %1$s…",
+ "online_not_available": "%1$s غير متاح الآن. حاول لاحقًا.",
+ "online_accepted_battle": "%1$s قبل المعركة! ⚔️",
+ "online_go_battle": "ابدأ المعركة"
 }

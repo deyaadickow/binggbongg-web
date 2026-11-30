@@ -2083,5 +2083,9 @@
  "online_ans_maybe_later": "Varbūt vēlāk",
  "online_line_custom": "✏️ Uzraksti savu ziņu",
  "online_note_hint": "Uzraksti savu ziņu…",
- "online_ans_stop": "Apturēt ziņas šodien"
+ "online_ans_stop": "Apturēt ziņas šodien",
+ "online_waiting_for": "Gaida %1$s…",
+ "online_not_available": "%1$s pašlaik nav pieejams. Mēģini vēlāk.",
+ "online_accepted_battle": "%1$s pieņēma tavu battle! ⚔️",
+ "online_go_battle": "Uz battle"
 }

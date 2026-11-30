@@ -2086,5 +2086,9 @@
  "online_ans_maybe_later": "হয়তো পরে",
  "online_line_custom": "✏️ নিজের বার্তা লিখুন",
  "online_note_hint": "আপনার বার্তা লিখুন…",
- "online_ans_stop": "আজ বার্তা বন্ধ করুন"
+ "online_ans_stop": "আজ বার্তা বন্ধ করুন",
+ "online_waiting_for": "%1$s-এর জন্য অপেক্ষা…",
+ "online_not_available": "%1$s এখন নেই। পরে আবার চেষ্টা করুন।",
+ "online_accepted_battle": "%1$s আপনার ব্যাটল গ্রহণ করেছে! ⚔️",
+ "online_go_battle": "ব্যাটলে চলুন"
 }

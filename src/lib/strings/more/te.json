@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "తర్వాత చూద్దాం",
  "online_line_custom": "✏️ మీ సొంత సందేశం రాయండి",
  "online_note_hint": "మీ సందేశం రాయండి…",
- "online_ans_stop": "ఈరోజు సందేశాలు ఆపు"
+ "online_ans_stop": "ఈరోజు సందేశాలు ఆపు",
+ "online_waiting_for": "%1$s కోసం ఎదురుచూస్తోంది…",
+ "online_not_available": "%1$s ఇప్పుడు అందుబాటులో లేరు. తర్వాత ప్రయత్నించండి.",
+ "online_accepted_battle": "%1$s మీ బ్యాటిల్‌ను అంగీకరించారు! ⚔️",
+ "online_go_battle": "బ్యాటిల్ చేయండి"
 }

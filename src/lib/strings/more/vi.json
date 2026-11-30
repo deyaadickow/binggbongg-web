@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Có lẽ để sau",
  "online_line_custom": "✏️ Tự viết tin nhắn",
  "online_note_hint": "Viết tin nhắn của bạn…",
- "online_ans_stop": "Chặn tin nhắn hôm nay"
+ "online_ans_stop": "Chặn tin nhắn hôm nay",
+ "online_waiting_for": "Đang chờ %1$s…",
+ "online_not_available": "%1$s hiện không có mặt. Thử lại sau.",
+ "online_accepted_battle": "%1$s đã nhận battle của bạn! ⚔️",
+ "online_go_battle": "Vào battle"
 }

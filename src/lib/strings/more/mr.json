@@ -2081,5 +2081,9 @@
  "online_ans_maybe_later": "कदाचित नंतर",
  "online_line_custom": "✏️ स्वतःचा संदेश लिहा",
  "online_note_hint": "तुमचा संदेश लिहा…",
- "online_ans_stop": "आज संदेश थांबवा"
+ "online_ans_stop": "आज संदेश थांबवा",
+ "online_waiting_for": "%1$s ची वाट पाहत आहे…",
+ "online_not_available": "%1$s आत्ता उपलब्ध नाहीत. नंतर प्रयत्न करा.",
+ "online_accepted_battle": "%1$s ने तुमची बॅटल स्वीकारली! ⚔️",
+ "online_go_battle": "बॅटल करा"
 }

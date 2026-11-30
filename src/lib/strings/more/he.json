@@ -2083,5 +2083,9 @@
  "online_ans_maybe_later": "אולי אחר כך",
  "online_line_custom": "✏️ כתוב הודעה משלך",
  "online_note_hint": "כתוב את ההודעה שלך…",
- "online_ans_stop": "עצור הודעות להיום"
+ "online_ans_stop": "עצור הודעות להיום",
+ "online_waiting_for": "ממתין ל-%1$s…",
+ "online_not_available": "%1$s לא זמין כרגע. נסה שוב מאוחר יותר.",
+ "online_accepted_battle": "%1$s קיבל את הקרב שלך! ⚔️",
+ "online_go_battle": "לקרב"
 }

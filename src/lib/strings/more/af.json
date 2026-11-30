@@ -2085,5 +2085,9 @@
  "online_ans_maybe_later": "Miskien later",
  "online_line_custom": "✏️ Skryf jou eie boodskap",
  "online_note_hint": "Skryf jou boodskap…",
- "online_ans_stop": "Stop boodskappe vandag"
+ "online_ans_stop": "Stop boodskappe vandag",
+ "online_waiting_for": "Wag vir %1$s…",
+ "online_not_available": "%1$s is nie nou beskikbaar nie. Probeer later weer.",
+ "online_accepted_battle": "%1$s het jou battle aanvaar! ⚔️",
+ "online_go_battle": "Gaan Battle"
 }

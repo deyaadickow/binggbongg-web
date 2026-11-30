@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Можда касније",
  "online_line_custom": "✏️ Напиши своју поруку",
  "online_note_hint": "Напиши своју поруку…",
- "online_ans_stop": "Заустави поруке за данас"
+ "online_ans_stop": "Заустави поруке за данас",
+ "online_waiting_for": "Чека се %1$s…",
+ "online_not_available": "%1$s тренутно није доступан. Покушај касније.",
+ "online_accepted_battle": "%1$s је прихватио битку! ⚔️",
+ "online_go_battle": "У битку"
 }

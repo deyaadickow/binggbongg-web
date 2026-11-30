@@ -2086,5 +2086,9 @@
  "online_ans_maybe_later": "また今度",
  "online_line_custom": "✏️ 自分でメッセージを書く",
  "online_note_hint": "メッセージを入力…",
- "online_ans_stop": "今日はメッセージを止める"
+ "online_ans_stop": "今日はメッセージを止める",
+ "online_waiting_for": "%1$sを待っています…",
+ "online_not_available": "%1$sは今は参加できません。後でもう一度お試しください。",
+ "online_accepted_battle": "%1$sがバトルを受けました！⚔️",
+ "online_go_battle": "バトル開始"
 }

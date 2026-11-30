@@ -2084,5 +2084,9 @@
  "online_ans_maybe_later": "Võib-olla hiljem",
  "online_line_custom": "✏️ Kirjuta oma sõnum",
  "online_note_hint": "Kirjuta oma sõnum…",
- "online_ans_stop": "Peata sõnumid tänaseks"
+ "online_ans_stop": "Peata sõnumid tänaseks",
+ "online_waiting_for": "Ootan kasutajat %1$s…",
+ "online_not_available": "%1$s pole praegu saadaval. Proovi hiljem.",
+ "online_accepted_battle": "%1$s võttis su battle'i vastu! ⚔️",
+ "online_go_battle": "Battle'isse"
 }

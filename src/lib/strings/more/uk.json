@@ -2086,5 +2086,9 @@
  "online_ans_maybe_later": "Можливо, пізніше",
  "online_line_custom": "✏️ Написати своє повідомлення",
  "online_note_hint": "Напиши повідомлення…",
- "online_ans_stop": "Зупинити повідомлення на сьогодні"
+ "online_ans_stop": "Зупинити повідомлення на сьогодні",
+ "online_waiting_for": "Чекаємо на %1$s…",
+ "online_not_available": "%1$s зараз недоступний. Спробуй пізніше.",
+ "online_accepted_battle": "%1$s прийняв твій батл! ⚔️",
+ "online_go_battle": "До батлу"
 }

@@ -2082,5 +2082,9 @@
  "online_ans_maybe_later": "Poate mai târziu",
  "online_line_custom": "✏️ Scrie propriul mesaj",
  "online_note_hint": "Scrie mesajul tău…",
- "online_ans_stop": "Oprește mesajele azi"
+ "online_ans_stop": "Oprește mesajele azi",
+ "online_waiting_for": "Se așteaptă %1$s…",
+ "online_not_available": "%1$s nu e disponibil acum. Încearcă mai târziu.",
+ "online_accepted_battle": "%1$s a acceptat battle-ul! ⚔️",
+ "online_go_battle": "La battle"
 }

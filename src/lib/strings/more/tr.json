@@ -2087,5 +2087,9 @@
  "online_ans_maybe_later": "Belki sonra",
  "online_line_custom": "✏️ Kendi mesajını yaz",
  "online_note_hint": "Mesajını yaz…",
- "online_ans_stop": "Bugünlük mesajları durdur"
+ "online_ans_stop": "Bugünlük mesajları durdur",
+ "online_waiting_for": "%1$s bekleniyor…",
+ "online_not_available": "%1$s şu anda müsait değil. Sonra tekrar dene.",
+ "online_accepted_battle": "%1$s battle'ını kabul etti! ⚔️",
+ "online_go_battle": "Battle'a git"
 }
