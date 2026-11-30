@@ -10,6 +10,13 @@ import { Avatar, Loading, Notice, UserRow } from "../components/Common";
 import { PostCard } from "../components/PostCard";
 import { useT } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
+import { fetchDmStatus, noteDmSent, sendMessage } from "../lib/dm";
+import { requireVerified } from "../lib/verifyEmail";
+
+/** Steve, 2026-11-30: the line(s) a member can send from the Online Now list. He will say what
+ *  else goes in here — add it to this list. */
+const QUICK_LINES = ["online_line_battle"] as const;
+interface CountryOpt { name: string; flag: string; members: number; online: number; live: number }
 
 export function SearchPage() {
   const { t } = useT();
@@ -31,13 +38,27 @@ export function SearchPage() {
   const [online, setOnline] = useState<UserSummary[] | null>(null);
   // Steve, 2026-11-08 redesign: "Online Now" + All Members / Friends / Following / Followers.
   const [scope, setScope] = useState<"all" | "friends" | "following" | "followers">("all");
+  // Steve, 2026-11-30: "Online" (green dot) and "Live" (red dot) above the 4 boxes, plus a
+  // country picker — live members on top, online below. /search?show=live opens on Live (the
+  // Members box on the Bingg Bongg Information page links here).
+  const [show, setShow] = useState<"online" | "live">(() => (params.get("show") === "live" ? "live" : "online"));
+  const showParam = params.get("show");
+  useEffect(() => {
+    if (showParam === "live" || showParam === "online") { setShow(showParam); setTab("online"); setOnline(null); }
+  }, [showParam]);
+  const [country, setCountry] = useState("");
+  const [countries, setCountries] = useState<CountryOpt[]>([]);
   // How many are online in each group — a green dot on that box when > 0 (Steve, 2026-11-08).
   const [counts, setCounts] = useState<Record<string, number>>({});
   useEffect(() => {
     let alive = true;
     const load = () => {
-      post<UserSummary[]>("fetchOnlineNowMembers", { search: "", scope: "all", ...(user ? { user_id: user.id } : {}) })
-        .then((r) => { const c = (r as unknown as { counts?: Record<string, number> }).counts; if (alive && c) setCounts(c); })
+      post<UserSummary[]>("fetchOnlineNowMembers", { search: "", scope: "all", with_countries: 1, ...(user ? { user_id: user.id } : {}) })
+        .then((r) => {
+          const x = r as unknown as { counts?: Record<string, number>; countries?: CountryOpt[] };
+          if (alive && x.counts) setCounts(x.counts);
+          if (alive && Array.isArray(x.countries)) setCountries(x.countries);
+        })
         .catch(() => {});
     };
     load();
@@ -60,14 +81,14 @@ export function SearchPage() {
     if (tab !== "online") return;
     let alive = true;
     const load = () => {
-      post<UserSummary[]>("fetchOnlineNowMembers", { search: keyword.trim(), scope, ...(user ? { user_id: user.id } : {}) })
+      post<UserSummary[]>("fetchOnlineNowMembers", { search: keyword.trim(), scope, show, ...(country ? { country } : {}), ...(user ? { user_id: user.id } : {}) })
         .then((r) => { if (alive) setOnline(r.data ?? []); })
         .catch(() => { if (alive) setOnline((o) => o ?? []); });
     };
     const first = setTimeout(load, 350);
     const every = setInterval(load, 30000);
     return () => { alive = false; clearTimeout(first); clearInterval(every); };
-  }, [tab, keyword, scope, user?.id]);
+  }, [tab, keyword, scope, show, country, user?.id]);
 
   /** One search across everything. searchAll fills Top / Sounds / Hashtags; the Videos and People
    *  tabs use the full searchPosts / searchUser lists. If searchAll is not on the server yet, Top
@@ -208,10 +229,25 @@ export function SearchPage() {
           <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} className={tab === x.key ? "active" : ""} onClick={() => setTab(x.key)}>{x.label}</button>
         ))}
       </div>
-      <div style={{ textAlign: "center", margin: "12px 0 6px", color: "var(--gold)", fontWeight: 700 }}>
-        <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: "#2ECC40", border: "1.5px solid #000", marginRight: 6, verticalAlign: "middle" }} />
-        {t("online_now")}:
+      <div className="online-live-row">
+        {(["online", "live"] as const).map((k) => (
+          <button key={k} type="button" className={"online-live-btn" + (tab === "online" && show === k ? " active" : "")}
+            onClick={() => { setShow(k); setOnline(null); setTab("online"); }}>
+            <span className="online-live-dot" style={{ background: k === "live" ? "#FF2D2D" : "#2ECC40" }} />
+            {k === "live" ? t("online_live") : t("online_dot")}
+            {(k === "live" ? counts.live : counts.all) ? <span className="online-live-n">{k === "live" ? counts.live : counts.all}</span> : null}
+          </button>
+        ))}
       </div>
+      <select className="input online-country" aria-label={t("online_country_pick")} value={country}
+        onChange={(e) => { setCountry(e.target.value); setOnline(null); setTab("online"); }}>
+        <option value="">🌍 {t("online_country_all")}</option>
+        {countries.map((c) => (
+          <option key={c.name} value={c.name}>
+            {c.flag ? c.flag + " " : ""}{c.name}{c.live ? ` · 🔴 ${c.live}` : ""}{c.online ? ` · 🟢 ${c.online}` : ""}
+          </option>
+        ))}
+      </select>
       <div className="tabs search-uniform" style={{ marginBottom: 14 }}>
         {(["all", "friends", "following", "followers"] as const).map((s) => (
           <button key={s} className={tab === "online" && scope === s ? "active" : ""}
@@ -225,34 +261,8 @@ export function SearchPage() {
       {tab === "online" ? (
         online === null ? <Loading /> : (
           <div style={{ display: "grid", gap: 10 }}>
-            {online.map((u) => (
-              <div key={u.id} className="card row" style={{ padding: 10 }}>
-                {/* Steve, 2026-11-08: "If they click on the avatar or name, link them to their profile page." */}
-                <Link to={`/profile/${u.id}`} className="row" style={{ flex: 1, minWidth: 0, color: "inherit", gap: 10 }}>
-                  {/* The green online dot is drawn by Avatar itself (Common.tsx) from is_online. */}
-                  <Avatar user={{ ...u, is_online: 1 }} />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 800, color: "var(--gold)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayName(u)}</div>
-                    <div style={{ fontSize: 13, color: "var(--gold)", opacity: 0.75 }}>@{u.username ?? ""}</div>
-                    {u.country && <div style={{ fontSize: 13, color: "var(--gold)" }}>{u.country}{u.country_flag ? ` ${u.country_flag}` : ""}</div>}
-                  </div>
-                </Link>
-                <div style={{ display: "grid", gap: 6, flex: "none" }}>
-                  <Link to={`/messages/${u.id}`} className="btn small">{t("online_now_message")}</Link>
-                  {/* Steve, 2026-11-08: a Live box under Message for every member; green dot +
-                      opens their live when they are live now. */}
-                  {u.is_live == 1 && u.live_room_name ? (
-                    <Link to={`/live/${encodeURIComponent(u.live_room_name)}`} className="btn small">
-                      <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", background: "#FF2D2D", border: "1.5px solid #000" }} />
-                      {t("online_live")}
-                    </Link>
-                  ) : (
-                    <span className="btn small" style={{ cursor: "default" }}>{t("online_live")}</span>
-                  )}
-                </div>
-              </div>
-            ))}
-            {online.length === 0 && <p className="muted">{t("online_now_empty")}</p>}
+            {online.map((u) => <OnlineRow key={u.id} u={u} />)}
+            {online.length === 0 && <p className="muted">{t(country ? "online_country_empty" : show === "live" ? "online_nobody_live" : "online_now_empty")}</p>}
           </div>
         )
       ) : !q ? (
@@ -317,6 +327,56 @@ export function SearchPage() {
       ) : (
         <div>{(all?.hashtags ?? []).map(tagRow)}{!(all?.hashtags.length) && nothing}</div>
       )}
+    </div>
+  );
+}
+
+/** One member on the Online Now list (Steve, 2026-11-30): avatar (red dot = live, green = online),
+ *  name, @username, country + flag; on the right a drop-down of lines and Send — no Message / Live
+ *  buttons any more. Send writes the line into the same direct-message chat as the Message page. */
+function OnlineRow({ u }: { u: UserSummary }) {
+  const { t } = useT();
+  const { user } = useSession();
+  const [line, setLine] = useState<string>(QUICK_LINES[0]);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [msg, setMsg] = useState("");
+  const live = Number(u.is_live) === 1;
+  const isOnline = live || Number((u as { is_online?: number }).is_online ?? 1) === 1;
+  async function send() {
+    if (state === "sending") return;
+    if (!user) { window.location.href = "/login"; return; }
+    if (!requireVerified()) return;
+    setState("sending"); setMsg("");
+    try {
+      const st = await fetchDmStatus(user.id, u.id);
+      if (!st.can_send) { setState("error"); setMsg(t("online_cant_send")); return; }
+      await sendMessage(user, u, t(line as never));
+      void noteDmSent(user.id, u.id);
+      setState("sent");
+      window.setTimeout(() => setState("idle"), 2500);
+    } catch (e) {
+      setState("error"); setMsg((e as Error).message || t("online_cant_send"));
+    }
+  }
+  return (
+    <div className="card online-row">
+      <Link to={`/profile/${u.id}`} className="row" style={{ flex: 1, minWidth: 0, color: "inherit", gap: 10 }}>
+        <Avatar user={{ ...u, is_online: isOnline ? 1 : 0 }} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontWeight: 800, color: "var(--gold)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayName(u)}</div>
+          <div style={{ fontSize: 13, color: "var(--gold)", opacity: 0.75, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>@{u.username ?? ""}</div>
+          {u.country && <div style={{ fontSize: 13, color: "var(--gold)" }}>{u.country}{u.country_flag ? ` ${u.country_flag}` : ""}</div>}
+        </div>
+      </Link>
+      <div className="online-send">
+        <select className="input" aria-label={t("online_line_pick")} value={line} onChange={(e) => setLine(e.target.value)}>
+          {QUICK_LINES.map((k) => <option key={k} value={k}>{t(k)}</option>)}
+        </select>
+        <button type="button" className="btn small" disabled={state === "sending"} onClick={() => void send()}>
+          {state === "sent" ? "✓ " + t("online_sent") : t("online_send")}
+        </button>
+        {state === "error" && msg && <div className="online-send-err">{msg}</div>}
+      </div>
     </div>
   );
 }

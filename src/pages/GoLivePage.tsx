@@ -50,6 +50,25 @@ function UploadButtons({ onGoLive, busy }: { onGoLive?: () => void; busy?: boole
   );
 }
 
+/** Steve, 2026-11-30: a Members box under Upload Photos — "Online" (green dot) and "Live" (red dot); each opens the
+ *  Online Now list on the Search page at that filter. */
+function MembersBox() {
+  const { t } = useT();
+  return (
+    <div className="bb-members-box">
+      <span className="ic-star" aria-hidden>★</span>
+      <div className="bb-members-mid">
+        <div className="bb-members-title">{t("online_members_box")}</div>
+        <div className="bb-members-btns">
+          <Link to="/search?show=online" className="bb-members-pill"><span className="online-live-dot" style={{ background: "#2ECC40" }} />{t("online_dot")}</Link>
+          <Link to="/search?show=live" className="bb-members-pill"><span className="online-live-dot" style={{ background: "#FF2D2D" }} />{t("online_live")}</Link>
+        </div>
+      </div>
+      <span className="ic-star" aria-hidden>★</span>
+    </div>
+  );
+}
+
 /** Camera preview + one button — same startLive endpoint the phones call, then the room page as host. */
 export function GoLivePage() {
   const { t, tn } = useT();
@@ -134,6 +153,7 @@ export function GoLivePage() {
       <MemberCountBox />
       <Notice>{tn("sign_in_to_go_live", <Link to="/login">{t("sign_in")}</Link>)}</Notice>
       <UploadButtons />
+      <MembersBox />
       <FeaturesBox />
     </div>
   );
@@ -156,6 +176,7 @@ export function GoLivePage() {
       <PageTitle>Bingg Bongg</PageTitle>
       <MemberCountBox />
       <UploadButtons onGoLive={goLive} busy={busy} />
+      <MembersBox />
       {sdEnabled && <SpeedDatingToggle on={speedDating} onChange={setSpeedDating} />}
       {error && <div style={{ margin: "12px 0" }}><Notice error>{error}</Notice></div>}
       {sdSheet}
