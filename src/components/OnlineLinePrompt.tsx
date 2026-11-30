@@ -26,7 +26,9 @@ const ANSWERS: { key: string; label: StringKey }[] = [
   { key: "maybe_later", label: "online_ans_maybe_later" },
 ];
 
-interface ReadyBattle { line_id: number; seconds_left: number; opponent: { id: number; fullname: string; username: string } }
+interface ReadyBattle { line_id: number; line?: string; seconds_left: number; opponent: { id: number; fullname: string; username: string } }
+
+const emojiFor = (line: string) => (line === "chess" ? "♟️" : line === "wordsearch" ? "🔤" : "⚔️");
 
 export function OnlineLinePrompt() {
   const { t } = useT();
@@ -36,7 +38,7 @@ export function OnlineLinePrompt() {
   const [busy, setBusy] = useState(false);
   // Steve, 2026-11-30: "When i click accept ... both of us should be in the live battle room ready to battle."
   const [ready, setReady] = useState<ReadyBattle | null>(null);        // sender: Go Battle card
-  const [waiting, setWaiting] = useState<{ lineId: number; host: string } | null>(null); // accepter
+  const [waiting, setWaiting] = useState<{ lineId: number; host: string; line: string } | null>(null); // accepter
   const [waitLeft, setWaitLeft] = useState<number | null>(null);
   const [waitFailed, setWaitFailed] = useState(false);
   const skipped = useRef<Set<number>>(new Set());
@@ -97,7 +99,7 @@ export function OnlineLinePrompt() {
   if (user && waiting) return (
     <div className="ol-prompt-back" role="dialog" aria-modal="true">
       <div className="ol-prompt" style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 40 }}>⚔️</div>
+        <div style={{ fontSize: 40 }}>{emojiFor(waiting.line)}</div>
         <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>
           {waitFailed ? t("online_not_available", waiting.host) : t("online_waiting_for", waiting.host)}
         </div>
@@ -110,15 +112,23 @@ export function OnlineLinePrompt() {
   if (user && ready) return (
     <div className="ol-prompt-back" role="dialog" aria-modal="true">
       <div className="ol-prompt" style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 40 }}>⚔️</div>
-        <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>{t("online_accepted_battle", ready.opponent.fullname || ready.opponent.username).replace("⚔️", "").trim()}</div>
+        <div style={{ fontSize: 40 }}>{emojiFor(ready.line ?? "battle")}</div>
+        {(ready.line ?? "battle") === "battle" ? (
+          <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>{t("online_accepted_battle", ready.opponent.fullname || ready.opponent.username).replace("⚔️", "").trim()}</div>
+        ) : (
+          // Chess / Word search (2026-11-30): the name, the line, and Go Live.
+          <>
+            <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>{ready.opponent.fullname || ready.opponent.username}</div>
+            <div style={{ color: "#fff", fontSize: 17 }}>✅ {t(LINE_TEXT[ready.line ?? ""] ?? "online_line_battle")}</div>
+          </>
+        )}
         <div style={{ fontSize: 30, fontWeight: 800, color: "#fff" }}>{ready.seconds_left}</div>
         <button type="button" className="ol-prompt-btn main" disabled={busy} onClick={async () => {
           const b = ready; skipped.current.add(b.line_id); setReady(null); setBusy(true);
           const r = await post<unknown>("startOnlineBattle", { my_user_id: user.id, line_id: b.line_id }).catch(() => null);
           setBusy(false);
           if (r?.status) navigate(`/go-live?challenge=${b.opponent.id}`);
-        }}>{t("online_go_battle")}</button>
+        }}>{(ready.line ?? "battle") === "battle" ? t("online_go_battle") : t("go_live")}</button>
         <button type="button" className="ol-prompt-btn" onClick={() => { skipped.current.add(ready.line_id); setReady(null); }}>{t("online_ans_not_now")}</button>
       </div>
     </div>
@@ -134,7 +144,7 @@ export function OnlineLinePrompt() {
       const r = await post<unknown>("answerOnlineLine", { my_user_id: user.id, line_id: item.id, answer: a });
       if ((r as unknown as { battle?: boolean }).battle) {
         setWaitFailed(false); setWaitLeft(null);
-        setWaiting({ lineId: item.id, host: item.from.fullname || item.from.username });
+        setWaiting({ lineId: item.id, host: item.from.fullname || item.from.username, line: item.line });
       }
     } catch { /* shown again next check */ }
     setQueue((q) => q.filter((x) => x.id !== item.id));
