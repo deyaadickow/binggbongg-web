@@ -2078,5 +2078,7 @@
  "online_country_pick": "Choisis un pays",
  "online_line_chat": "Tu veux discuter de cette appli ?",
  "online_line_chess": "Tu veux jouer aux échecs ?",
- "online_line_wordsearch": "Tu veux jouer aux mots mêlés ?"
+ "online_line_wordsearch": "Tu veux jouer aux mots mêlés ?",
+ "online_sent": "Envoyé",
+ "online_line_pick": "Choisis un message"
 }

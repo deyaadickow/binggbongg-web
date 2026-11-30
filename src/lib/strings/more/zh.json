@@ -2078,5 +2078,7 @@
  "online_country_pick": "选择国家",
  "online_line_chat": "想聊聊这个应用吗？",
  "online_line_chess": "想下国际象棋吗？",
- "online_line_wordsearch": "想玩找单词吗？"
+ "online_line_wordsearch": "想玩找单词吗？",
+ "online_sent": "已发送",
+ "online_line_pick": "选择一条消息"
 }

@@ -2077,5 +2077,7 @@
  "online_country_pick": "Διάλεξε χώρα",
  "online_line_chat": "Θέλεις να συζητήσουμε για αυτή την εφαρμογή;",
  "online_line_chess": "Θέλεις να παίξουμε σκάκι;",
- "online_line_wordsearch": "Θέλεις να παίξουμε κρυπτόλεξο;"
+ "online_line_wordsearch": "Θέλεις να παίξουμε κρυπτόλεξο;",
+ "online_sent": "Στάλθηκε",
+ "online_line_pick": "Διάλεξε μήνυμα"
 }

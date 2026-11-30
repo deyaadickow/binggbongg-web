@@ -2449,5 +2449,7 @@
  "online_country_pick": "اختر دولة",
  "online_line_chat": "هل تريد الدردشة عن هذا التطبيق؟",
  "online_line_chess": "هل تريد أن تلعب الشطرنج؟",
- "online_line_wordsearch": "هل تريد أن تلعب البحث عن الكلمات؟"
+ "online_line_wordsearch": "هل تريد أن تلعب البحث عن الكلمات؟",
+ "online_sent": "تم الإرسال",
+ "online_line_pick": "اختر رسالة"
 }

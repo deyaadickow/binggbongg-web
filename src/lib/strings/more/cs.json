@@ -2077,5 +2077,7 @@
  "online_country_pick": "Vyber zemi",
  "online_line_chat": "Chceš si popovídat o této aplikaci?",
  "online_line_chess": "Chceš si zahrát šachy?",
- "online_line_wordsearch": "Chceš si zahrát osmisměrku?"
+ "online_line_wordsearch": "Chceš si zahrát osmisměrku?",
+ "online_sent": "Odesláno",
+ "online_line_pick": "Vyber zprávu"
 }

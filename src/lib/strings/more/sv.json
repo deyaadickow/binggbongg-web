@@ -2076,5 +2076,7 @@
  "online_country_pick": "Välj ett land",
  "online_line_chat": "Vill du chatta om den här appen?",
  "online_line_chess": "Vill du spela schack?",
- "online_line_wordsearch": "Vill du spela ordletning?"
+ "online_line_wordsearch": "Vill du spela ordletning?",
+ "online_sent": "Skickat",
+ "online_line_pick": "Välj ett meddelande"
 }

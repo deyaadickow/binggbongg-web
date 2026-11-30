@@ -2077,5 +2077,7 @@
  "online_country_pick": "একটি দেশ বেছে নিন",
  "online_line_chat": "এই অ্যাপ নিয়ে চ্যাট করবে?",
  "online_line_chess": "দাবা খেলবে?",
- "online_line_wordsearch": "শব্দ খোঁজা খেলবে?"
+ "online_line_wordsearch": "শব্দ খোঁজা খেলবে?",
+ "online_sent": "পাঠানো হয়েছে",
+ "online_line_pick": "একটি বার্তা বেছে নিন"
 }

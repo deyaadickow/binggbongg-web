@@ -2071,5 +2071,7 @@
  "online_country_pick": "Válassz országot",
  "online_line_chat": "Szeretnél beszélgetni erről az appról?",
  "online_line_chess": "Szeretnél sakkozni?",
- "online_line_wordsearch": "Szeretnél szókeresőt játszani?"
+ "online_line_wordsearch": "Szeretnél szókeresőt játszani?",
+ "online_sent": "Elküldve",
+ "online_line_pick": "Válassz üzenetet"
 }

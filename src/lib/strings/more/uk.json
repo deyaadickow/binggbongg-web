@@ -2077,5 +2077,7 @@
  "online_country_pick": "Обери країну",
  "online_line_chat": "Хочеш поговорити про цей застосунок?",
  "online_line_chess": "Хочеш зіграти в шахи?",
- "online_line_wordsearch": "Хочеш зіграти в пошук слів?"
+ "online_line_wordsearch": "Хочеш зіграти в пошук слів?",
+ "online_sent": "Надіслано",
+ "online_line_pick": "Обери повідомлення"
 }

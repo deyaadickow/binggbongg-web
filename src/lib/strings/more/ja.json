@@ -2077,5 +2077,7 @@
  "online_country_pick": "国を選ぶ",
  "online_line_chat": "このアプリについて話さない？",
  "online_line_chess": "チェスしない？",
- "online_line_wordsearch": "ワードサーチしない？"
+ "online_line_wordsearch": "ワードサーチしない？",
+ "online_sent": "送信しました",
+ "online_line_pick": "メッセージを選ぶ"
 }

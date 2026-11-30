@@ -2078,5 +2078,7 @@
  "online_country_pick": "Ülke seç",
  "online_line_chat": "Bu uygulama hakkında sohbet etmek ister misin?",
  "online_line_chess": "Satranç oynamak ister misin?",
- "online_line_wordsearch": "Kelime avı oynamak ister misin?"
+ "online_line_wordsearch": "Kelime avı oynamak ister misin?",
+ "online_sent": "Gönderildi",
+ "online_line_pick": "Bir mesaj seç"
 }

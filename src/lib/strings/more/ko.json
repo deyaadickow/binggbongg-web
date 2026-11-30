@@ -2078,5 +2078,7 @@
  "online_country_pick": "국가 선택",
  "online_line_chat": "이 앱에 대해 이야기할래?",
  "online_line_chess": "체스 할래?",
- "online_line_wordsearch": "단어 찾기 할래?"
+ "online_line_wordsearch": "단어 찾기 할래?",
+ "online_sent": "보냄",
+ "online_line_pick": "메시지 선택"
 }

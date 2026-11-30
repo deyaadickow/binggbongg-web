@@ -2081,5 +2081,7 @@
  "online_country_pick": "Land wählen",
  "online_line_chat": "Möchtest du über diese App chatten?",
  "online_line_chess": "Möchtest du Schach spielen?",
- "online_line_wordsearch": "Möchtest du Wortsuche spielen?"
+ "online_line_wordsearch": "Möchtest du Wortsuche spielen?",
+ "online_sent": "Gesendet",
+ "online_line_pick": "Nachricht wählen"
 }

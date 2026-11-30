@@ -2078,5 +2078,7 @@
  "online_country_pick": "நாட்டைத் தேர்ந்தெடுக்கவும்",
  "online_line_chat": "இந்த ஆப்பைப் பற்றி பேசலாமா?",
  "online_line_chess": "சதுரங்கம் விளையாடலாமா?",
- "online_line_wordsearch": "சொல் தேடல் விளையாடலாமா?"
+ "online_line_wordsearch": "சொல் தேடல் விளையாடலாமா?",
+ "online_sent": "அனுப்பப்பட்டது",
+ "online_line_pick": "செய்தியைத் தேர்ந்தெடுக்கவும்"
 }

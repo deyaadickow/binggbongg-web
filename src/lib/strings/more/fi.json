@@ -2069,5 +2069,7 @@
  "online_country_pick": "Valitse maa",
  "online_line_chat": "Haluatko jutella tästä sovelluksesta?",
  "online_line_chess": "Haluatko pelata shakkia?",
- "online_line_wordsearch": "Haluatko pelata sanaristikkoa?"
+ "online_line_wordsearch": "Haluatko pelata sanaristikkoa?",
+ "online_sent": "Lähetetty",
+ "online_line_pick": "Valitse viesti"
 }

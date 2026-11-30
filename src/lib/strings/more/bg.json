@@ -2078,5 +2078,7 @@
  "online_country_pick": "Избери държава",
  "online_line_chat": "Искаш ли да си поговорим за това приложение?",
  "online_line_chess": "Искаш ли да играем шах?",
- "online_line_wordsearch": "Искаш ли да играем търсене на думи?"
+ "online_line_wordsearch": "Искаш ли да играем търсене на думи?",
+ "online_sent": "Изпратено",
+ "online_line_pick": "Избери съобщение"
 }

@@ -2075,5 +2075,7 @@
  "online_country_pick": "Vali riik",
  "online_line_chat": "Kas tahad selle äpi üle juttu ajada?",
  "online_line_chess": "Kas tahad malet mängida?",
- "online_line_wordsearch": "Kas tahad sõnaotsingut mängida?"
+ "online_line_wordsearch": "Kas tahad sõnaotsingut mängida?",
+ "online_sent": "Saadetud",
+ "online_line_pick": "Vali sõnum"
 }

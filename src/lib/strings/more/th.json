@@ -2076,5 +2076,7 @@
  "online_country_pick": "เลือกประเทศ",
  "online_line_chat": "อยากคุยเรื่องแอปนี้ไหม?",
  "online_line_chess": "อยากเล่นหมากรุกไหม?",
- "online_line_wordsearch": "อยากเล่นหาคำศัพท์ไหม?"
+ "online_line_wordsearch": "อยากเล่นหาคำศัพท์ไหม?",
+ "online_sent": "ส่งแล้ว",
+ "online_line_pick": "เลือกข้อความ"
 }
