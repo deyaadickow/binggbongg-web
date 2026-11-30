@@ -111,7 +111,7 @@ export function OnlineLinePrompt() {
     <div className="ol-prompt-back" role="dialog" aria-modal="true">
       <div className="ol-prompt" style={{ textAlign: "center" }}>
         <div style={{ fontSize: 40 }}>⚔️</div>
-        <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>{t("online_accepted_battle", ready.opponent.fullname || ready.opponent.username)}</div>
+        <div className="ol-prompt-line" style={{ color: "var(--gold)" }}>{t("online_accepted_battle", ready.opponent.fullname || ready.opponent.username).replace("⚔️", "").trim()}</div>
         <div style={{ fontSize: 30, fontWeight: 800, color: "#fff" }}>{ready.seconds_left}</div>
         <button type="button" className="ol-prompt-btn main" disabled={busy} onClick={async () => {
           const b = ready; skipped.current.add(b.line_id); setReady(null); setBusy(true);
