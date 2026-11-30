@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useSession } from "./lib/session";
 import { RouteMeta } from "./lib/seo";
 import { SessionProvider } from "./lib/session";
 import { LanguageProvider } from "./lib/i18n";
@@ -395,7 +396,10 @@ export default function App() {
           {/* Build Your Houses (Steve, 2026-11-05): your own houses, anyone's, and the boards. */}
           <Route path="/houses" element={<HousesPage />} />
           <Route path="/houses/:userId" element={<HousesPage />} />
-          <Route path="/features" element={<FeaturesPage />} />
+          {/* Steve, 2026-11-29: "After you transfer all the explanation from this page, this page is not needed any more" —
+              members go to Settings > Features (every feature, its explanation and its video). Signed out, the page stays
+              for Google, ad review and the sign-up wall's "see features" link (Settings is behind the wall). */}
+          <Route path="/features" element={<FeaturesOrSettings />} />
           {/* Gold Digger (Steve, 2026-11-17): the monthly board + Hall of Fame. Open signed out too. */}
           <Route path="/gold-digger" element={<GoldDiggerPage />} />
           <Route path="/puzzle" element={<PuzzlePage />} />
@@ -449,4 +453,10 @@ export default function App() {
       </LanguageProvider>
     </SessionProvider>
   );
+}
+
+/** /features: members -> Settings > Features (the directory page is retired for them, Steve 2026-11-29). */
+function FeaturesOrSettings() {
+  const { isLoggedIn } = useSession();
+  return isLoggedIn ? <Navigate to="/settings#features" replace /> : <FeaturesPage />;
 }

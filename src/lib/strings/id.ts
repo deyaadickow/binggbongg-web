@@ -3022,4 +3022,7 @@ export const id = {
   pz_close: "Tutup",
   fname_puzzle: "Bingg Bongg Puzzle",
   fblurb_puzzle: "Kepingan puzzle muncul di mana saja di aplikasi. Ketuk untuk melengkapi puzzle 1.000 barangmu, tukar cadangan dengan teman dan menangkan FBB gratis.",
+  fblurb_contest_requests: "Undangan kontes yang dikirim member lain kepadamu. Terima atau tolak di sini.",
+  fblurb_one_video: "Satu video yang menunjukkan 100+ fitur Bingg Bongg dari awal sampai akhir.",
+  fblurb_share_profile: "Bagikan link atau kode QR profilmu supaya orang bisa menemukan dan mengikutimu.",
 };

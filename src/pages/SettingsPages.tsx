@@ -159,6 +159,8 @@ export function SettingsHubPage() {
     if (!blurbByKey.has(f.nameKey)) blurbByKey.set(f.nameKey, f.blurbKey);
     if (f.videoKey && !blurbByKey.has(f.videoKey)) blurbByKey.set(f.videoKey, f.blurbKey);
   });
+  // The three rows that never had a directory tile.
+  blurbByKey.set("contest_pending_requests", "fblurb_contest_requests"); blurbByKey.set("ic_one_video", "fblurb_one_video"); blurbByKey.set("share_profile", "fblurb_share_profile");
   const blurbFor = (l: SideLink): StringKey | undefined => blurbByKey.get(l.label) ?? (vkFor(l) ? blurbByKey.get(vkFor(l) as string) : undefined);
   const { lang } = useT();
   const [videos, setVideos] = useState<Record<string, string>>({});

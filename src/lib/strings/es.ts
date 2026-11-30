@@ -2982,4 +2982,7 @@ export const es = {
   pz_close: "Cerrar",
   fname_puzzle: "Bingg Bongg Puzzle",
   fblurb_puzzle: "Las piezas aparecen en cualquier parte de la app. Tócalas para completar tu rompecabezas de 1,000 objetos, cambia repetidas con amigos y gana FBBs gratis.",
+  fblurb_contest_requests: "Invitaciones a concursos que te enviaron otros miembros. Acéptalas o recházalas aquí.",
+  fblurb_one_video: "Un video que muestra más de 100 funciones de Bingg Bongg de principio a fin.",
+  fblurb_share_profile: "Comparte el enlace o el código QR de tu perfil para que la gente te encuentre y te siga.",
 };

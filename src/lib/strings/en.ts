@@ -4065,4 +4065,7 @@ export const en = {
   pz_close: "Close",
   fname_puzzle: "Bingg Bongg Puzzle",
   fblurb_puzzle: "Puzzle pieces pop up anywhere in the app. Tap them to fill your 1,000-item puzzle, trade spares with friends and win free FBBs.",
+  fblurb_contest_requests: "Contest invitations other members sent you. Accept or decline them here.",
+  fblurb_one_video: "One video that shows 100+ Bingg Bongg features from start to finish.",
+  fblurb_share_profile: "Share your profile link or QR code so people can find and follow you.",
 } as const;

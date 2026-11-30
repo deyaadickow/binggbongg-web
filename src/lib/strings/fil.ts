@@ -3275,4 +3275,7 @@ export const fil = {
   pz_close: "Isara",
   fname_puzzle: "Bingg Bongg Puzzle",
   fblurb_puzzle: "Lumalabas ang mga piraso ng puzzle kahit saan sa app. I-tap para mabuo ang 1,000 mong puzzle, makipagpalitan sa kaibigan at manalo ng libreng FBBs.",
+  fblurb_contest_requests: "Mga imbitasyon sa contest na ipinadala sa iyo ng ibang miyembro. Tanggapin o tanggihan dito.",
+  fblurb_one_video: "Isang video na nagpapakita ng 100+ feature ng Bingg Bongg mula umpisa hanggang dulo.",
+  fblurb_share_profile: "I-share ang link o QR code ng profile mo para mahanap at ma-follow ka ng mga tao.",
 };
