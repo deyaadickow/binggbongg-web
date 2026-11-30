@@ -2575,3 +2575,21 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .bbshop-store-row.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
 .bbshop-store-row.off { opacity: .5; }
 @media (max-width: 420px) { .bbshop-store-row { grid-template-columns: 36px 1fr; } .bbshop-store-row img { width: 36px; height: 36px; } .bbshop-store-row .input { grid-column: 1 / -1; } }
+/* Shop showcase (Steve 2026-11-29): search on top, 2 videos side by side all the way down, tap -> product page */
+.bbshop-search-top { display: flex; gap: 8px; margin: 4px 0 12px; }
+.bbshop-search-top .input { flex: 1; min-width: 0; margin: 0; font-size: 16px; }
+.bbshop-search-top .btn { flex: none; padding: 0 16px; }
+.bbshop .bbshop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bbshop .bbshop-thumb { aspect-ratio: 9 / 16; overflow: hidden; }
+.bbshop .bbshop-thumb video, .bbshop .bbshop-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bbshop-thumb-store { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 12px); padding: 3px 8px 3px 3px; border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bbshop-thumb-store img { width: 18px !important; height: 18px !important; border-radius: 4px; flex: none; }
+.bbshop-back { background: none; border: 0; color: var(--gold); font-weight: 800; font-size: 16px; padding: 6px 0 10px; cursor: pointer; }
+.bbshop-item .bbshop-media { max-height: 72vh; }
+.bbshop-item-t { margin: 12px 0 4px; font-size: 22px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.bbshop-item .bbshop-buy { margin: 12px 0 6px; padding: 12px 14px; }
+.bbshop-buy-txt { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.bbshop-buy-txt strong { font-size: 19px; }
+.bbshop-buy-txt small { font-size: 12px; font-weight: 600; opacity: .8; }
+.bbshop-item .bbshop-buy { background: var(--gold); color: #000; border-color: var(--gold); }
+.bbshop-item .bbshop-buy:hover { filter: brightness(1.08); }

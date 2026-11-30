@@ -1,8 +1,8 @@
 // Bingg Bongg Shop — link listings (Steve, 2026-11-29). See lib/shopListings.ts. Three tabs: Shop (items of the
 // member's country), My Items (status, days left, Renew, Delete) and Post an item. Phones open this page in their own
 // signed-in web view (?country=&lang=). Text in English, Tagalog and Indonesian.
-import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { mediaUrl } from "../lib/api";
 import { useSession } from "../lib/session";
 import { PageTitle } from "../components/PageTitle";
@@ -19,7 +19,7 @@ const day = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDat
 
 const TX: Record<L, {
   title: string; tabShop: string; tabMine: string; tabPost: string; all: string; search: string; empty: string; closed: string;
-  hostNote: (store: string) => string; buyOn: (store: string) => string; by: string;
+  hostNote: (store: string) => string; buyOn: (store: string) => string; by: string; buyNow: string; back: string; notFound: string;
   special: (perDay: string, days: number, total: string, ends: string) => string; normal: (perDay: string, days: number, total: string) => string;
   postLead: string; store: string; link: string; linkHelp: string; itemTitle: string; desc: string; price: string; video: string; videoHelp: (s: number) => string;
   photos: (n: number) => string; pay: (total: string) => string; cash: (b: string) => string; addMoney: string; addOnWeb: string; locked: string; uploading: string;
@@ -31,7 +31,7 @@ const TX: Record<L, {
     title: "Bingg Bongg Shop", tabShop: "Shop", tabMine: "My Items", tabPost: "Post an item", all: "All", search: "Search the shop",
     empty: "No items here yet.", closed: "Bingg Bongg Shop is not open yet.",
     hostNote: (s) => `You buy on ${s}. Bingg Bongg only shows the item — the seller and ${s} handle the sale and delivery.`,
-    buyOn: (s) => `Buy on ${s}`, by: "Sold by",
+    buyOn: (s) => `Buy on ${s}`, by: "Sold by", buyNow: "Buy Now", back: "Back to the shop", notFound: "This item is not in the shop anymore.",
     special: (p, d, t, e) => `Launch special: ${p} a day — ${d} days for ${t} per item. Ends ${e}.`,
     normal: (p, d, t) => `${p} a day — ${d} days for ${t} per item, paid up front.`,
     postLead: "Show your product to Bingg Bongg members with a video and photos. Shoppers tap your link and buy on the store you sell on.",
@@ -52,7 +52,7 @@ const TX: Record<L, {
     title: "Bingg Bongg Shop", tabShop: "Shop", tabMine: "Mga Item Ko", tabPost: "Mag-post ng item", all: "Lahat", search: "Maghanap sa shop",
     empty: "Wala pang item dito.", closed: "Hindi pa bukas ang Bingg Bongg Shop.",
     hostNote: (s) => `Sa ${s} ka bibili. Ipinapakita lang ng Bingg Bongg ang item — ang seller at ang ${s} ang bahala sa bentahan at delivery.`,
-    buyOn: (s) => `Bilhin sa ${s}`, by: "Ibinebenta ni",
+    buyOn: (s) => `Bilhin sa ${s}`, by: "Ibinebenta ni", buyNow: "Bilhin Ngayon", back: "Bumalik sa shop", notFound: "Wala na sa shop ang item na ito.",
     special: (p, d, t, e) => `Launch special: ${p} kada araw — ${d} araw sa halagang ${t} bawat item. Hanggang ${e}.`,
     normal: (p, d, t) => `${p} kada araw — ${d} araw sa halagang ${t} bawat item, bayad muna.`,
     postLead: "Ipakita ang produkto mo sa mga miyembro ng Bingg Bongg gamit ang video at mga litrato. Pipindutin ng mamimili ang link mo at bibili sa store kung saan ka nagbebenta.",
@@ -73,7 +73,7 @@ const TX: Record<L, {
     title: "Bingg Bongg Shop", tabShop: "Toko", tabMine: "Barang Saya", tabPost: "Pasang barang", all: "Semua", search: "Cari di toko",
     empty: "Belum ada barang di sini.", closed: "Bingg Bongg Shop belum dibuka.",
     hostNote: (s) => `Kamu membeli di ${s}. Bingg Bongg hanya menampilkan barangnya — penjual dan ${s} yang mengurus penjualan dan pengiriman.`,
-    buyOn: (s) => `Beli di ${s}`, by: "Dijual oleh",
+    buyOn: (s) => `Beli di ${s}`, by: "Dijual oleh", buyNow: "Beli Sekarang", back: "Kembali ke toko", notFound: "Barang ini sudah tidak ada di toko.",
     special: (p, d, t, e) => `Promo peluncuran: ${p} per hari — ${d} hari seharga ${t} per barang. Berakhir ${e}.`,
     normal: (p, d, t) => `${p} per hari — ${d} hari seharga ${t} per barang, dibayar di muka.`,
     postLead: "Tunjukkan produkmu kepada anggota Bingg Bongg dengan video dan foto. Pembeli menekan link-mu dan membeli di toko tempat kamu berjualan.",
@@ -111,17 +111,22 @@ export function ShopListingsPage() {
   const [tab, setTab] = useState<"shop" | "mine" | "post">(() => (q.get("tab") === "mine" ? "mine" : q.get("tab") === "post" ? "post" : "shop"));
   const [settings, setSettings] = useState<ShopListingSettings | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [open, setOpen] = useState<ShopListing | null>(null);
+  const navigate = useNavigate();
+  const [term, setTerm] = useState(q.get("q") ?? "");
+  const [search, setSearch] = useState(q.get("q") ?? "");
+  // Steve, 2026-11-29: tap a video -> that product's own page (video, photos, description, Buy Now).
+  const keep = (() => { const k = new URLSearchParams(); for (const n of ["country", "lang"]) { const v = q.get(n); if (v) k.set(n, v); } const x = k.toString(); return x ? "?" + x : ""; })();
+  const openItem = (i: ShopListing) => navigate(`/bb-shop/item/${i.id}${keep}`);
 
   useEffect(() => {
     void fetchShopListingSettings(user?.id, country).then((s) => { setSettings(s); setLoaded(true); });
   }, [user?.id, country]);
 
-  // A shared link /bb-shop?item=<id> opens that item.
+  // An old shared link /bb-shop?item=<id> goes to that item's page.
   useEffect(() => {
     const id = Number(q.get("item"));
-    if (id > 0) void fetchShopListing(id, user?.id).then((it) => it && setOpen(it));
-  }, [q, user?.id]);
+    if (id > 0) navigate(`/bb-shop/item/${id}${keep}`, { replace: true });
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const priceLine = settings
     ? settings.special_active
@@ -132,6 +137,11 @@ export function ShopListingsPage() {
   return (
     <div className="page sell-ads bbshop" style={{ maxWidth: 820 }}>
       <PageTitle>{t.title}</PageTitle>
+      {/* Steve, 2026-11-29: "Please add search bar on top of the page". */}
+      <form className="bbshop-search bbshop-search-top" role="search" onSubmit={(e) => { e.preventDefault(); setSearch(term.trim()); setTab("shop"); }}>
+        <input className="input" type="search" enterKeyHint="search" value={term} onChange={(e) => { setTerm(e.target.value); if (!e.target.value.trim()) setSearch(""); }} placeholder={t.search} aria-label={t.search} />
+        <button className="btn" type="submit" aria-label={t.search}>🔍</button>
+      </form>
       <div className="aa-langs" role="group" aria-label="Language">
         {(["en", "tl", "id"] as L[]).map((l) => (
           <button key={l} className={l === lang ? "on" : ""} onClick={() => setLang(l)}>{({ en: "English", tl: "Tagalog", id: "Indonesia" } as const)[l]}</button>
@@ -151,33 +161,47 @@ export function ShopListingsPage() {
               </button>
             ))}
           </div>
-          {tab === "shop" && <ShopTab t={t} settings={settings} country={country} onOpen={setOpen} />}
-          {tab === "mine" && (isLoggedIn && user ? <MineTab t={t} myId={user.id} settings={settings} onOpen={setOpen} onPost={() => setTab("post")} /> : <div className="card pad"><Link to="/login">{t.signIn}</Link></div>)}
+          {tab === "shop" && <ShopTab t={t} settings={settings} country={country} search={search} onOpen={openItem} />}
+          {tab === "mine" && (isLoggedIn && user ? <MineTab t={t} myId={user.id} settings={settings} onOpen={openItem} onPost={() => setTab("post")} /> : <div className="card pad"><Link to="/login">{t.signIn}</Link></div>)}
           {tab === "post" && (isLoggedIn && user ? <PostTab t={t} myId={user.id} settings={settings} priceLine={priceLine} onDone={() => setTab("mine")} /> : <div className="card pad"><Link to="/login">{t.signIn}</Link></div>)}
         </>
       )}
-      {open && <ItemSheet t={t} item={open} myId={user?.id} onClose={() => setOpen(null)} />}
     </div>
   );
 }
 
 type T = (typeof TX)["en"];
 
+/** Steve, 2026-11-29: a showcase — 2 videos side by side, all the way down. Each tile plays its video (muted, looping)
+ *  only while it is on screen, so a long page never plays dozens of videos at once. */
 function ItemCard({ item, onOpen }: { item: ShopListing; onOpen: (i: ShopListing) => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && e.intersectionRatio > 0.5) void v.play().catch(() => {}); else v.pause();
+    }, { threshold: [0, 0.5, 1] });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   return (
     <button className="bbshop-card" onClick={() => onOpen(item)}>
-      <div className="bbshop-thumb">{item.images[0] ? <img src={item.images[0]} alt="" loading="lazy" /> : <span>🛍️</span>}{item.video && <span className="bbshop-play" aria-hidden>▶</span>}</div>
+      <div className="bbshop-thumb">
+        {item.video
+          ? <video ref={ref} src={item.video} poster={item.images[0]} muted loop playsInline preload="metadata" />
+          : item.images[0] ? <img src={item.images[0]} alt="" loading="lazy" /> : <span>🛍️</span>}
+        <span className="bbshop-thumb-store"><img src={storeLogo(item.store_key)} alt="" />{item.store_name}</span>
+      </div>
       <div className="bbshop-card-t">{item.title}</div>
-      <div className="bbshop-card-p">{formatItemPrice(item.price, item.currency)} <span className="bbshop-store"><img src={storeLogo(item.store_key)} alt="" />{item.store_name}</span></div>
+      {item.price !== null && <div className="bbshop-card-p">{formatItemPrice(item.price, item.currency)}</div>}
     </button>
   );
 }
 
-function ShopTab({ t, settings, country, onOpen }: { t: T; settings: ShopListingSettings; country: string; onOpen: (i: ShopListing) => void }) {
+function ShopTab({ t, settings, country, search, onOpen }: { t: T; settings: ShopListingSettings; country: string; search: string; onOpen: (i: ShopListing) => void }) {
   const { user } = useSession();
   const [store, setStore] = useState("");
-  const [term, setTerm] = useState("");
-  const [search, setSearch] = useState("");
   const [items, setItems] = useState<ShopListing[] | null>(null);
   const [more, setMore] = useState(false);
 
@@ -194,9 +218,6 @@ function ShopTab({ t, settings, country, onOpen }: { t: T; settings: ShopListing
 
   return (
     <>
-      <form className="bbshop-search" onSubmit={(e) => { e.preventDefault(); setSearch(term.trim()); }}>
-        <input className="input" value={term} onChange={(e) => setTerm(e.target.value)} placeholder={t.search} />
-      </form>
       <div className="bbshop-chips">
         <button className={store === "" ? "on" : ""} onClick={() => setStore("")}>{t.all}</button>
         {settings.stores.map((s) => <button key={s.key} className={store === s.key ? "on" : ""} onClick={() => setStore(s.key)}><img src={storeLogo(s.key)} alt="" />{s.name}</button>)}
@@ -209,42 +230,61 @@ function ShopTab({ t, settings, country, onOpen }: { t: T; settings: ShopListing
   );
 }
 
-function ItemSheet({ t, item, myId, onClose }: { t: T; item: ShopListing; myId?: number | null; onClose: () => void }) {
+/** The product's own page: video, photos, description, seller and Buy Now (to the store it sells on). */
+function ItemDetails({ t, item, myId }: { t: T; item: ShopListing; myId?: number | null }) {
   const [photo, setPhoto] = useState(-1); // -1 = the video
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
   const media = item.video && photo === -1
-    ? <video src={item.video} controls autoPlay playsInline className="bbshop-media" poster={item.images[0]} />
-    : <img src={item.images[Math.max(0, photo)]} alt="" className="bbshop-media" />;
+    ? <video key="v" src={item.video} controls autoPlay playsInline className="bbshop-media" poster={item.images[0]} />
+    : <img key={photo} src={item.images[Math.max(0, photo)]} alt="" className="bbshop-media" />;
   const buy = async () => {
     const w = window.open("", "_blank");
     const link = (await recordShopListingClick(item.id, myId)) || item.link;
     if (w) w.location.href = link; else window.location.href = link;
   };
   return (
-    <div className="bbshop-sheet" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="bbshop-sheet-in card" onClick={(e) => e.stopPropagation()}>
-        <button className="bbshop-x" onClick={onClose} aria-label={t.close}>✕</button>
-        {media}
-        <div className="bbshop-strip">
-          {item.video && <button className={photo === -1 ? "on" : ""} onClick={() => setPhoto(-1)}>▶</button>}
-          {item.images.map((src, i) => <button key={src} className={photo === i ? "on" : ""} onClick={() => setPhoto(i)}><img src={src} alt="" /></button>)}
-        </div>
-        <h3 style={{ margin: "10px 0 4px" }}>{item.title}</h3>
-        {item.price !== null && <div className="bbshop-price">{formatItemPrice(item.price, item.currency)}</div>}
-        <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{item.description}</p>
-        {item.seller && (
-          <Link className="bbshop-seller" to={`/profile/${item.seller.id}`}>
-            {item.seller.profile_image && <img src={mediaUrl(item.seller.profile_image)} alt="" />}
-            <span>{t.by} <strong>{item.seller.fullname || item.seller.username}</strong></span>
-          </Link>
-        )}
-        <button className="btn bbshop-buy" onClick={() => void buy()}><img className="bbshop-buy-logo" src={storeLogo(item.store_key)} alt="" />{t.buyOn(item.store_name)} ↗</button>
-        <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>{t.hostNote(item.store_name)}</p>
+    <div className="card pad bbshop-item">
+      {media}
+      <div className="bbshop-strip">
+        {item.video && <button className={photo === -1 ? "on" : ""} onClick={() => setPhoto(-1)} aria-label="Video">▶</button>}
+        {item.images.map((src, i) => <button key={src} className={photo === i ? "on" : ""} onClick={() => setPhoto(i)}><img src={src} alt="" /></button>)}
       </div>
+      <h2 className="bbshop-item-t">{item.title}</h2>
+      {item.price !== null && <div className="bbshop-price">{formatItemPrice(item.price, item.currency)}</div>}
+      <button className="btn bbshop-buy" onClick={() => void buy()}>
+        <img className="bbshop-buy-logo" src={storeLogo(item.store_key)} alt="" />
+        <span className="bbshop-buy-txt"><strong>{t.buyNow}</strong><small>{t.buyOn(item.store_name)} ↗</small></span>
+      </button>
+      <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.55, overflowWrap: "anywhere" }}>{item.description}</p>
+      {item.seller && (
+        <Link className="bbshop-seller" to={`/profile/${item.seller.id}`}>
+          {item.seller.profile_image && <img src={mediaUrl(item.seller.profile_image)} alt="" />}
+          <span>{t.by} <strong>{item.seller.fullname || item.seller.username}</strong></span>
+        </Link>
+      )}
+      <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>{t.hostNote(item.store_name)}</p>
+    </div>
+  );
+}
+
+/** Route /bb-shop/item/:id */
+export function ShopItemPage() {
+  const { user } = useSession();
+  const { id } = useParams();
+  const [q] = useSearchParams();
+  const country = (user?.country || q.get("country") || "").trim();
+  const t = TX[langFor(country, q.get("lang"))];
+  const [item, setItem] = useState<ShopListing | null | undefined>(undefined);
+  useEffect(() => {
+    setItem(undefined);
+    void fetchShopListing(Number(id), user?.id).then((it) => setItem(it));
+    window.scrollTo(0, 0);
+  }, [id, user?.id]);
+  // Opened straight from a shared link there is nothing to go back to: the arrow then goes to the shop.
+  const backTo = window.history.length > 1 ? undefined : `/bb-shop${window.location.search}`;
+  return (
+    <div className="page bbshop" style={{ maxWidth: 640 }}>
+      <PageTitle backTo={backTo}>{t.title}</PageTitle>
+      {item === undefined ? <p className="muted">…</p> : item === null ? <div className="card pad"><p style={{ margin: 0 }}>{t.notFound}</p></div> : <ItemDetails t={t} item={item} myId={user?.id} />}
     </div>
   );
 }

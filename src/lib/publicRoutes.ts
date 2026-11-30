@@ -37,6 +37,8 @@ const EXACT = new Set<string>([
 ]);
 
 const PREFIXES = [
+  // Bingg Bongg Shop (2026-11-29): one product's page, so a shared item link opens for anyone.
+  "/bb-shop/item/",
   // A member's invite link: who invited you, their video, their code (prefilled on the wall).
   "/invite/",
   // The public share pages of a member's Bingg Bongg Song and Bingg Bongg Video Ad.
