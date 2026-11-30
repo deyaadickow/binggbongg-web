@@ -1862,6 +1862,7 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .ic-btn { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; background: #000; border: 2px solid var(--gold-border); border-radius: 16px; color: var(--gold); font-weight: 800; font-size: 16px; line-height: 1.35; text-align: center; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 .ic-btn:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
 .ic-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+button.ic-btn { font-family: inherit; cursor: pointer; }
 .ic-count { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--gold-border); background: rgba(0,0,0,.7); color: var(--gold); font-size: 12px; font-weight: 700; pointer-events: none; }
 @media (max-width: 700px) { .ic-page { padding-bottom: 120px; } }
 /* Steve, 2026-11-23: "Give this page a little color and add 2 red stars in each box one on each

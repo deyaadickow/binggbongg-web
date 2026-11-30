@@ -72,8 +72,9 @@ function SettingsBox({ title, id, children }: { title?: string; id?: string; chi
   );
 }
 
-/** The whole Settings list as a page — what phones and narrow screens use instead of the sidebar. */
-export function SettingsHubPage() {
+/** Every feature A→Z with its explanation and video (Steve, 2026-11-30: on the Bingg Bongg Information page, under the
+ *  member count and the three boxes — "and remove the feature section from settings"). Was Settings > Features. */
+export function FeaturesBox() {
   const { t } = useT();
   const { user, isLoggedIn, signOut } = useSession();
   const contestOn = useContestOn();
@@ -88,7 +89,6 @@ export function SettingsHubPage() {
   const placed = new Set([...BOX_SETTINGS, ...BOX_GENERAL, ...BOX_LAST]);
   const first = pick(BOX_FEATURES_FIRST);
   BOX_FEATURES_FIRST.forEach((r) => placed.add(r));
-  const store = all.filter((l) => l.external);
   // The same page, or the same name, twice is one row (Daily Horoscope is in two sidebar lists).
   const seen = new Set<string>([...BOX_SETTINGS, ...BOX_GENERAL, ...BOX_LAST]);
   const names = new Set<string>();
@@ -193,10 +193,6 @@ export function SettingsHubPage() {
       </div>
     );
   };
-  const row = (l: SideLink) => <SideLinkItem key={l.to + l.label} link={l} onSignOut={signOut} big />;
-  const box2 = pick(BOX_SETTINGS);
-  const box5 = pick(BOX_LAST);
-  const boxTop = pick(["/settings/delete-account"]);
   // /settings#features (the Bingg Bongg page's "Features" box, Steve 2026-11-25) opens at the Features
   // list. Run after paint; again once anything above has loaded and pushed it down.
   const { hash } = useLocation();
@@ -214,14 +210,7 @@ export function SettingsHubPage() {
     return () => { window.clearTimeout(a); window.clearTimeout(b); };
   }, [hash]);
   return (
-    <Page title={t("settings")}>
-      {/* Steve, 2026-11-27: "In Settings Please start from the top... Delete Account / Features First /
-          Switches Second / Settings Third / General Fourth / Log Out / Delete". The same Delete Account
-          row (signed in only) first, then the whole boxes in that order. */}
-      {/* Steve, 2026-11-28: "Above "Delete Account" button please add... "Total Members On Bingg Bongg" and keep
-          counting." Everyone sees it; information only, so Delete Account stays the first button. */}
-      <MemberCountBox />
-      {boxTop.length > 0 && <SettingsBox>{boxTop.map(row)}</SettingsBox>}
+    <>
       {/* Steve, 2026-11-29: "On top you can add exactly how many features and videos Bingg Bongg has in real time."
           Counted from this list and the server's feature videos each time the page opens. */}
       {Object.keys(videos).length > 0 && (
@@ -231,6 +220,31 @@ export function SettingsHubPage() {
       {playing != null && feed.length > 0 && (
         <FeatureVideoPlayer items={feed.map((x) => x.item)} start={playing} onClose={() => setPlaying(null)} country={user?.country} />
       )}
+    </>
+  );
+}
+
+/** The whole Settings list as a page — what phones and narrow screens use instead of the sidebar. Features moved to
+ *  the Bingg Bongg Information page (Steve, 2026-11-30: "remove the feature section from settings"). */
+export function SettingsHubPage() {
+  const { t } = useT();
+  const { user, isLoggedIn, signOut } = useSession();
+  const contestOn = useContestOn();
+  const podcastOn = usePodcastEnabled();
+  const all = sidebarSections(user?.id ?? null, contestOn, podcastOn).flatMap((sec) => sec.links)
+    .filter((l) => !l.needsLogin || isLoggedIn);
+  const byRoute = new Map(all.map((l) => [l.to, l]));
+  const pick = (routes: string[]) => routes.map((r) => byRoute.get(r)).filter((l): l is SideLink => !!l);
+  const store = all.filter((l) => l.external);
+  const row = (l: SideLink) => <SideLinkItem key={l.to + l.label} link={l} onSignOut={signOut} big />;
+  const box2 = pick(BOX_SETTINGS);
+  const box5 = pick(BOX_LAST);
+  const boxTop = pick(["/settings/delete-account"]);
+  return (
+    <Page title={t("settings")}>
+      {/* Steve, 2026-11-28: "Total Members On Bingg Bongg" above Delete Account. */}
+      <MemberCountBox />
+      {boxTop.length > 0 && <SettingsBox>{boxTop.map(row)}</SettingsBox>}
       {isLoggedIn && <SettingsBox title={t("set_box_switches")}><SettingsSwitches /></SettingsBox>}
       {box2.length > 0 && <SettingsBox title={t("set_box_settings")}>{box2.map(row)}</SettingsBox>}
       <SettingsBox title={t("general")}>{pick(BOX_GENERAL).map(row)}{store.map(row)}</SettingsBox>

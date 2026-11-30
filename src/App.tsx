@@ -460,5 +460,5 @@ export default function App() {
 /** /features: members -> Settings > Features (the directory page is retired for them, Steve 2026-11-29). */
 function FeaturesOrSettings() {
   const { isLoggedIn } = useSession();
-  return isLoggedIn ? <Navigate to="/settings#features" replace /> : <FeaturesPage />;
+  return isLoggedIn ? <Navigate to="/go-live#features" replace /> : <FeaturesPage />;
 }

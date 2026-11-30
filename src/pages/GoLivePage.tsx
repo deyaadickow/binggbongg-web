@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../lib/api";
 import { useSession } from "../lib/session";
 import { Notice } from "../components/Common";
-import { tt, useT, type StringKey } from "../lib/i18n";
+import { tt, useT } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
 import { requireVerified } from "../lib/verifyEmail";
 import { StartPodcastLink } from "./PodcastPages";
@@ -11,41 +11,31 @@ import { SingingRecorder } from "../components/SingingRecorder";
 import { scDemo } from "../lib/singingContest";
 import { SD_MODE, saveSpeedDatingBirthday, sdReasonText, useSpeedDatingEnabled } from "../lib/speedDating";
 import { SpeedDatingBirthdaySheet, SpeedDatingToggle } from "../components/SpeedDating";
+import { MemberCountBox } from "../components/MemberCountBox";
+import { FeaturesBox } from "./SettingsPages";
 
 /** Steve, 2026-11-25: the Bingg Bongg button's page IS the Information Center now — "add all the links
  *  from the information center on this page and delete the information center link". Every box is the
  *  Information Center's gold box with a red star each side, All Country Battles included (no longer
  *  blue), plus a new "Features" box that opens Settings at its Features list. Country VS Country is back
  *  (2026-11-25, Philippines vs Indonesia only): the "Indonesia VS Philippines" box is its entry here. */
-// Steve, 2026-11-29: "This is getting too confusing, I want to clean up this page, what ever features and video
-// there is here i want the on the next page" — every feature and video link moved to Settings > Features (each row
-// with its video on the right). Only Upload Videos, Upload Photos and Go Live stay, plus one Features box to them.
-const BB_LINKS: { to: string; key: StringKey }[] = [
-  { to: "/settings#features", key: "set_box_features" },
-];
-
-function BinggBonggLinks() {
-  const { t } = useT();
-  return (
-    <nav className="ic-list" style={{ marginTop: 12 }} aria-label={t("information_center")}>
-      {BB_LINKS.map((it) => (
-        <Link key={it.key} to={it.to} className={it.key === "set_box_features" ? "ic-btn ic-blink" : "ic-btn"}>
-          <span className="ic-star" aria-hidden>★</span>
-          <span className="ic-label">{t(it.key)}</span>
-          <span className="ic-star" aria-hidden>★</span>
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
+// Steve, 2026-11-30: "When you click the Bingg Bongg Information on main page, Put Total members count on top, Then, I
+// want the three boxes with go live below the members count, then all the features below the three boxes. and remove
+// the feature section from settings." The Features list (FeaturesBox, was Settings > Features) is on this page now.
 /** Steve, 2026-11-26: "We forgot the buttons for uploading videos and photos on the bingg bongg information
  *  button." Upload Video, right under it Upload Photos (his 09-17 order), then Singing Contest, above Go Live — the same pages the
  *  sidebar's Upload Video / Upload Photos open. Same gold box with red stars as the links below. */
-function UploadButtons() {
+function UploadButtons({ onGoLive, busy }: { onGoLive?: () => void; busy?: boolean }) {
   const { t } = useT();
   return (
     <div className="ic-list" style={{ margin: "12px 0" }}>
+      {onGoLive && (
+        <button type="button" className="ic-btn" onClick={onGoLive} disabled={busy}>
+          <span className="ic-star" aria-hidden>★</span>
+          <span className="ic-label">{busy ? "…" : t("go_live")}</span>
+          <span className="ic-star" aria-hidden>★</span>
+        </button>
+      )}
       <Link to="/upload" className="ic-btn">
         <span className="ic-star" aria-hidden>★</span>
         <span className="ic-label">🎬 {t("upload_video")}</span>
@@ -85,6 +75,7 @@ export function GoLivePage() {
 
   useEffect(() => {
     if (!isLoggedIn && !recDemo) return;
+    if (!singing) return; // 2026-11-30: no camera preview on the Bingg Bongg page; the live room opens the camera
     let cancelled = false;
     navigator.mediaDevices?.getUserMedia({ video: { facingMode: "user" }, audio: true })
       .then((stream) => {
@@ -98,7 +89,7 @@ export function GoLivePage() {
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     };
-  }, [isLoggedIn, recDemo]);
+  }, [isLoggedIn, recDemo, singing]);
 
   async function goLive() {
     if (!user) return;
@@ -139,47 +130,57 @@ export function GoLivePage() {
 
   if (!isLoggedIn) return (
     <div className="page" style={{ maxWidth: 560 }}>
-      <PageTitle>{t("go_live")}</PageTitle>
-      <UploadButtons />
+      <PageTitle>Bingg Bongg</PageTitle>
+      <MemberCountBox />
       <Notice>{tn("sign_in_to_go_live", <Link to="/login">{t("sign_in")}</Link>)}</Notice>
-      <BinggBonggLinks />
+      <UploadButtons />
+      <FeaturesBox />
+    </div>
+  );
+
+  const sdSheet = sdBirthday && (
+    <SpeedDatingBirthdaySheet onClose={() => setSdBirthday(false)} onSave={async (dob) => {
+      if (!user) return null;
+      const r = await saveSpeedDatingBirthday(user.id, dob);
+      if (!r.ok) return sdReasonText(r.reason, r.message);
+      setSdBirthday(false);
+      void goLive();
+      return null;
+    }} />
+  );
+
+  // The Bingg Bongg Information page (Steve, 2026-11-30): Total Members on top, then Go Live / Upload Videos / Upload
+  // Photos, then every feature.
+  if (!singing) return (
+    <div className="page" style={{ maxWidth: 560 }}>
+      <PageTitle>Bingg Bongg</PageTitle>
+      <MemberCountBox />
+      <UploadButtons onGoLive={goLive} busy={busy} />
+      {sdEnabled && <SpeedDatingToggle on={speedDating} onChange={setSpeedDating} />}
+      {error && <div style={{ margin: "12px 0" }}><Notice error>{error}</Notice></div>}
+      {sdSheet}
+      <StartPodcastLink />
+      <FeaturesBox />
+      <p className="center" style={{ fontSize: 13, marginTop: 14 }}>
+        {tn("playing_a_game_on_your_computer", <Link to="/go-live/computer">{t("go_live_from_your_pc_with_obs")}</Link>)}
+      </p>
     </div>
   );
 
   return (
     <div className="page" style={{ maxWidth: 560 }}>
       <PageTitle>{t("go_live")}</PageTitle>
-      {/* The Information Center's video banner on top (Steve, 2026-11-25): swipe for the next, tap plays it. */}
-      {singing ? (
-        <div style={{ margin: "10px 0", padding: "12px 14px", border: "2px solid #F0C420", borderRadius: 14, background: "#000", color: "#F0C420", fontWeight: 700, textAlign: "center" }}>
-          <div style={{ fontSize: 18, fontWeight: 900 }}>{t("sc_live_tag")}</div>
-          <div style={{ fontSize: 14, marginTop: 4 }}>{t("sc_golive_note")}</div>
-        </div>
-      ) : <UploadButtons />}
+      <div style={{ margin: "10px 0", padding: "12px 14px", border: "2px solid #F0C420", borderRadius: 14, background: "#000", color: "#F0C420", fontWeight: 700, textAlign: "center" }}>
+        <div style={{ fontSize: 18, fontWeight: 900 }}>{t("sc_live_tag")}</div>
+        <div style={{ fontSize: 14, marginTop: 4 }}>{t("sc_golive_note")}</div>
+      </div>
       <div className="card" style={{ aspectRatio: "9 / 12", background: "#000", display: "grid", placeItems: "center" }}>
         {previewError ? <p className="muted center" style={{ padding: 20 }}>{previewError}</p> : <video ref={videoRef} autoPlay muted playsInline style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
       </div>
-      {sdEnabled && !singing && <SpeedDatingToggle on={speedDating} onChange={setSpeedDating} />}
       {error && <div style={{ marginTop: 12 }}><Notice error>{error}</Notice></div>}
-      {sdBirthday && (
-        <SpeedDatingBirthdaySheet onClose={() => setSdBirthday(false)} onSave={async (dob) => {
-          if (!user) return null;
-          const r = await saveSpeedDatingBirthday(user.id, dob);
-          if (!r.ok) return sdReasonText(r.reason, r.message);
-          setSdBirthday(false);
-          void goLive();
-          return null;
-        }} />
-      )}
       <button className="btn block" style={{ marginTop: 14, minHeight: 52, fontSize: 17 }} onClick={goLive} disabled={busy}>
-        {busy ? "Starting…" : sdOn ? `💛 ${t("go_live")}` : "Go Live"}
+        {busy ? "Starting…" : "Go Live"}
       </button>
-      {/* The "Join the … whole country battle Now" button under Go Live was removed (Steve,
-          2026-11-24: "Remove the join the american whole country from this page"); in its place
-          the Information Center's buttons — since 2026-11-25 all of them, gold with red stars. */}
-      {!singing && <BinggBonggLinks />}
-      {/* Bingg Bongg Podcast (Steve, 2026-11-10) — right under Go Live, only while switched on. */}
-      {!singing && <StartPodcastLink />}
       {previewError && <p className="muted center" style={{ fontSize: 13, marginTop: 8 }}>{t("you_can_still_go_live_and_turn_the_camer")}</p>}
       <p className="muted center" style={{ fontSize: 13, marginTop: 8 }}>{t("your_followers_see_you_in_live_now_the_m")}</p>
       {/* Steve, 2026-10-03 — the gamers' route in. Someone with a capture card and OBS is not

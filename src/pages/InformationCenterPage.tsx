@@ -101,7 +101,7 @@ export function InformationCenterPage() {
     { to: "/ads-for-referrals?video=en", key: "ic_million" },
     // All Country Battles + Country VS Country moved to the Go Live page (Steve, 2026-11-24: "Remove the All
     // country battle and country VS country battle from here and add them to Bingg Bongg Go Live page").
-    { to: "/settings#features", key: "tab_70_features" },
+    { to: "/go-live#features", key: "tab_70_features" },
     { to: "/feature-videos", key: "tab_70_videos" },
     { to: "/one-video", key: "ic_one_video" },
     // Steve, 2026-11-23: "Remove Our Ads, Remove BB Algorithm from here and add it to 100+ Features
