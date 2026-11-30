@@ -2901,6 +2901,8 @@ export const es = {
   fname_advertising_agencies: "Agencias de Publicidad",
   fname_ad_agent: "Agente de Publicidad",
   fblurb_ad_agent: "Todo miembro puede serlo: inscribe negocios locales (hacemos su anuncio gratis), trae anunciantes y nuevos miembros, y gana de cada uno.",
+  fname_bb_shop: "Bingg Bongg Shop",
+  fblurb_bb_shop: "Muestra lo que vendes con un video y fotos, con tu propio enlace a Amazon, Walmart, TikTok Shop y más.",
   fblurb_advertising_agencies: "Las agencias ganan el 5% de lo que gana cada miembro que inscriben, hasta $1.000.000, más una comisión por cada anuncio que traen. Explicación completa y videos en tu idioma.",
   fname_partnership: "Socio de Bingg Bongg",
   fblurb_partnership: "Creadores con muchos seguidores transmiten en vivo y compiten con 1 a 3 miembros que traen, y ganan más con cada regalo que reciben en batallas por tiempo limitado. Solicítalo con tus redes sociales.",

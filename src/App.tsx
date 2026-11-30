@@ -62,6 +62,7 @@ import { LandingPage } from "./pages/LandingPage";
 import { AgenciesPage } from "./pages/AgenciesPage";
 import { SellAdsPage } from "./pages/SellAdsPage";
 import { AdAgentPage } from "./pages/AdAgentPage";
+import { ShopListingsPage } from "./pages/ShopListingsPage";
 import { BusinessAdReviewPage, SellAdsNewPage } from "./pages/BusinessAdPages";
 import { useEffect, type ReactNode } from "react";
 import { post } from "./lib/api";
@@ -368,6 +369,7 @@ export default function App() {
           <Route path="/settings/advertise/new" element={<CreateVideoAdPage />} />
           <Route path="/sell-ads" element={<SellAdsPage />} />
           <Route path="/ad-agent" element={<AdAgentPage />} />
+          <Route path="/bb-shop" element={<ShopListingsPage />} />
           <Route path="/sell-ads/new" element={<SellAdsNewPage />} />
           <Route path="/business-ad/:token" element={<BusinessAdReviewPage />} />
           <Route path="/settings/advertise/:id/analytics" element={<AdAnalyticsPage />} />

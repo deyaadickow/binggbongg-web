@@ -41,6 +41,7 @@ import { useSingingContestEnabled } from "../lib/singingContest";
 import { partnerEntryVisible, useMyPartnership } from "../lib/partnership";
 import { useSpeedDatingEnabled } from "../lib/speedDating";
 import { usePuzzleEnabled } from "../lib/puzzle";
+import { useShopListingsEnabled } from "../lib/shopListings";
 
 export interface Feature {
   icon: string;
@@ -76,6 +77,7 @@ export interface Feature {
   partnerOnly?: true;
   /** Shown only while Bingg Bongg Speed Dating is switched on (fetchSpeedDatingEnabled). */
   speedDatingOnly?: true;
+  shopListingsOnly?: true;
   /** Shown only while Bingg Bongg Puzzle is on for this member (fetchPuzzleEnabled). */
   puzzleOnly?: true;
 }
@@ -100,6 +102,8 @@ export const FEATURES: Section[] = [
       { icon: "🏢", nameKey: "fname_advertising_agencies", blurbKey: "fblurb_advertising_agencies", to: "/agencies" },
       // Advertising Agent (Steve, 2026-11-29: "'Advertising Agent': every member can become one."), next to the other two.
       { icon: "🧑‍💼", nameKey: "fname_ad_agent", blurbKey: "fblurb_ad_agent", to: "/ad-agent" },
+      // Bingg Bongg Shop — link listings (Steve, 2026-11-29). Hidden until the Shop Listings switch is on.
+      { icon: "🛍️", nameKey: "fname_bb_shop", blurbKey: "fblurb_bb_shop", to: "/bb-shop", shopListingsOnly: true },
       // Sell Ads in Your Town (Steve, 2026-11-29): members sign up local businesses and earn the ad commission.
       { icon: "🏪", nameKey: "fname_sell_ads", blurbKey: "fblurb_sell_ads", to: "/sell-ads" },
       // Bingg Bongg Speed Dating (Steve, 2026-11-28): opens Go Live with Speed Dating on. Hidden until speed_dating_enabled is on.
@@ -471,9 +475,10 @@ export function FeaturesPage() {
   const hasPartner = partnerEntryVisible(useMyPartnership(user?.id));
   const hasSpeedDating = useSpeedDatingEnabled();
   const hasPuzzle = usePuzzleEnabled();
+  const hasShopListings = useShopListingsEnabled();
   const shown = FEATURES.map((s) => ({
     ...s,
-    features: s.features.filter((f) => (hasContest || !f.contestOnly) && (hasPodcast || !f.podcastOnly) && (hasFreeCoins || !f.freeCoinsOnly) && (hasSinging || !f.singingOnly) && (hasPartner || !f.partnerOnly) && (hasSpeedDating || !f.speedDatingOnly) && (hasPuzzle || !f.puzzleOnly)),
+    features: s.features.filter((f) => (hasContest || !f.contestOnly) && (hasPodcast || !f.podcastOnly) && (hasFreeCoins || !f.freeCoinsOnly) && (hasSinging || !f.singingOnly) && (hasPartner || !f.partnerOnly) && (hasSpeedDating || !f.speedDatingOnly) && (hasPuzzle || !f.puzzleOnly) && (hasShopListings || !f.shopListingsOnly)),
   }));
   const numbers = featureNumbers(shown);
   // Every tile's own video, in the directory's order, so the player can scroll from one feature's

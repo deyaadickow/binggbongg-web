@@ -3984,6 +3984,8 @@ export const en = {
   fname_advertising_agencies: "Advertising Agencies",
   fname_ad_agent: "Advertising Agent",
   fblurb_ad_agent: "Every member can become one: sign up local businesses (we make their ad free), bring advertisers and new members, and earn from each.",
+  fname_bb_shop: "Bingg Bongg Shop",
+  fblurb_bb_shop: "Show what you sell with a video and photos, with your own link to Shopee, Lazada, TikTok Shop, Amazon and more.",
   fblurb_advertising_agencies: "Agencies earn 5% of what every member they sign up earns, up to $1,000,000, plus a commission on every ad they bring. Full explainer and videos in your language.",
   fname_partnership: "Bingg Bongg Partner",
   fblurb_partnership: "Creators with a big following go live and battle with 1 to 3 members they bring, and earn more from every gift they receive in battles for a limited time. Apply with your social accounts.",

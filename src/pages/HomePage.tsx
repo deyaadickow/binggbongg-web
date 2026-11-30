@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useShopListingsEnabled } from "../lib/shopListings";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { post, type Post } from "../lib/api";
 import { fetchFeedBatch, findingUserId, type FeedTab } from "../lib/finding";
@@ -134,6 +135,7 @@ export function HomePage() {
     return () => { live = false; };
   }, [lang]);
   const hasContest = useContestOn();
+  const shopOn = useShopListingsEnabled();
   const promoFeatures = useMemo(() => {
     const byKey: Record<string, Feature> = {};
     for (const f of FEATURES.flatMap((sec) => sec.features)) {
@@ -170,6 +172,9 @@ export function HomePage() {
         <button type="button" className="feed-live-btn" onClick={openLive} disabled={liveBusy} aria-busy={liveBusy}>
           {t("live")}
         </button>
+        {/* Steve, 2026-11-29: "Please put "Shop" next to the live button on main page." Bingg Bongg Shop (link
+            listings) — shown only while its switch is on, so there is never a button to a closed shop. */}
+        {shopOn && <button type="button" className="feed-live-btn" onClick={() => navigate("/bb-shop")}>Shop</button>}
         {/* The three feeds side by side (Steve, 2026-11-16), gold underline on the active one. */}
         <div className="fnd-feed-tabs" role="tablist">
           {(["nearby", "friends", "following", "foryou"] as const).map((k) => (
