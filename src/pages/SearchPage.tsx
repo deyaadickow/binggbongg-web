@@ -51,6 +51,7 @@ export function SearchPage() {
   }, [showParam]);
   const [country, setCountry] = useState("");
   const [countries, setCountries] = useState<CountryOpt[]>([]);
+  const [countryOpen, setCountryOpen] = useState(false);
   // How many are online in each group — a green dot on that box when > 0 (Steve, 2026-11-08).
   const [counts, setCounts] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -242,15 +243,29 @@ export function SearchPage() {
           </button>
         ))}
       </div>
-      <select className="input online-country" aria-label={t("online_country_pick")} value={country}
-        onChange={(e) => { setCountry(e.target.value); setOnline(null); setTab("online"); }}>
-        <option value="">🌍 {t("online_country_all")}</option>
-        {countries.map((c) => (
-          <option key={c.name} value={c.name}>
-            {c.flag ? c.flag + " " : ""}{c.name}{c.live ? ` · 🔴 ${c.live}` : ""}{c.online ? ` · 🟢 ${c.online}` : ""}
-          </option>
-        ))}
-      </select>
+      <button type="button" className="online-country" aria-haspopup="dialog" aria-label={t("online_country_pick")}
+        onClick={() => setCountryOpen(true)}>
+        <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : `🌍 ${t("online_country_all")}`}</span>
+        <span aria-hidden className="online-drop-caret">▾</span>
+      </button>
+      {countryOpen && (
+        // Black and gold (Steve, 2026-11-30: "Design this page as well").
+        <div className="ol-prompt-back" role="dialog" aria-modal="true" aria-label={t("online_country_pick")} onClick={() => setCountryOpen(false)}>
+          <div className="ol-country-card" onClick={(e) => e.stopPropagation()}>
+            <div className="ol-country-title">✦ {t("online_country_pick")} ✦</div>
+            <div className="ol-country-list">
+              {[{ name: "", flag: "🌍", members: 0, online: 0, live: 0 }, ...countries].map((c) => (
+                <button key={c.name || "_all"} type="button" className={"ol-country-row" + (c.name === country ? " on" : "")}
+                  onClick={() => { setCountry(c.name); setOnline(null); setTab("online"); setCountryOpen(false); }}>
+                  <span>{c.flag} {c.name || t("online_country_all")}</span>
+                  <span className="ol-country-n">{c.live ? `🔴 ${c.live} ` : ""}{c.online ? `🟢 ${c.online}` : ""}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" className="ol-country-cancel" onClick={() => setCountryOpen(false)}>{t("cancel")}</button>
+          </div>
+        </div>
+      )}
       <div className="tabs search-uniform" style={{ marginBottom: 14 }}>
         {(["all", "friends", "following", "followers"] as const).map((s) => (
           <button key={s} className={tab === "online" && scope === s ? "active" : ""}
