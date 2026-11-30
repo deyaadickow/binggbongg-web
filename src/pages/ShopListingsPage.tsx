@@ -20,7 +20,7 @@ const day = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDat
 const TX: Record<L, {
   title: string; tabShop: string; tabMine: string; tabPost: string; all: string; search: string; empty: string; closed: string;
   hostNote: (store: string) => string; buyOn: (store: string) => string; by: string; buyNow: string; back: string; notFound: string;
-  special: (perDay: string, days: number, total: string, ends: string) => string; normal: (perDay: string, days: number, total: string) => string;
+  special: (perDay: string, days: number, total: string) => string; normal: (perDay: string, days: number, total: string) => string;
   postLead: string; store: string; link: string; linkHelp: string; itemTitle: string; desc: string; price: string; video: string; videoHelp: (s: number) => string;
   photos: (n: number) => string; pay: (total: string) => string; cash: (b: string) => string; addMoney: string; addOnWeb: string; locked: string; uploading: string;
   needVideo: string; needPhoto: string; needLink: string; noLinks: string; tooLong: (s: number) => string; signIn: string;
@@ -32,7 +32,7 @@ const TX: Record<L, {
     empty: "No items here yet.", closed: "Bingg Bongg Shop is not open yet.",
     hostNote: (s) => `You buy on ${s}. Bingg Bongg only shows the item — the seller and ${s} handle the sale and delivery.`,
     buyOn: (s) => `Buy on ${s}`, by: "Sold by", buyNow: "Buy Now", back: "Back to the shop", notFound: "This item is not in the shop anymore.",
-    special: (p, d, t, e) => `Launch special: ${p} a day — ${d} days for ${t} per item. Ends ${e}.`,
+    special: (p, d, t) => `Launch promotion: ${p} a day. Pay for ${d} days up front — only ${t} per item.`,
     normal: (p, d, t) => `${p} a day — ${d} days for ${t} per item, paid up front.`,
     postLead: "Show your product to Bingg Bongg members with a video and photos. Shoppers tap your link and buy on the store you sell on.",
     store: "Paste your product link next to the store you sell it on", link: "Your product link", linkHelp: "Open the product in the store app, tap Share, copy the link and paste it next to that store. Only links to these stores are allowed.",
@@ -44,7 +44,7 @@ const TX: Record<L, {
     status: { active: "Live", pending_review: "Being checked", expired: "Ran out", rejected: "Not approved", removed: "Removed" },
     daysLeft: (n) => `${n} day${n === 1 ? "" : "s"} left`, ends: (d) => `Ends ${d}`, renew: (t) => `Renew for ${t}`,
     renewNote: (d, p) => `Renew = ${d} more days at ${p} a day. You can renew in the last 3 days or after it runs out. Nothing renews by itself.`,
-    del: "Delete", delConfirm: "Delete this item? There is no refund.", views: "views", taps: "taps on your link", specialPlan: "Launch special",
+    del: "Delete", delConfirm: "Delete this item? There is no refund.", views: "views", taps: "taps on your link", specialPlan: "Launch promotion",
     noItems: "You have no items yet.", postFirst: "Post your first item", close: "Close",
     rules: ["Only real products you sell, linked to the store you sell them on.", "No adult, violent, fake or copied-brand products.", "Every video and photo is checked. If an item is not approved, your money goes back to your Cash Account.", "Bingg Bongg is not the seller. Payment, delivery and returns happen on the store."],
   },
@@ -53,7 +53,7 @@ const TX: Record<L, {
     empty: "Wala pang item dito.", closed: "Hindi pa bukas ang Bingg Bongg Shop.",
     hostNote: (s) => `Sa ${s} ka bibili. Ipinapakita lang ng Bingg Bongg ang item — ang seller at ang ${s} ang bahala sa bentahan at delivery.`,
     buyOn: (s) => `Bilhin sa ${s}`, by: "Ibinebenta ni", buyNow: "Bilhin Ngayon", back: "Bumalik sa shop", notFound: "Wala na sa shop ang item na ito.",
-    special: (p, d, t, e) => `Launch special: ${p} kada araw — ${d} araw sa halagang ${t} bawat item. Hanggang ${e}.`,
+    special: (p, d, t) => `Promo sa launch: ${p} kada araw. ${d} araw lang ang babayaran muna — ${t} lang bawat item.`,
     normal: (p, d, t) => `${p} kada araw — ${d} araw sa halagang ${t} bawat item, bayad muna.`,
     postLead: "Ipakita ang produkto mo sa mga miyembro ng Bingg Bongg gamit ang video at mga litrato. Pipindutin ng mamimili ang link mo at bibili sa store kung saan ka nagbebenta.",
     store: "I-paste ang product link mo sa tabi ng store kung saan mo ito ibinebenta", link: "Ang product link mo", linkHelp: "Buksan ang produkto sa store app, pindutin ang Share, kopyahin ang link at i-paste sa tabi ng store na iyon. Link lang ng mga store na ito ang puwede.",
@@ -74,7 +74,7 @@ const TX: Record<L, {
     empty: "Belum ada barang di sini.", closed: "Bingg Bongg Shop belum dibuka.",
     hostNote: (s) => `Kamu membeli di ${s}. Bingg Bongg hanya menampilkan barangnya — penjual dan ${s} yang mengurus penjualan dan pengiriman.`,
     buyOn: (s) => `Beli di ${s}`, by: "Dijual oleh", buyNow: "Beli Sekarang", back: "Kembali ke toko", notFound: "Barang ini sudah tidak ada di toko.",
-    special: (p, d, t, e) => `Promo peluncuran: ${p} per hari — ${d} hari seharga ${t} per barang. Berakhir ${e}.`,
+    special: (p, d, t) => `Promo peluncuran: ${p} per hari. Bayar ${d} hari di muka — hanya ${t} per barang.`,
     normal: (p, d, t) => `${p} per hari — ${d} hari seharga ${t} per barang, dibayar di muka.`,
     postLead: "Tunjukkan produkmu kepada anggota Bingg Bongg dengan video dan foto. Pembeli menekan link-mu dan membeli di toko tempat kamu berjualan.",
     store: "Tempel link produkmu di samping toko tempat kamu menjualnya", link: "Link produkmu", linkHelp: "Buka produknya di aplikasi toko, tekan Bagikan, salin link-nya lalu tempel di samping toko itu. Hanya link ke toko-toko ini yang boleh.",
@@ -130,7 +130,7 @@ export function ShopListingsPage() {
 
   const priceLine = settings
     ? settings.special_active
-      ? t.special(usd(settings.special_price_per_day), settings.special_days, usd(settings.special_total), day(settings.special_ends_at))
+      ? t.special(usd(settings.special_price_per_day), settings.special_days, usd(settings.special_total))
       : t.normal(usd(settings.standard_price_per_day), settings.standard_days, usd(settings.standard_total))
     : "";
 
@@ -334,10 +334,10 @@ function MineTab({ t, myId, settings, onOpen, onPost }: { t: T; myId: number; se
                 </div>
                 {i.status === "rejected" && i.moderation_reason && <div className="bbshop-row-meta" style={{ color: "#ff8a80" }}>{i.moderation_reason}</div>}
                 <div className="row" style={{ gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-                  {i.can_renew && <button className="btn" disabled={busy === i.id} onClick={() => void renew(i)}>{t.renew(usd(settings.standard_total))}</button>}
+                  {i.can_renew && <button className="btn" disabled={busy === i.id} onClick={() => void renew(i)}>{t.renew(usd(settings.renew_total ?? settings.standard_total))}</button>}
                   {i.status !== "pending_review" && <button className="btn ghost" onClick={() => void del(i)}>{t.del}</button>}
                 </div>
-                {i.can_renew && <p className="muted" style={{ fontSize: 12, margin: "6px 0 0" }}>{t.renewNote(settings.standard_days, usd(settings.standard_price_per_day))}</p>}
+                {i.can_renew && <p className="muted" style={{ fontSize: 12, margin: "6px 0 0" }}>{t.renewNote(settings.renew_days ?? settings.standard_days, usd(settings.renew_price_per_day ?? settings.standard_price_per_day))}</p>}
               </div>
             </div>
           ))}

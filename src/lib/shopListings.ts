@@ -1,7 +1,7 @@
 // Bingg Bongg Shop — link listings (Steve, 2026-11-29: "Yes bring it back, seller keeps their own link").
 // Bingg Bongg is only the host: a seller posts an item (video, up to 7 photos, description, price) with their OWN link
 // to a big online store of their country. Shoppers tap "Buy on <store>" and buy there. Paid per day, up front, from the
-// Cash Account: launch special $0.25/day x 90 days (the item can not be changed), then $0.99/day x 30 days. Nothing
+// Cash Account: launch promotion $0.25/day, 30 days up front, no end date (Steve 2026-11-30); renewals the same. Nothing
 // renews by itself. Server: ShopListingController. NOT the marketplace (lib/shop.ts, OFF).
 import { useEffect, useState } from "react";
 import { API_BASE, currentAuthHeaders, post } from "./api";
@@ -18,6 +18,9 @@ export interface ShopListingSettings {
   standard_price_per_day: number;
   standard_days: number;
   standard_total: number;
+  renew_price_per_day?: number;
+  renew_days?: number;
+  renew_total?: number;
   max_images: number;
   max_video_seconds: number;
   stores: { key: string; name: string }[];
