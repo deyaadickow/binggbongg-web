@@ -2633,3 +2633,13 @@ button.ic-btn { font-family: inherit; cursor: pointer; }
 .bb-members-title { color: var(--gold); font-size: 18px; font-weight: 600; }
 .bb-members-btns { display: flex; justify-content: center; gap: 28px; width: 100%; }
 .bb-members-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border: 2px solid var(--gold); border-radius: 12px; color: var(--gold); font-size: 17px; text-decoration: none; }
+/* Online Now drop-down in black and gold (Steve, 2026-11-30: "make it into our design black and gold"). */
+.online-send { position: relative; }
+.online-drop { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; border: 2px solid var(--gold); border-radius: 10px; background: #000; color: #fff; font: inherit; font-size: 13px; line-height: 1.25; cursor: pointer; text-align: center; }
+.online-drop-caret { color: var(--gold); flex: none; }
+.online-drop-list { position: absolute; top: 100%; right: 0; z-index: 30; margin-top: 4px; width: max(100%, 250px); display: grid; gap: 6px; padding: 8px; background: #000; border: 2px solid var(--gold); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+.online-drop-list button { padding: 9px 10px; border: 1.5px solid var(--gold-border); border-radius: 10px; background: #0b0b0b; color: var(--gold); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.online-drop-list button.on { border-color: var(--gold); color: #fff; box-shadow: 0 0 0 1px var(--gold) inset; }
+.online-row { position: relative; overflow: visible; }
+.online-row.open { z-index: 40; }
+.online-drop-wrap { position: relative; width: 100%; }

@@ -10,12 +10,15 @@ import { Avatar, Loading, Notice, UserRow } from "../components/Common";
 import { PostCard } from "../components/PostCard";
 import { useT } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
-import { fetchDmStatus, noteDmSent, sendMessage } from "../lib/dm";
 import { requireVerified } from "../lib/verifyEmail";
 
 /** Steve, 2026-11-30: the line(s) a member can send from the Online Now list. He will say what
  *  else goes in here — add it to this list. */
 const QUICK_LINES = ["online_line_battle", "online_line_chat", "online_line_chess", "online_line_wordsearch"] as const;
+/** The server's name for each line (OnlineLines::KEYS). */
+const LINE_KEY: Record<(typeof QUICK_LINES)[number], string> = {
+  online_line_battle: "battle", online_line_chat: "chat", online_line_chess: "chess", online_line_wordsearch: "wordsearch",
+};
 interface CountryOpt { name: string; flag: string; members: number; online: number; live: number }
 
 export function SearchPage() {
@@ -332,34 +335,41 @@ export function SearchPage() {
 }
 
 /** One member on the Online Now list (Steve, 2026-11-30): avatar (red dot = live, green = online),
- *  name, @username, country + flag; on the right a drop-down of lines and Send — no Message / Live
- *  buttons any more. Send writes the line into the same direct-message chat as the Message page. */
+ *  name, @username, country + flag; on the right a black-and-gold drop-down of lines and Send — no
+ *  Message / Live buttons. Send goes to the server (sendOnlineLine), which puts the line in the normal
+ *  chat AND pushes it to the member at once, in their language. */
 function OnlineRow({ u }: { u: UserSummary }) {
   const { t } = useT();
   const { user } = useSession();
-  const [line, setLine] = useState<string>(QUICK_LINES[0]);
+  const [line, setLine] = useState<(typeof QUICK_LINES)[number]>(QUICK_LINES[0]);
+  const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const boxRef = useRef<HTMLDivElement>(null);
   const live = Number(u.is_live) === 1;
   const isOnline = live || Number((u as { is_online?: number }).is_online ?? 1) === 1;
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (!boxRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open]);
   async function send() {
     if (state === "sending") return;
     if (!user) { window.location.href = "/login"; return; }
     if (!requireVerified()) return;
     setState("sending"); setMsg("");
     try {
-      const st = await fetchDmStatus(user.id, u.id);
-      if (!st.can_send) { setState("error"); setMsg(t("online_cant_send")); return; }
-      await sendMessage(user, u, t(line as never));
-      void noteDmSent(user.id, u.id);
+      const r = await post<unknown>("sendOnlineLine", { my_user_id: user.id, to_user_id: u.id, line: LINE_KEY[line] });
+      if (!r.status) { setState("error"); setMsg(r.message || t("online_cant_send")); return; }
       setState("sent");
-      window.setTimeout(() => setState("idle"), 2500);
+      window.setTimeout(() => setState("idle"), 3000);
     } catch (e) {
       setState("error"); setMsg((e as Error).message || t("online_cant_send"));
     }
   }
   return (
-    <div className="card online-row">
+    <div className={"card online-row" + (open ? " open" : "")}>
       <Link to={`/profile/${u.id}`} className="row" style={{ flex: 1, minWidth: 0, color: "inherit", gap: 10 }}>
         <Avatar user={{ ...u, is_online: isOnline ? 1 : 0 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -369,11 +379,22 @@ function OnlineRow({ u }: { u: UserSummary }) {
         </div>
       </Link>
       <div className="online-send">
-        <select className="input" aria-label={t("online_line_pick")} value={line} onChange={(e) => setLine(e.target.value)}>
-          {QUICK_LINES.map((k) => <option key={k} value={k}>{t(k)}</option>)}
-        </select>
+        <div className="online-drop-wrap" ref={boxRef}>
+        <button type="button" className="online-drop" aria-haspopup="listbox" aria-expanded={open} aria-label={t("online_line_pick")}
+          onClick={() => setOpen((o) => !o)}>
+          <span>{t(line)}</span><span aria-hidden className="online-drop-caret">▾</span>
+        </button>
+        {open && (
+          <div className="online-drop-list" role="listbox">
+            {QUICK_LINES.map((k) => (
+              <button key={k} type="button" role="option" aria-selected={k === line} className={k === line ? "on" : ""}
+                onClick={() => { setLine(k); setOpen(false); }}>{t(k)}</button>
+            ))}
+          </div>
+        )}
+        </div>
         <button type="button" className="btn small" disabled={state === "sending"} onClick={() => void send()}>
-          {state === "sent" ? "✓ " + t("online_sent") : t("online_send")}
+          {state === "sending" ? "…" : state === "sent" ? "✓ " + t("online_sent") : t("online_send")}
         </button>
         {state === "error" && msg && <div className="online-send-err">{msg}</div>}
       </div>
