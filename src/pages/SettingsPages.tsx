@@ -150,6 +150,16 @@ export function SettingsHubPage() {
     to_do_list: "fname_to_do_list", go_live_on_6_platforms: "fname_go_live_on_6_platforms", upload_video: "fname_videos", tp_title: "fname_text_post",
     ss_title: "fname_photo_slideshow", upload_photos: "fname_photos", announcements: "fname_announcements", my_virtual_battle_look: "fname_virtual_look", contest_pending_requests: "fname_contest_invitations" };
   const vkFor = (l: SideLink) => EXTRA_VK[l.label] ?? vkByHref.get(l.to) ?? vkByLabel.get(l.label) ?? vkByBase.get(l.to.split("?")[0]);
+  // Steve, 2026-11-29: "Please transfer all the explanation of all the features from this page [Bingg Bongg
+  // Features] to these pages [Settings > Features]" — each row shows its feature's one-line explanation under the name.
+  const blurbByKey = new Map<string, StringKey>();
+  FEATURES.flatMap((sec) => sec.features).forEach((f) => {
+    if (!f.blurbKey) return;
+    if (!blurbByKey.has(f.labelKey ?? f.nameKey)) blurbByKey.set(f.labelKey ?? f.nameKey, f.blurbKey);
+    if (!blurbByKey.has(f.nameKey)) blurbByKey.set(f.nameKey, f.blurbKey);
+    if (f.videoKey && !blurbByKey.has(f.videoKey)) blurbByKey.set(f.videoKey, f.blurbKey);
+  });
+  const blurbFor = (l: SideLink): StringKey | undefined => blurbByKey.get(l.label) ?? (vkFor(l) ? blurbByKey.get(vkFor(l) as string) : undefined);
   const { lang } = useT();
   const [videos, setVideos] = useState<Record<string, string>>({});
   const [playing, setPlaying] = useState<number | null>(null);
@@ -169,7 +179,10 @@ export function SettingsHubPage() {
     const at = feed.findIndex((x) => x.key === l.to + l.label);
     return (
       <div key={l.to + l.label} className="feat-video-row">
-        <div className="feat-video-row-link"><SideLinkItem link={l} onSignOut={signOut} big /></div>
+        <div className="feat-video-row-link">
+          <SideLinkItem link={l} onSignOut={signOut} big />
+          {blurbFor(l) && <div className="feat-row-blurb">{t(blurbFor(l) as StringKey)}</div>}
+        </div>
         {at >= 0 && (
           <button type="button" className="feat-video-btn" onClick={() => setPlaying(at)} aria-label={`${t("video")} · ${t(l.label as StringKey)}`}>
             ▶ {t("video")}

@@ -2593,3 +2593,5 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .bbshop-buy-txt small { font-size: 12px; font-weight: 600; opacity: .8; }
 .bbshop-item .bbshop-buy { background: var(--gold); color: #000; border-color: var(--gold); }
 .bbshop-item .bbshop-buy:hover { filter: brightness(1.08); }
+/* Settings > Features: the feature's explanation under its name (Steve 2026-11-29) */
+.feat-row-blurb { margin: -6px 0 0; padding: 0 8px 12px 52px; color: var(--muted, #b9b9b9); font-size: 13px; line-height: 1.4; }
