@@ -2067,5 +2067,16 @@
  "vcb_host": "主播",
  "lbq_next": "下一場對戰",
  "lbq_prev": "上一場對戰",
- "total_members_on_bb": "Bingg Bongg 會員總數"
+ "total_members_on_bb": "Bingg Bongg 會員總數",
+ "online_dot": "線上",
+ "online_country_all": "所有國家",
+ "online_line_battle": "要來一場對戰嗎？",
+ "online_send": "傳送",
+ "online_country_empty": "這個國家還沒有會員",
+ "online_nobody_live": "現在沒有人在直播",
+ "online_members_box": "會員",
+ "online_country_pick": "選擇國家",
+ "online_line_chat": "想聊聊這個應用程式嗎？",
+ "online_line_chess": "想下西洋棋嗎？",
+ "online_line_wordsearch": "想玩找單字嗎？"
 }

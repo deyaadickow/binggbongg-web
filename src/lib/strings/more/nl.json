@@ -2067,5 +2067,16 @@
  "vcb_host": "Host",
  "lbq_next": "Volgende battle",
  "lbq_prev": "Vorige battle",
- "total_members_on_bb": "Totaal aantal leden op Bingg Bongg"
+ "total_members_on_bb": "Totaal aantal leden op Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Alle landen",
+ "online_line_battle": "Zin in een battle?",
+ "online_send": "Versturen",
+ "online_country_empty": "Nog geen leden uit dit land",
+ "online_nobody_live": "Niemand is nu live",
+ "online_members_box": "Leden",
+ "online_country_pick": "Kies een land",
+ "online_line_chat": "Wil je over deze app kletsen?",
+ "online_line_chess": "Wil je schaken?",
+ "online_line_wordsearch": "Wil je woordzoeker spelen?"
 }

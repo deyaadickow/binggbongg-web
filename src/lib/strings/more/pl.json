@@ -2067,5 +2067,16 @@
  "vcb_host": "Host",
  "lbq_next": "Następna bitwa",
  "lbq_prev": "Poprzednia bitwa",
- "total_members_on_bb": "Łączna liczba członków Bingg Bongg"
+ "total_members_on_bb": "Łączna liczba członków Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Wszystkie kraje",
+ "online_line_battle": "Chcesz bitwę?",
+ "online_send": "Wyślij",
+ "online_country_empty": "Nie ma jeszcze członków z tego kraju",
+ "online_nobody_live": "Nikt teraz nie nadaje na żywo",
+ "online_members_box": "Członkowie",
+ "online_country_pick": "Wybierz kraj",
+ "online_line_chat": "Chcesz pogadać o tej aplikacji?",
+ "online_line_chess": "Chcesz zagrać w szachy?",
+ "online_line_wordsearch": "Chcesz zagrać w wykreślankę?"
 }

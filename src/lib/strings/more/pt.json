@@ -2067,5 +2067,16 @@
  "vcb_host": "Anfitrião",
  "lbq_next": "Próxima batalha",
  "lbq_prev": "Batalha anterior",
- "total_members_on_bb": "Total de membros no Bingg Bongg"
+ "total_members_on_bb": "Total de membros no Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Todos os países",
+ "online_line_battle": "Quer uma batalha?",
+ "online_send": "Enviar",
+ "online_country_empty": "Ainda não há membros deste país",
+ "online_nobody_live": "Ninguém está ao vivo agora",
+ "online_members_box": "Membros",
+ "online_country_pick": "Escolha um país",
+ "online_line_chat": "Quer conversar sobre este app?",
+ "online_line_chess": "Quer jogar xadrez?",
+ "online_line_wordsearch": "Quer jogar caça-palavras?"
 }

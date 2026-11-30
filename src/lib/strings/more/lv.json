@@ -2063,5 +2063,16 @@
  "vcb_host": "Vadītājs",
  "lbq_next": "Nākamā cīņa",
  "lbq_prev": "Iepriekšējā cīņa",
- "total_members_on_bb": "Kopā dalībnieku Bingg Bongg"
+ "total_members_on_bb": "Kopā dalībnieku Bingg Bongg",
+ "online_dot": "Tiešsaistē",
+ "online_country_all": "Visas valstis",
+ "online_line_battle": "Gribi battle?",
+ "online_send": "Sūtīt",
+ "online_country_empty": "No šīs valsts vēl nav dalībnieku",
+ "online_nobody_live": "Pašlaik neviens nav tiešraidē",
+ "online_members_box": "Dalībnieki",
+ "online_country_pick": "Izvēlies valsti",
+ "online_line_chat": "Gribi parunāt par šo lietotni?",
+ "online_line_chess": "Gribi uzspēlēt šahu?",
+ "online_line_wordsearch": "Gribi spēlēt vārdu meklēšanu?"
 }

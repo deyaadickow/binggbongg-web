@@ -2058,5 +2058,16 @@
  "vcb_host": "Isäntä",
  "lbq_next": "Seuraava taisto",
  "lbq_prev": "Edellinen taisto",
- "total_members_on_bb": "Jäseniä yhteensä Bingg Bonggissa"
+ "total_members_on_bb": "Jäseniä yhteensä Bingg Bonggissa",
+ "online_dot": "Paikalla",
+ "online_country_all": "Kaikki maat",
+ "online_line_battle": "Haluatko battlen?",
+ "online_send": "Lähetä",
+ "online_country_empty": "Tästä maasta ei ole vielä jäseniä",
+ "online_nobody_live": "Kukaan ei ole nyt livenä",
+ "online_members_box": "Jäsenet",
+ "online_country_pick": "Valitse maa",
+ "online_line_chat": "Haluatko jutella tästä sovelluksesta?",
+ "online_line_chess": "Haluatko pelata shakkia?",
+ "online_line_wordsearch": "Haluatko pelata sanaristikkoa?"
 }

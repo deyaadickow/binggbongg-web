@@ -2438,5 +2438,16 @@
  "pt_err_too_young": "يجب أن يكون عمرك 18 عامًا أو أكثر لتصبح شريكًا في Bingg Bongg.",
  "fname_partnership": "شريك Bingg Bongg",
  "fblurb_partnership": "صنّاع المحتوى أصحاب المتابعين الكثيرين يبثون مباشرة ويتنافسون مع عضو إلى 3 أعضاء يُحضرونهم، ويكسبون أكثر من كل هدية يتلقونها في المعارك لفترة محدودة. قدّم بحساباتك على مواقع التواصل.",
- "total_members_on_bb": "إجمالي الأعضاء على Bingg Bongg"
+ "total_members_on_bb": "إجمالي الأعضاء على Bingg Bongg",
+ "online_dot": "متصل",
+ "online_country_all": "كل الدول",
+ "online_line_battle": "هل تريد معركة؟",
+ "online_send": "إرسال",
+ "online_country_empty": "لا يوجد أعضاء من هذه الدولة بعد",
+ "online_nobody_live": "لا أحد في بث مباشر الآن",
+ "online_members_box": "الأعضاء",
+ "online_country_pick": "اختر دولة",
+ "online_line_chat": "هل تريد الدردشة عن هذا التطبيق؟",
+ "online_line_chess": "هل تريد أن تلعب الشطرنج؟",
+ "online_line_wordsearch": "هل تريد أن تلعب البحث عن الكلمات؟"
 }

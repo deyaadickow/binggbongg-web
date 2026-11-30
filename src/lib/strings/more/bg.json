@@ -2067,5 +2067,16 @@
  "vcb_host": "Водещ",
  "lbq_next": "Следваща битка",
  "lbq_prev": "Предишна битка",
- "total_members_on_bb": "Общо членове в Bingg Bongg"
+ "total_members_on_bb": "Общо членове в Bingg Bongg",
+ "online_dot": "Онлайн",
+ "online_country_all": "Всички държави",
+ "online_line_battle": "Искаш ли битка?",
+ "online_send": "Изпрати",
+ "online_country_empty": "Все още няма членове от тази държава",
+ "online_nobody_live": "В момента никой не е на живо",
+ "online_members_box": "Членове",
+ "online_country_pick": "Избери държава",
+ "online_line_chat": "Искаш ли да си поговорим за това приложение?",
+ "online_line_chess": "Искаш ли да играем шах?",
+ "online_line_wordsearch": "Искаш ли да играем търсене на думи?"
 }

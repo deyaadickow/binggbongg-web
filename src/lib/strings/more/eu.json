@@ -2067,5 +2067,16 @@
  "vcb_host": "Ostalaria",
  "lbq_next": "Hurrengo borroka",
  "lbq_prev": "Aurreko borroka",
- "total_members_on_bb": "Bingg Bongg-eko kide guztiak"
+ "total_members_on_bb": "Bingg Bongg-eko kide guztiak",
+ "online_dot": "Konektatuta",
+ "online_country_all": "Herrialde guztiak",
+ "online_line_battle": "Borroka bat nahi duzu?",
+ "online_send": "Bidali",
+ "online_country_empty": "Oraindik ez dago herrialde honetako kiderik",
+ "online_nobody_live": "Orain ez dago inor zuzenean",
+ "online_members_box": "Kideak",
+ "online_country_pick": "Aukeratu herrialde bat",
+ "online_line_chat": "Aplikazio honi buruz txateatu nahi duzu?",
+ "online_line_chess": "Xakean jokatu nahi duzu?",
+ "online_line_wordsearch": "Hitz-zopan jokatu nahi duzu?"
 }

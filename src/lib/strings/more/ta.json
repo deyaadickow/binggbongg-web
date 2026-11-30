@@ -2067,5 +2067,16 @@
  "vcb_host": "ஹோஸ்ட்",
  "lbq_next": "அடுத்த போட்டி",
  "lbq_prev": "முந்தைய போட்டி",
- "total_members_on_bb": "Bingg Bongg-இல் மொத்த உறுப்பினர்கள்"
+ "total_members_on_bb": "Bingg Bongg-இல் மொத்த உறுப்பினர்கள்",
+ "online_dot": "ஆன்லைன்",
+ "online_country_all": "அனைத்து நாடுகள்",
+ "online_line_battle": "பேட்டில் செய்யலாமா?",
+ "online_send": "அனுப்பு",
+ "online_country_empty": "இந்த நாட்டிலிருந்து இன்னும் உறுப்பினர்கள் இல்லை",
+ "online_nobody_live": "இப்போது யாரும் லைவில் இல்லை",
+ "online_members_box": "உறுப்பினர்கள்",
+ "online_country_pick": "நாட்டைத் தேர்ந்தெடுக்கவும்",
+ "online_line_chat": "இந்த ஆப்பைப் பற்றி பேசலாமா?",
+ "online_line_chess": "சதுரங்கம் விளையாடலாமா?",
+ "online_line_wordsearch": "சொல் தேடல் விளையாடலாமா?"
 }

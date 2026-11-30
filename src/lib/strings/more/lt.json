@@ -2064,5 +2064,16 @@
  "vcb_host": "Vedėjas",
  "lbq_next": "Kita kova",
  "lbq_prev": "Ankstesnė kova",
- "total_members_on_bb": "Iš viso narių Bingg Bongg"
+ "total_members_on_bb": "Iš viso narių Bingg Bongg",
+ "online_dot": "Prisijungę",
+ "online_country_all": "Visos šalys",
+ "online_line_battle": "Nori battle?",
+ "online_send": "Siųsti",
+ "online_country_empty": "Iš šios šalies narių dar nėra",
+ "online_nobody_live": "Dabar niekas netransliuoja",
+ "online_members_box": "Nariai",
+ "online_country_pick": "Pasirink šalį",
+ "online_line_chat": "Nori pasikalbėti apie šią programėlę?",
+ "online_line_chess": "Nori pažaisti šachmatais?",
+ "online_line_wordsearch": "Nori pažaisti žodžių paiešką?"
 }

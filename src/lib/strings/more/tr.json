@@ -2067,5 +2067,16 @@
  "vcb_host": "Sunucu",
  "lbq_next": "Sonraki savaş",
  "lbq_prev": "Önceki savaş",
- "total_members_on_bb": "Bingg Bongg'daki toplam üye"
+ "total_members_on_bb": "Bingg Bongg'daki toplam üye",
+ "online_dot": "Çevrimiçi",
+ "online_country_all": "Tüm ülkeler",
+ "online_line_battle": "Battle yapalım mı?",
+ "online_send": "Gönder",
+ "online_country_empty": "Bu ülkeden henüz üye yok",
+ "online_nobody_live": "Şu anda kimse canlı yayında değil",
+ "online_members_box": "Üyeler",
+ "online_country_pick": "Ülke seç",
+ "online_line_chat": "Bu uygulama hakkında sohbet etmek ister misin?",
+ "online_line_chess": "Satranç oynamak ister misin?",
+ "online_line_wordsearch": "Kelime avı oynamak ister misin?"
 }

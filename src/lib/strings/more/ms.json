@@ -2067,5 +2067,16 @@
  "vcb_host": "Hos",
  "lbq_next": "Pertarungan seterusnya",
  "lbq_prev": "Pertarungan sebelumnya",
- "total_members_on_bb": "Jumlah Ahli di Bingg Bongg"
+ "total_members_on_bb": "Jumlah Ahli di Bingg Bongg",
+ "online_dot": "Dalam talian",
+ "online_country_all": "Semua negara",
+ "online_line_battle": "Nak battle?",
+ "online_send": "Hantar",
+ "online_country_empty": "Belum ada ahli dari negara ini",
+ "online_nobody_live": "Tiada siapa sedang live",
+ "online_members_box": "Ahli",
+ "online_country_pick": "Pilih negara",
+ "online_line_chat": "Nak bersembang tentang aplikasi ini?",
+ "online_line_chess": "Nak main catur?",
+ "online_line_wordsearch": "Nak main cari kata?"
 }

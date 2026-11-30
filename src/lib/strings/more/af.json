@@ -2065,5 +2065,16 @@
  "vcb_host": "Gasheer",
  "lbq_next": "Volgende stryd",
  "lbq_prev": "Vorige stryd",
- "total_members_on_bb": "Totale lede op Bingg Bongg"
+ "total_members_on_bb": "Totale lede op Bingg Bongg",
+ "online_dot": "Aanlyn",
+ "online_country_all": "Alle lande",
+ "online_line_battle": "Wil jy battle?",
+ "online_send": "Stuur",
+ "online_country_empty": "Nog geen lede van hierdie land nie",
+ "online_nobody_live": "Niemand is nou regstreeks nie",
+ "online_members_box": "Lede",
+ "online_country_pick": "Kies 'n land",
+ "online_line_chat": "Wil jy oor hierdie app gesels?",
+ "online_line_chess": "Wil jy skaak speel?",
+ "online_line_wordsearch": "Wil jy woordsoek speel?"
 }

@@ -2067,5 +2067,16 @@
  "vcb_host": "హోస్ట్",
  "lbq_next": "తదుపరి పోటీ",
  "lbq_prev": "మునుపటి పోటీ",
- "total_members_on_bb": "Bingg Bongg లో మొత్తం సభ్యులు"
+ "total_members_on_bb": "Bingg Bongg లో మొత్తం సభ్యులు",
+ "online_dot": "ఆన్‌లైన్",
+ "online_country_all": "అన్ని దేశాలు",
+ "online_line_battle": "బ్యాటిల్ చేద్దామా?",
+ "online_send": "పంపు",
+ "online_country_empty": "ఈ దేశం నుండి ఇంకా సభ్యులు లేరు",
+ "online_nobody_live": "ఇప్పుడు ఎవరూ లైవ్‌లో లేరు",
+ "online_members_box": "సభ్యులు",
+ "online_country_pick": "దేశాన్ని ఎంచుకోండి",
+ "online_line_chat": "ఈ యాప్ గురించి చాట్ చేద్దామా?",
+ "online_line_chess": "చెస్ ఆడదామా?",
+ "online_line_wordsearch": "పద శోధన ఆడదామా?"
 }

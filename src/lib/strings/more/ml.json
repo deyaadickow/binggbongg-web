@@ -2062,5 +2062,16 @@
  "vcb_host": "ഹോസ്റ്റ്",
  "lbq_next": "അടുത്ത പോരാട്ടം",
  "lbq_prev": "മുമ്പത്തെ പോരാട്ടം",
- "total_members_on_bb": "Bingg Bongg-ലെ ആകെ അംഗങ്ങൾ"
+ "total_members_on_bb": "Bingg Bongg-ലെ ആകെ അംഗങ്ങൾ",
+ "online_dot": "ഓൺലൈൻ",
+ "online_country_all": "എല്ലാ രാജ്യങ്ങളും",
+ "online_line_battle": "ബാറ്റിൽ ചെയ്യണോ?",
+ "online_send": "അയയ്ക്കുക",
+ "online_country_empty": "ഈ രാജ്യത്തുനിന്ന് ഇതുവരെ അംഗങ്ങളില്ല",
+ "online_nobody_live": "ഇപ്പോൾ ആരും ലൈവിലില്ല",
+ "online_members_box": "അംഗങ്ങൾ",
+ "online_country_pick": "രാജ്യം തിരഞ്ഞെടുക്കുക",
+ "online_line_chat": "ഈ ആപ്പിനെക്കുറിച്ച് ചാറ്റ് ചെയ്യണോ?",
+ "online_line_chess": "ചെസ്സ് കളിക്കണോ?",
+ "online_line_wordsearch": "വാക്ക് തിരയൽ കളിക്കണോ?"
 }

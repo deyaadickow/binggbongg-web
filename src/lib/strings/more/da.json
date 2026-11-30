@@ -2064,5 +2064,16 @@
  "vcb_host": "Vært",
  "lbq_next": "Næste kamp",
  "lbq_prev": "Forrige kamp",
- "total_members_on_bb": "Medlemmer i alt på Bingg Bongg"
+ "total_members_on_bb": "Medlemmer i alt på Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Alle lande",
+ "online_line_battle": "Vil du battle?",
+ "online_send": "Send",
+ "online_country_empty": "Endnu ingen medlemmer fra dette land",
+ "online_nobody_live": "Ingen er live lige nu",
+ "online_members_box": "Medlemmer",
+ "online_country_pick": "Vælg et land",
+ "online_line_chat": "Vil du snakke om denne app?",
+ "online_line_chess": "Vil du spille skak?",
+ "online_line_wordsearch": "Vil du spille ordjagt?"
 }

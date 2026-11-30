@@ -2065,5 +2065,16 @@
  "vcb_host": "โฮสต์",
  "lbq_next": "แบทเทิลถัดไป",
  "lbq_prev": "แบทเทิลก่อนหน้า",
- "total_members_on_bb": "สมาชิกทั้งหมดบน Bingg Bongg"
+ "total_members_on_bb": "สมาชิกทั้งหมดบน Bingg Bongg",
+ "online_dot": "ออนไลน์",
+ "online_country_all": "ทุกประเทศ",
+ "online_line_battle": "อยากแบทเทิลไหม?",
+ "online_send": "ส่ง",
+ "online_country_empty": "ยังไม่มีสมาชิกจากประเทศนี้",
+ "online_nobody_live": "ตอนนี้ไม่มีใครไลฟ์อยู่",
+ "online_members_box": "สมาชิก",
+ "online_country_pick": "เลือกประเทศ",
+ "online_line_chat": "อยากคุยเรื่องแอปนี้ไหม?",
+ "online_line_chess": "อยากเล่นหมากรุกไหม?",
+ "online_line_wordsearch": "อยากเล่นหาคำศัพท์ไหม?"
 }

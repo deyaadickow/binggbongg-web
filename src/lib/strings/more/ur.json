@@ -2067,5 +2067,16 @@
  "vcb_host": "میزبان",
  "lbq_next": "اگلی لڑائی",
  "lbq_prev": "پچھلی لڑائی",
- "total_members_on_bb": "Bingg Bongg پر کل ممبران"
+ "total_members_on_bb": "Bingg Bongg پر کل ممبران",
+ "online_dot": "آن لائن",
+ "online_country_all": "تمام ممالک",
+ "online_line_battle": "بیٹل کرو گے؟",
+ "online_send": "بھیجیں",
+ "online_country_empty": "اس ملک سے ابھی کوئی رکن نہیں",
+ "online_nobody_live": "ابھی کوئی لائیو نہیں ہے",
+ "online_members_box": "اراکین",
+ "online_country_pick": "ملک منتخب کریں",
+ "online_line_chat": "کیا آپ اس ایپ کے بارے میں چیٹ کرنا چاہیں گے؟",
+ "online_line_chess": "کیا آپ شطرنج کھیلنا چاہیں گے؟",
+ "online_line_wordsearch": "کیا آپ لفظ تلاش کھیلنا چاہیں گے؟"
 }

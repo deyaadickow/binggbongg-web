@@ -2066,5 +2066,16 @@
  "vcb_host": "Οικοδεσπότης",
  "lbq_next": "Επόμενη μάχη",
  "lbq_prev": "Προηγούμενη μάχη",
- "total_members_on_bb": "Σύνολο μελών στο Bingg Bongg"
+ "total_members_on_bb": "Σύνολο μελών στο Bingg Bongg",
+ "online_dot": "Συνδεδεμένοι",
+ "online_country_all": "Όλες οι χώρες",
+ "online_line_battle": "Θέλεις μάχη;",
+ "online_send": "Αποστολή",
+ "online_country_empty": "Δεν υπάρχουν ακόμα μέλη από αυτή τη χώρα",
+ "online_nobody_live": "Κανείς δεν είναι live τώρα",
+ "online_members_box": "Μέλη",
+ "online_country_pick": "Διάλεξε χώρα",
+ "online_line_chat": "Θέλεις να συζητήσουμε για αυτή την εφαρμογή;",
+ "online_line_chess": "Θέλεις να παίξουμε σκάκι;",
+ "online_line_wordsearch": "Θέλεις να παίξουμε κρυπτόλεξο;"
 }

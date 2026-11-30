@@ -2062,5 +2062,16 @@
  "vcb_host": "Gazdă",
  "lbq_next": "Următoarea bătălie",
  "lbq_prev": "Bătălia anterioară",
- "total_members_on_bb": "Total membri pe Bingg Bongg"
+ "total_members_on_bb": "Total membri pe Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Toate țările",
+ "online_line_battle": "Vrei un battle?",
+ "online_send": "Trimite",
+ "online_country_empty": "Încă nu sunt membri din această țară",
+ "online_nobody_live": "Nimeni nu e live acum",
+ "online_members_box": "Membri",
+ "online_country_pick": "Alege o țară",
+ "online_line_chat": "Vrei să vorbim despre această aplicație?",
+ "online_line_chess": "Vrei să jucăm șah?",
+ "online_line_wordsearch": "Vrei să jucăm căutare de cuvinte?"
 }

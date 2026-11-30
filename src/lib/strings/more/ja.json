@@ -2066,5 +2066,16 @@
  "vcb_host": "ホスト",
  "lbq_next": "次のバトル",
  "lbq_prev": "前のバトル",
- "total_members_on_bb": "Bingg Bongg の総メンバー数"
+ "total_members_on_bb": "Bingg Bongg の総メンバー数",
+ "online_dot": "オンライン",
+ "online_country_all": "すべての国",
+ "online_line_battle": "バトルしない？",
+ "online_send": "送信",
+ "online_country_empty": "この国のメンバーはまだいません",
+ "online_nobody_live": "今ライブ中の人はいません",
+ "online_members_box": "メンバー",
+ "online_country_pick": "国を選ぶ",
+ "online_line_chat": "このアプリについて話さない？",
+ "online_line_chess": "チェスしない？",
+ "online_line_wordsearch": "ワードサーチしない？"
 }

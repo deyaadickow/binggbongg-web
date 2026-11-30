@@ -2067,5 +2067,16 @@
  "vcb_host": "호스트",
  "lbq_next": "다음 배틀",
  "lbq_prev": "이전 배틀",
- "total_members_on_bb": "Bingg Bongg 전체 회원 수"
+ "total_members_on_bb": "Bingg Bongg 전체 회원 수",
+ "online_dot": "온라인",
+ "online_country_all": "모든 국가",
+ "online_line_battle": "배틀할래?",
+ "online_send": "보내기",
+ "online_country_empty": "아직 이 나라의 회원이 없습니다",
+ "online_nobody_live": "지금 라이브 중인 사람이 없습니다",
+ "online_members_box": "회원",
+ "online_country_pick": "국가 선택",
+ "online_line_chat": "이 앱에 대해 이야기할래?",
+ "online_line_chess": "체스 할래?",
+ "online_line_wordsearch": "단어 찾기 할래?"
 }

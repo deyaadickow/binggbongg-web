@@ -2065,5 +2065,16 @@
  "vcb_host": "ಹೋಸ್ಟ್",
  "lbq_next": "ಮುಂದಿನ ಬ್ಯಾಟಲ್",
  "lbq_prev": "ಹಿಂದಿನ ಬ್ಯಾಟಲ್",
- "total_members_on_bb": "Bingg Bongg ನಲ್ಲಿ ಒಟ್ಟು ಸದಸ್ಯರು"
+ "total_members_on_bb": "Bingg Bongg ನಲ್ಲಿ ಒಟ್ಟು ಸದಸ್ಯರು",
+ "online_dot": "ಆನ್‌ಲೈನ್",
+ "online_country_all": "ಎಲ್ಲಾ ದೇಶಗಳು",
+ "online_line_battle": "ಬ್ಯಾಟಲ್ ಮಾಡೋಣವಾ?",
+ "online_send": "ಕಳುಹಿಸಿ",
+ "online_country_empty": "ಈ ದೇಶದಿಂದ ಇನ್ನೂ ಸದಸ್ಯರಿಲ್ಲ",
+ "online_nobody_live": "ಈಗ ಯಾರೂ ಲೈವ್‌ನಲ್ಲಿಲ್ಲ",
+ "online_members_box": "ಸದಸ್ಯರು",
+ "online_country_pick": "ದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+ "online_line_chat": "ಈ ಆ್ಯಪ್ ಬಗ್ಗೆ ಚಾಟ್ ಮಾಡೋಣವಾ?",
+ "online_line_chess": "ಚೆಸ್ ಆಡೋಣವಾ?",
+ "online_line_wordsearch": "ಪದ ಹುಡುಕಾಟ ಆಡೋಣವಾ?"
 }

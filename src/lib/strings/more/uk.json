@@ -2066,5 +2066,16 @@
  "vcb_host": "Ведучий",
  "lbq_next": "Наступна битва",
  "lbq_prev": "Попередня битва",
- "total_members_on_bb": "Усього учасників у Bingg Bongg"
+ "total_members_on_bb": "Усього учасників у Bingg Bongg",
+ "online_dot": "У мережі",
+ "online_country_all": "Усі країни",
+ "online_line_battle": "Хочеш батл?",
+ "online_send": "Надіслати",
+ "online_country_empty": "З цієї країни ще немає учасників",
+ "online_nobody_live": "Зараз ніхто не в ефірі",
+ "online_members_box": "Учасники",
+ "online_country_pick": "Обери країну",
+ "online_line_chat": "Хочеш поговорити про цей застосунок?",
+ "online_line_chess": "Хочеш зіграти в шахи?",
+ "online_line_wordsearch": "Хочеш зіграти в пошук слів?"
 }

@@ -2064,5 +2064,16 @@
  "vcb_host": "Võõrustaja",
  "lbq_next": "Järgmine lahing",
  "lbq_prev": "Eelmine lahing",
- "total_members_on_bb": "Liikmeid kokku Bingg Bonggis"
+ "total_members_on_bb": "Liikmeid kokku Bingg Bonggis",
+ "online_dot": "Võrgus",
+ "online_country_all": "Kõik riigid",
+ "online_line_battle": "Kas tahad battle'it?",
+ "online_send": "Saada",
+ "online_country_empty": "Sellest riigist pole veel liikmeid",
+ "online_nobody_live": "Praegu pole keegi otse-eetris",
+ "online_members_box": "Liikmed",
+ "online_country_pick": "Vali riik",
+ "online_line_chat": "Kas tahad selle äpi üle juttu ajada?",
+ "online_line_chess": "Kas tahad malet mängida?",
+ "online_line_wordsearch": "Kas tahad sõnaotsingut mängida?"
 }

@@ -2070,5 +2070,16 @@
  "fnd_not_interested": "Kein Interesse",
  "fnd_interested": "Interessiert",
  "fnd_interested_done": "Wir zeigen dir mehr Videos wie dieses",
- "total_members_on_bb": "Mitglieder insgesamt bei Bingg Bongg"
+ "total_members_on_bb": "Mitglieder insgesamt bei Bingg Bongg",
+ "online_dot": "Online",
+ "online_country_all": "Alle Länder",
+ "online_line_battle": "Willst du ein Battle?",
+ "online_send": "Senden",
+ "online_country_empty": "Noch keine Mitglieder aus diesem Land",
+ "online_nobody_live": "Gerade ist niemand live",
+ "online_members_box": "Mitglieder",
+ "online_country_pick": "Land wählen",
+ "online_line_chat": "Möchtest du über diese App chatten?",
+ "online_line_chess": "Möchtest du Schach spielen?",
+ "online_line_wordsearch": "Möchtest du Wortsuche spielen?"
 }

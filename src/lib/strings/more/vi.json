@@ -2067,5 +2067,16 @@
  "vcb_host": "Chủ phòng",
  "lbq_next": "Trận tiếp theo",
  "lbq_prev": "Trận trước",
- "total_members_on_bb": "Tổng số thành viên trên Bingg Bongg"
+ "total_members_on_bb": "Tổng số thành viên trên Bingg Bongg",
+ "online_dot": "Trực tuyến",
+ "online_country_all": "Tất cả quốc gia",
+ "online_line_battle": "Muốn battle không?",
+ "online_send": "Gửi",
+ "online_country_empty": "Chưa có thành viên nào từ quốc gia này",
+ "online_nobody_live": "Hiện không ai đang live",
+ "online_members_box": "Thành viên",
+ "online_country_pick": "Chọn quốc gia",
+ "online_line_chat": "Bạn muốn trò chuyện về ứng dụng này không?",
+ "online_line_chess": "Bạn muốn chơi cờ vua không?",
+ "online_line_wordsearch": "Bạn muốn chơi tìm chữ không?"
 }

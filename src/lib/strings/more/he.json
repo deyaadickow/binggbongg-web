@@ -2063,5 +2063,16 @@
  "vcb_host": "מארח",
  "lbq_next": "הקרב הבא",
  "lbq_prev": "הקרב הקודם",
- "total_members_on_bb": "סך הכול חברים ב-Bingg Bongg"
+ "total_members_on_bb": "סך הכול חברים ב-Bingg Bongg",
+ "online_dot": "מחוברים",
+ "online_country_all": "כל המדינות",
+ "online_line_battle": "רוצה באטל?",
+ "online_send": "שלח",
+ "online_country_empty": "עדיין אין חברים מהמדינה הזו",
+ "online_nobody_live": "אף אחד לא בשידור חי עכשיו",
+ "online_members_box": "חברים",
+ "online_country_pick": "בחר מדינה",
+ "online_line_chat": "רוצה לדבר על האפליקציה הזו?",
+ "online_line_chess": "רוצה לשחק שחמט?",
+ "online_line_wordsearch": "רוצה לשחק תפזורת?"
 }

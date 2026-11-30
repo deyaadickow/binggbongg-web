@@ -2067,5 +2067,16 @@
  "vcb_host": "Домаћин",
  "lbq_next": "Следећа битка",
  "lbq_prev": "Претходна битка",
- "total_members_on_bb": "Укупно чланова на Bingg Bongg"
+ "total_members_on_bb": "Укупно чланова на Bingg Bongg",
+ "online_dot": "На мрежи",
+ "online_country_all": "Све земље",
+ "online_line_battle": "Хоћеш битку?",
+ "online_send": "Пошаљи",
+ "online_country_empty": "Још нема чланова из ове земље",
+ "online_nobody_live": "Тренутно нико није уживо",
+ "online_members_box": "Чланови",
+ "online_country_pick": "Изабери земљу",
+ "online_line_chat": "Хоћеш да ћаскамо о овој апликацији?",
+ "online_line_chess": "Хоћеш да играмо шах?",
+ "online_line_wordsearch": "Хоћеш да играмо осмосмерку?"
 }

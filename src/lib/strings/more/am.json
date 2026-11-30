@@ -2067,5 +2067,16 @@
  "vcb_host": "አስተናጋጅ",
  "lbq_next": "ቀጣይ ውጊያ",
  "lbq_prev": "ያለፈው ውጊያ",
- "total_members_on_bb": "በBingg Bongg ላይ ያሉ ጠቅላላ አባላት"
+ "total_members_on_bb": "በBingg Bongg ላይ ያሉ ጠቅላላ አባላት",
+ "online_dot": "መስመር ላይ",
+ "online_country_all": "ሁሉም አገሮች",
+ "online_line_battle": "ባትል ማድረግ ትፈልጋለህ?",
+ "online_send": "ላክ",
+ "online_country_empty": "ከዚህ አገር እስካሁን አባላት የሉም",
+ "online_nobody_live": "አሁን ማንም ቀጥታ የለም",
+ "online_members_box": "አባላት",
+ "online_country_pick": "አገር ይምረጡ",
+ "online_line_chat": "ስለዚህ መተግበሪያ መወያየት ትፈልጋለህ?",
+ "online_line_chess": "ቼዝ መጫወት ትፈልጋለህ?",
+ "online_line_wordsearch": "የቃል ፍለጋ መጫወት ትፈልጋለህ?"
 }

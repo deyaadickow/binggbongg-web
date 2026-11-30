@@ -2066,5 +2066,16 @@
  "vcb_host": "হোস্ট",
  "lbq_next": "পরের লড়াই",
  "lbq_prev": "আগের লড়াই",
- "total_members_on_bb": "Bingg Bongg-এ মোট সদস্য"
+ "total_members_on_bb": "Bingg Bongg-এ মোট সদস্য",
+ "online_dot": "অনলাইন",
+ "online_country_all": "সব দেশ",
+ "online_line_battle": "ব্যাটল করবে?",
+ "online_send": "পাঠান",
+ "online_country_empty": "এই দেশ থেকে এখনও কোনো সদস্য নেই",
+ "online_nobody_live": "এখন কেউ লাইভে নেই",
+ "online_members_box": "সদস্যরা",
+ "online_country_pick": "একটি দেশ বেছে নিন",
+ "online_line_chat": "এই অ্যাপ নিয়ে চ্যাট করবে?",
+ "online_line_chess": "দাবা খেলবে?",
+ "online_line_wordsearch": "শব্দ খোঁজা খেলবে?"
 }

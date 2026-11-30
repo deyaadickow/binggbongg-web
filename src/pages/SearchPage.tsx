@@ -15,7 +15,7 @@ import { requireVerified } from "../lib/verifyEmail";
 
 /** Steve, 2026-11-30: the line(s) a member can send from the Online Now list. He will say what
  *  else goes in here — add it to this list. */
-const QUICK_LINES = ["online_line_battle"] as const;
+const QUICK_LINES = ["online_line_battle", "online_line_chat", "online_line_chess", "online_line_wordsearch"] as const;
 interface CountryOpt { name: string; flag: string; members: number; online: number; live: number }
 
 export function SearchPage() {
