@@ -2595,3 +2595,16 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .bbshop-item .bbshop-buy:hover { filter: brightness(1.08); }
 /* Settings > Features: the feature's explanation under its name (Steve 2026-11-29) */
 .feat-row-blurb { margin: -6px 0 0; padding: 0 8px 12px 52px; color: var(--muted, #b9b9b9); font-size: 13px; line-height: 1.4; }
+
+/* ---- Bingg Bongg Night banner + Welcome page (Steve, 2026-11-30) ---- */
+.night-banner { width: 100%; font: inherit; cursor: pointer; }
+.night-banner.is-live { border-color: #ff3b3b; box-shadow: 0 0 18px rgba(255, 59, 59, .35); }
+.night-banner.is-live .pl-chev { font-size: 15px; font-weight: 800; color: #000; background: var(--gold-bright); border-radius: 999px; padding: 6px 14px; }
+.welcome-page { max-width: 640px; margin: 0 auto; }
+.welcome-title { color: var(--gold-bright); font-size: 28px; font-weight: 800; margin: 8px 0 4px; text-wrap: balance; }
+.welcome-sub { color: var(--gold); font-size: 16px; margin: 0 0 16px; }
+.welcome-night { border-color: var(--gold-bright); box-shadow: 0 0 24px rgba(240, 196, 32, .22); }
+.welcome-count { font-weight: 800; color: var(--gold-bright); }
+.welcome-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.welcome-note { font-size: 13px; opacity: .85; }
+.welcome-bottom { justify-content: space-between; margin: 4px 0 24px; }

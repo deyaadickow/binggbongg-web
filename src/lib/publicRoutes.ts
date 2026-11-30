@@ -19,6 +19,7 @@ const EXACT = new Set<string>([
   // 60-second feature videos, and the explainer. All three are in sitemap.xml.
   "/features",
   "/feature-videos",
+  "/welcome",
   "/settings/app-features",
   // Gold Digger's board (2026-11-17): the leaders and Hall of Fame are for everyone to see; finding
   // gold needs an account, and the page says so.

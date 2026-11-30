@@ -75,6 +75,7 @@ import { MyShowPage, ShowsPage } from "./pages/ShowsPages";
 import { VideoAdGigPage, MyVideoAdGigsPage } from "./pages/VideoAdGigPages";
 import { CvCPage, CvCBattlePage } from "./pages/CvCPages";
 import { LiveViewerRoute } from "./pages/LiveViewerPage";
+import { WelcomePage } from "./pages/WelcomePage";
 import { MySeriesPage, ScheduledPage, SeriesEditPage, SeriesPage, SubscriptionsPage } from "./pages/CreatorPages";
 import { FamilyPairingPage, FamilyTeenPage, RestrictedModePage, ScreenTimePage } from "./pages/WellbeingPages";
 import { WellbeingGate } from "./components/Wellbeing";
@@ -417,6 +418,7 @@ export default function App() {
           {/* Information Center (Steve, 2026-11-17): the one button on the feed leads here. */}
           <Route path="/information-center" element={<InformationCenterPage />} />
           <Route path="/feature-videos" element={<FeatureVideosPage />} />
+          <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/our-ads" element={<FeatureVideosPage kind="ads" />} />
           <Route path="/one-video" element={<OneVideoPage />} />
           <Route path="/referral-program" element={<ReferralProgramPage />} />

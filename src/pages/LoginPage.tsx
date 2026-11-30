@@ -77,7 +77,9 @@ function explain(code: string): { field?: keyof FieldErrors; key: StringKey } {
 }
 
 /** The directory's "Bingg Bongg Features Videos" tile (FeaturesPage). */
-const FEATURE_VIDEOS = "/feature-videos";
+// Steve, 2026-11-30: new members land on the Welcome page (people first: Bingg Bongg Night, who is live, bring
+// your followers) instead of the Feature Videos page — it links there.
+const FEATURE_VIDEOS = "/welcome";
 const LANDED = "bb.newSignupLanding.";
 /** True the first time only, per member, so the welcome page is never forced on them again. */
 function firstLanding(uid: number): boolean {
