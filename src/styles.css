@@ -2609,3 +2609,8 @@ button.ic-btn { font-family: inherit; cursor: pointer; }
 .welcome-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .welcome-note { font-size: 13px; opacity: .85; }
 .welcome-bottom { justify-content: space-between; margin: 4px 0 24px; }
+/* Bingg Bongg Night banner ✕ (Steve, 2026-11-30): hides it for the rest of the day. */
+.night-banner-wrap { position: relative; }
+.night-banner-wrap .night-banner { padding-right: 40px; }
+.night-banner-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border: 0; background: transparent; color: var(--gold-bright); font-size: 16px; font-weight: 800; cursor: pointer; line-height: 1; }
+.night-banner-x:focus-visible { outline: 2px solid var(--gold-bright); border-radius: 8px; }

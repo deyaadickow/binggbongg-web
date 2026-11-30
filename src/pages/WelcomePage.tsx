@@ -7,6 +7,7 @@ import { hostName, localTime, untilText, useCommunityNight } from "../lib/commun
 import { inviteUrlFor } from "../lib/invite";
 import { useSession } from "../lib/session";
 import { useState } from "react";
+import { PageTitle } from "../components/PageTitle";
 
 export function WelcomePage() {
   const { t } = useT();
@@ -28,6 +29,8 @@ export function WelcomePage() {
   const liveCount = night?.live_count ?? 0;
   return (
     <div className="page welcome-page">
+      {/* Steve, 2026-11-30: a back arrow and an "OK" to go back to what he was doing. */}
+      <PageTitle backTo="/">{""}</PageTitle>
       <h1 className="welcome-title">{t("wl_title")}</h1>
       <p className="welcome-sub">{t("wl_sub")}</p>
 
@@ -67,6 +70,10 @@ export function WelcomePage() {
       <div className="welcome-btns welcome-bottom">
         <Link to="/feature-videos" className="btn">{t("wl_how")}</Link>
         <Link to="/" className="btn gold">{t("wl_start")}</Link>
+      </div>
+      <div className="welcome-btns welcome-bottom">
+        <button type="button" className="btn gold" style={{ minWidth: 140 }}
+          onClick={() => (window.history.length > 1 ? nav(-1) : nav("/"))}>OK</button>
       </div>
     </div>
   );
