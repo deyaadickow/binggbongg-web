@@ -2560,3 +2560,18 @@ body:has(.story-viewer) .get-app-bar { display: none; }
 .bbshop-form .input { width: 100%; box-sizing: border-box; }
 
 .bbshop .linklike { background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; font: inherit; font-weight: 800; cursor: pointer; }
+/* Shop store logos (Steve 2026-11-29: logo, and next to it the product link) */
+.bbshop-chips button { display: inline-flex; align-items: center; gap: 6px; }
+.bbshop-chips button img { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
+.bbshop-store { display: inline-flex; align-items: center; gap: 4px; }
+.bbshop-store img { width: 14px; height: 14px; border-radius: 3px; object-fit: cover; }
+.bbshop-buy { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.bbshop-buy-logo { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; background: #fff; }
+.bbshop-stores { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 6px; }
+.bbshop-store-row { display: grid; grid-template-columns: 40px minmax(70px, 120px) 1fr; align-items: center; gap: 10px; padding: 6px; border: 1px solid var(--gold-border); border-radius: 12px; transition: opacity .15s; }
+.bbshop-store-row img { width: 40px; height: 40px; border-radius: 9px; object-fit: cover; }
+.bbshop-store-name { font-weight: 700; color: var(--gold); font-size: 14px; overflow-wrap: anywhere; }
+.bbshop-store-row .input { margin: 0; min-width: 0; }
+.bbshop-store-row.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.bbshop-store-row.off { opacity: .5; }
+@media (max-width: 420px) { .bbshop-store-row { grid-template-columns: 36px 1fr; } .bbshop-store-row img { width: 36px; height: 36px; } .bbshop-store-row .input { grid-column: 1 / -1; } }

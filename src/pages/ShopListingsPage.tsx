@@ -9,7 +9,7 @@ import { PageTitle } from "../components/PageTitle";
 import { showGoldAlert } from "../components/GoldToast";
 import {
   createShopListing, currencyFor, deleteShopListing, fetchMyShopListings, fetchShopListing, fetchShopListings,
-  fetchShopListingSettings, formatItemPrice, inAppWebView, openCashDeposit, recordShopListingClick, renewShopListing, videoSeconds,
+  fetchShopListingSettings, formatItemPrice, inAppWebView, openCashDeposit, recordShopListingClick, renewShopListing, storeLogo, textHasLink, videoSeconds,
   type ShopListing, type ShopListingSettings,
 } from "../lib/shopListings";
 
@@ -23,7 +23,7 @@ const TX: Record<L, {
   special: (perDay: string, days: number, total: string, ends: string) => string; normal: (perDay: string, days: number, total: string) => string;
   postLead: string; store: string; link: string; linkHelp: string; itemTitle: string; desc: string; price: string; video: string; videoHelp: (s: number) => string;
   photos: (n: number) => string; pay: (total: string) => string; cash: (b: string) => string; addMoney: string; addOnWeb: string; locked: string; uploading: string;
-  needVideo: string; needPhoto: string; tooLong: (s: number) => string; signIn: string;
+  needVideo: string; needPhoto: string; needLink: string; noLinks: string; tooLong: (s: number) => string; signIn: string;
   status: Record<string, string>; daysLeft: (n: number) => string; ends: (d: string) => string; renew: (total: string) => string; renewNote: (days: number, perDay: string) => string;
   del: string; delConfirm: string; views: string; taps: string; specialPlan: string; noItems: string; postFirst: string; close: string; rules: string[];
 }> = {
@@ -35,11 +35,11 @@ const TX: Record<L, {
     special: (p, d, t, e) => `Launch special: ${p} a day — ${d} days for ${t} per item. Ends ${e}.`,
     normal: (p, d, t) => `${p} a day — ${d} days for ${t} per item, paid up front.`,
     postLead: "Show your product to Bingg Bongg members with a video and photos. Shoppers tap your link and buy on the store you sell on.",
-    store: "Where do you sell it?", link: "Your product link", linkHelp: "Open the product in the store app, tap Share, copy the link and paste it here.",
+    store: "Paste your product link next to the store you sell it on", link: "Your product link", linkHelp: "Open the product in the store app, tap Share, copy the link and paste it next to that store. Only links to these stores are allowed.",
     itemTitle: "Item name", desc: "Description", price: "Price (optional)", video: "Video", videoHelp: (s) => `Up to ${s} seconds.`,
     photos: (n) => `Photos (1 to ${n})`, pay: (t) => `Pay ${t} and post`, cash: (b) => `Your Cash Account: ${b}`, addMoney: "Add money", addOnWeb: "Add money to your Cash Account on binggbongg.com",
     locked: "Special items can not be changed after you post them. Check everything first.", uploading: "Uploading…",
-    needVideo: "Please add a video.", needPhoto: "Please add at least one photo.", tooLong: (s) => `The video is longer than ${s} seconds. Please trim it.`,
+    needVideo: "Please add a video.", needPhoto: "Please add at least one photo.", needLink: "Paste your product link next to the store you sell it on.", noLinks: "Please take the link out. Only your product link is allowed, in the box next to the store logo.", tooLong: (s) => `The video is longer than ${s} seconds. Please trim it.`,
     signIn: "Sign in to post items.",
     status: { active: "Live", pending_review: "Being checked", expired: "Ran out", rejected: "Not approved", removed: "Removed" },
     daysLeft: (n) => `${n} day${n === 1 ? "" : "s"} left`, ends: (d) => `Ends ${d}`, renew: (t) => `Renew for ${t}`,
@@ -56,11 +56,11 @@ const TX: Record<L, {
     special: (p, d, t, e) => `Launch special: ${p} kada araw — ${d} araw sa halagang ${t} bawat item. Hanggang ${e}.`,
     normal: (p, d, t) => `${p} kada araw — ${d} araw sa halagang ${t} bawat item, bayad muna.`,
     postLead: "Ipakita ang produkto mo sa mga miyembro ng Bingg Bongg gamit ang video at mga litrato. Pipindutin ng mamimili ang link mo at bibili sa store kung saan ka nagbebenta.",
-    store: "Saan mo ito ibinebenta?", link: "Ang product link mo", linkHelp: "Buksan ang produkto sa store app, pindutin ang Share, kopyahin ang link at i-paste dito.",
+    store: "I-paste ang product link mo sa tabi ng store kung saan mo ito ibinebenta", link: "Ang product link mo", linkHelp: "Buksan ang produkto sa store app, pindutin ang Share, kopyahin ang link at i-paste sa tabi ng store na iyon. Link lang ng mga store na ito ang puwede.",
     itemTitle: "Pangalan ng item", desc: "Paglalarawan", price: "Presyo (opsyonal)", video: "Video", videoHelp: (s) => `Hanggang ${s} segundo.`,
     photos: (n) => `Mga litrato (1 hanggang ${n})`, pay: (t) => `Magbayad ng ${t} at i-post`, cash: (b) => `Ang Cash Account mo: ${b}`, addMoney: "Magdagdag ng pera", addOnWeb: "Magdagdag ng pera sa Cash Account mo sa binggbongg.com",
     locked: "Hindi na mababago ang special item pagkatapos i-post. Suriin muna ang lahat.", uploading: "Ina-upload…",
-    needVideo: "Maglagay ng video.", needPhoto: "Maglagay ng kahit isang litrato.", tooLong: (s) => `Mas mahaba sa ${s} segundo ang video. Paikliin muna.`,
+    needVideo: "Maglagay ng video.", needPhoto: "Maglagay ng kahit isang litrato.", needLink: "I-paste ang product link mo sa tabi ng store kung saan mo ito ibinebenta.", noLinks: "Pakitanggal ang link. Ang product link mo lang ang puwede, sa kahon sa tabi ng logo ng store.", tooLong: (s) => `Mas mahaba sa ${s} segundo ang video. Paikliin muna.`,
     signIn: "Mag-sign in para mag-post ng item.",
     status: { active: "Live", pending_review: "Sinusuri", expired: "Tapos na", rejected: "Hindi naaprubahan", removed: "Tinanggal" },
     daysLeft: (n) => `${n} araw na lang`, ends: (d) => `Hanggang ${d}`, renew: (t) => `I-renew sa ${t}`,
@@ -77,11 +77,11 @@ const TX: Record<L, {
     special: (p, d, t, e) => `Promo peluncuran: ${p} per hari — ${d} hari seharga ${t} per barang. Berakhir ${e}.`,
     normal: (p, d, t) => `${p} per hari — ${d} hari seharga ${t} per barang, dibayar di muka.`,
     postLead: "Tunjukkan produkmu kepada anggota Bingg Bongg dengan video dan foto. Pembeli menekan link-mu dan membeli di toko tempat kamu berjualan.",
-    store: "Di mana kamu menjualnya?", link: "Link produkmu", linkHelp: "Buka produknya di aplikasi toko, tekan Bagikan, salin link-nya lalu tempel di sini.",
+    store: "Tempel link produkmu di samping toko tempat kamu menjualnya", link: "Link produkmu", linkHelp: "Buka produknya di aplikasi toko, tekan Bagikan, salin link-nya lalu tempel di samping toko itu. Hanya link ke toko-toko ini yang boleh.",
     itemTitle: "Nama barang", desc: "Deskripsi", price: "Harga (opsional)", video: "Video", videoHelp: (s) => `Maksimal ${s} detik.`,
     photos: (n) => `Foto (1 sampai ${n})`, pay: (t) => `Bayar ${t} dan pasang`, cash: (b) => `Cash Account kamu: ${b}`, addMoney: "Tambah uang", addOnWeb: "Tambah uang ke Cash Account kamu di binggbongg.com",
     locked: "Barang promo tidak bisa diubah setelah dipasang. Periksa semuanya dulu.", uploading: "Mengunggah…",
-    needVideo: "Tambahkan video.", needPhoto: "Tambahkan minimal satu foto.", tooLong: (s) => `Videonya lebih dari ${s} detik. Potong dulu.`,
+    needVideo: "Tambahkan video.", needPhoto: "Tambahkan minimal satu foto.", needLink: "Tempel link produkmu di samping toko tempat kamu menjualnya.", noLinks: "Hapus link-nya. Hanya link produkmu yang boleh, di kotak samping logo toko.", tooLong: (s) => `Videonya lebih dari ${s} detik. Potong dulu.`,
     signIn: "Masuk untuk memasang barang.",
     status: { active: "Tayang", pending_review: "Sedang diperiksa", expired: "Habis", rejected: "Tidak disetujui", removed: "Dihapus" },
     daysLeft: (n) => `Sisa ${n} hari`, ends: (d) => `Berakhir ${d}`, renew: (t) => `Perpanjang ${t}`,
@@ -168,7 +168,7 @@ function ItemCard({ item, onOpen }: { item: ShopListing; onOpen: (i: ShopListing
     <button className="bbshop-card" onClick={() => onOpen(item)}>
       <div className="bbshop-thumb">{item.images[0] ? <img src={item.images[0]} alt="" loading="lazy" /> : <span>🛍️</span>}{item.video && <span className="bbshop-play" aria-hidden>▶</span>}</div>
       <div className="bbshop-card-t">{item.title}</div>
-      <div className="bbshop-card-p">{formatItemPrice(item.price, item.currency)} <span className="bbshop-store">{item.store_name}</span></div>
+      <div className="bbshop-card-p">{formatItemPrice(item.price, item.currency)} <span className="bbshop-store"><img src={storeLogo(item.store_key)} alt="" />{item.store_name}</span></div>
     </button>
   );
 }
@@ -199,7 +199,7 @@ function ShopTab({ t, settings, country, onOpen }: { t: T; settings: ShopListing
       </form>
       <div className="bbshop-chips">
         <button className={store === "" ? "on" : ""} onClick={() => setStore("")}>{t.all}</button>
-        {settings.stores.map((s) => <button key={s.key} className={store === s.key ? "on" : ""} onClick={() => setStore(s.key)}>{s.name}</button>)}
+        {settings.stores.map((s) => <button key={s.key} className={store === s.key ? "on" : ""} onClick={() => setStore(s.key)}><img src={storeLogo(s.key)} alt="" />{s.name}</button>)}
       </div>
       {items === null ? <p className="muted">…</p> : items.length === 0 ? <div className="card pad"><p style={{ margin: 0 }}>{t.empty}</p></div> : (
         <div className="bbshop-grid">{items.map((i) => <ItemCard key={i.id} item={i} onOpen={onOpen} />)}</div>
@@ -242,7 +242,7 @@ function ItemSheet({ t, item, myId, onClose }: { t: T; item: ShopListing; myId?:
             <span>{t.by} <strong>{item.seller.fullname || item.seller.username}</strong></span>
           </Link>
         )}
-        <button className="btn bbshop-buy" onClick={() => void buy()}>{t.buyOn(item.store_name)} ↗</button>
+        <button className="btn bbshop-buy" onClick={() => void buy()}><img className="bbshop-buy-logo" src={storeLogo(item.store_key)} alt="" />{t.buyOn(item.store_name)} ↗</button>
         <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>{t.hostNote(item.store_name)}</p>
       </div>
     </div>
@@ -308,8 +308,10 @@ function MineTab({ t, myId, settings, onOpen, onPost }: { t: T; myId: number; se
 }
 
 function PostTab({ t, myId, settings, priceLine, onDone }: { t: T; myId: number; settings: ShopListingSettings; priceLine: string; onDone: () => void }) {
-  const [store, setStore] = useState(settings.stores[0]?.key ?? "");
-  const [link, setLink] = useState("");
+  const [links, setLinks] = useState<Record<string, string>>({});
+  // One item = one link: the store row the seller pasted into.
+  const store = Object.keys(links).find((k) => links[k].trim()) ?? "";
+  const link = store ? links[store] : "";
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [price, setPrice] = useState("");
@@ -337,6 +339,8 @@ function PostTab({ t, myId, settings, priceLine, onDone }: { t: T; myId: number;
   const submit = async () => {
     if (!video) { showGoldAlert(t.needVideo); return; }
     if (photos.length === 0) { showGoldAlert(t.needPhoto); return; }
+    if (!store) { showGoldAlert(t.needLink); return; }
+    if (textHasLink(title) || textHasLink(desc)) { showGoldAlert(t.noLinks); return; }
     setProgress(0);
     const r = await createShopListing({ myUserId: myId, title: title.trim(), description: desc.trim(), price: price.trim() || undefined, currency, storeKey: store, link: link.trim() }, video, photos, setProgress);
     setProgress(null);
@@ -350,9 +354,17 @@ function PostTab({ t, myId, settings, priceLine, onDone }: { t: T; myId: number;
       <p style={{ marginTop: 0 }}>{t.postLead}</p>
       <p className="aa-note">{priceLine}</p>
       <label>{t.store}</label>
-      <div className="bbshop-chips">{settings.stores.map((s) => <button type="button" key={s.key} className={store === s.key ? "on" : ""} onClick={() => setStore(s.key)}>{s.name}</button>)}</div>
-      <label htmlFor="bbs-link">{t.link}</label>
-      <input id="bbs-link" className="input" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
+      <div className="bbshop-stores">
+        {settings.stores.map((s) => (
+          <div key={s.key} className={"bbshop-store-row" + (store === s.key ? " on" : "") + (store && store !== s.key ? " off" : "")}>
+            <img src={storeLogo(s.key)} alt="" />
+            <span className="bbshop-store-name">{s.name}</span>
+            <input className="input" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={`${t.link} — ${s.name}`}
+              value={links[s.key] ?? ""} placeholder={t.link}
+              onChange={(e) => setLinks({ [s.key]: e.target.value })} />
+          </div>
+        ))}
+      </div>
       <small className="muted">{t.linkHelp}</small>
       <label htmlFor="bbs-title">{t.itemTitle}</label>
       <input id="bbs-title" className="input" maxLength={150} value={title} onChange={(e) => setTitle(e.target.value)} />

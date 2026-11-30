@@ -188,3 +188,16 @@ export async function openCashDeposit(myUserId: number): Promise<string | null> 
   if (url) { window.open(url, "_blank", "noopener"); return null; }
   return (r as { message?: string } | null)?.message || "The deposit page did not open. Please try again.";
 }
+
+/** The store's logo (public/shop-logos/<key>.png, 128 px). */
+export function storeLogo(key: string): string {
+  return `/shop-logos/${key}.png`;
+}
+
+/** Same rule as the server: no web address, short link or e-mail in the title/description — the one product link
+ *  goes in the box next to the store logo (Steve, 2026-11-29: "do not allow any other links on Bingg Bongg"). */
+export function textHasLink(t: string): boolean {
+  if (!t) return false;
+  if (/(https?:|ftp:|www\.|:\/\/)/i.test(t)) return true;
+  return /\b[a-z0-9-]{2,}(\.[a-z0-9-]{2,})*\.(com|net|org|ph|id|co|uk|ca|au|us|io|to|ly|gl|me|shop|store|link|app|site|online|xyz|info|biz|page|gg|tv|cc|sg|my|th|vn)(\.[a-z]{2})?(\/|\b)/i.test(t);
+}
