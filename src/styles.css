@@ -2688,3 +2688,13 @@ button.online-country { display: flex; align-items: center; justify-content: spa
 .d1-no { background: transparent; border: 0; color: var(--gold); font: inherit; font-size: 16px; cursor: pointer; padding: 6px 12px; }
 @keyframes d1-glow { from { text-shadow: 0 0 0 rgba(240, 196, 32, 0); } to { text-shadow: 0 0 14px rgba(240, 196, 32, .7); } }
 @media (prefers-reduced-motion: reduce) { .d1-title { animation: none; } }
+
+/* Steve, 2026-12-01: the Night push as a popup that stays until the X (bottom right). */
+.pp-back { position: fixed; inset: 0; z-index: 2550; background: rgba(0, 0, 0, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pp-card { width: 100%; max-width: 420px; background: #000; border: 2.5px solid var(--gold); border-radius: 20px; padding: 18px 18px 12px; box-shadow: 0 0 30px rgba(240, 196, 32, .3); }
+.pp-head { display: flex; align-items: center; gap: 10px; }
+.pp-logo { width: 40px; height: 40px; border-radius: 10px; }
+.pp-title { color: var(--gold-bright, #F0C420); font-weight: 800; font-size: 18px; }
+.pp-body { color: #fff; font-size: 17px; line-height: 1.45; margin: 12px 0 4px; }
+.pp-foot { display: flex; justify-content: flex-end; }
+.pp-x { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); background: #000; color: var(--gold-bright, #F0C420); font-size: 20px; font-weight: 800; cursor: pointer; }
