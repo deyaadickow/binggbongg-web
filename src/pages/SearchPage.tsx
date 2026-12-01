@@ -96,6 +96,19 @@ export function SearchPage() {
     return () => { alive = false; clearTimeout(first); clearInterval(every); };
   }, [tab, keyword, scope, show, country, user?.id]);
 
+  // Steve, 2026-11-30: "add all members in every country" — a picked country can list ~1,800
+  // members, so rows are drawn 100 at a time and the next 100 come in as you near the bottom.
+  const [shown, setShown] = useState(100);
+  const moreRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => { setShown(100); }, [keyword, scope, show, country]);
+  useEffect(() => {
+    const el = moreRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setShown((n) => n + 100); }, { rootMargin: "1200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [online, shown]);
+
   /** One search across everything. searchAll fills Top / Sounds / Hashtags; the Videos and People
    *  tabs use the full searchPosts / searchUser lists. If searchAll is not on the server yet, Top
    *  is built from those two. */
@@ -281,7 +294,8 @@ export function SearchPage() {
       {tab === "online" ? (
         online === null ? <Loading /> : (
           <div style={{ display: "grid", gap: 10 }}>
-            {online.map((u) => <OnlineRow key={u.id} u={u} />)}
+            {online.slice(0, shown).map((u) => <OnlineRow key={u.id} u={u} />)}
+            {online.length > shown && <div ref={moreRef} style={{ height: 1 }} />}
             {online.length === 0 && <p className="muted">{t(country ? "online_country_empty" : show === "live" ? "online_nobody_live" : "online_now_empty")}</p>}
           </div>
         )
