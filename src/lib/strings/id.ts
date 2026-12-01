@@ -1427,6 +1427,8 @@ export const id = {
   online_nobody_live: "Tidak ada yang sedang live",
   online_line_pick: "Pilih pesan",
   online_line_battle: "Mau battle?",
+  battle_asks_title: "Permintaan battle",
+  battle_asks_hint: "Izinkan anggota mengirimi saya “Mau battle?”",
   online_waiting_for: "Menunggu %1$s…",
   online_not_available: "%1$s sedang tidak tersedia. Coba lagi nanti.",
   online_accepted_battle: "%1$s menerima battle kamu! ⚔️",

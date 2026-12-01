@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s کا انتظار…",
  "online_not_available": "%1$s ابھی دستیاب نہیں۔ بعد میں کوشش کریں۔",
  "online_accepted_battle": "%1$s نے آپ کی بیٹل قبول کر لی! ⚔️",
- "online_go_battle": "بیٹل کریں"
+ "online_go_battle": "بیٹل کریں",
+ "battle_asks_title": "بیٹل کی درخواستیں",
+ "battle_asks_hint": "اراکین مجھے “بیٹل کرو گے؟” بھیج سکیں"
 }

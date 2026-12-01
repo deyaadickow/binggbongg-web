@@ -302,8 +302,37 @@ function SettingsSwitches() {
           }} />
         </label>
       )}
+      <BattleAsksToggle />
       {el}
     </>
+  );
+}
+
+/** Steve, 2026-12-01: "Regarding the question Do you wanna battle, keep it for every one ... Please add a toggle
+ *  switch just for that feature, if they don't want anyone to send them this push notification." */
+function BattleAsksToggle() {
+  const { t } = useT();
+  const { user } = useSession();
+  const [on, setOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    post<{ on: number }>("fetchBattleAsks", { my_user_id: user.id })
+      .then((r) => setOn(Number((r.data as { on?: number } | undefined)?.on ?? 1) === 1)).catch(() => setOn(true));
+  }, [user]);
+  if (!user || on === null) return null;
+  return (
+    <label className="row" style={{ padding: "12px 14px", borderTop: "1px solid var(--line)", cursor: "pointer" }}>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontWeight: 700 }}>{t("battle_asks_title")}</div>
+        <div className="muted" style={{ fontSize: 12 }}>{t("battle_asks_hint")}</div>
+      </div>
+      <input type="checkbox" className="switch" checked={on} onChange={(e) => {
+        const next = e.target.checked;
+        setOn(next);
+        post<{ on: number }>("setBattleAsks", { my_user_id: user.id, on: next ? 1 : 0 })
+          .then((r) => { if (!r.status) setOn(!next); }).catch(() => setOn(!next));
+      }} />
+    </label>
   );
 }
 

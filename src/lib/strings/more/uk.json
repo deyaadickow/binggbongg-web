@@ -2090,5 +2090,7 @@
  "online_waiting_for": "Чекаємо на %1$s…",
  "online_not_available": "%1$s зараз недоступний. Спробуй пізніше.",
  "online_accepted_battle": "%1$s прийняв твій батл! ⚔️",
- "online_go_battle": "До батлу"
+ "online_go_battle": "До батлу",
+ "battle_asks_title": "Запрошення на батл",
+ "battle_asks_hint": "Учасники можуть надсилати мені «Хочеш батл?»"
 }

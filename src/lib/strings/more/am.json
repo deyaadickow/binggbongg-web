@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$sን በመጠበቅ ላይ…",
  "online_not_available": "%1$s አሁን አይገኝም። ቆይተው ይሞክሩ።",
  "online_accepted_battle": "%1$s ባትልዎን ተቀበለ! ⚔️",
- "online_go_battle": "ወደ ባትል"
+ "online_go_battle": "ወደ ባትል",
+ "battle_asks_title": "የውድድር ጥያቄዎች",
+ "battle_asks_hint": "አባላት “መወዳደር ትፈልጋለህ?” እንዲልኩልኝ ፍቀድ"
 }

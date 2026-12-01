@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../lib/api";
 import { useSession } from "../lib/session";
-import { Notice } from "../components/Common";
+import { Notice, seesPresence } from "../components/Common";
 import { tt, useT } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
 import { requireVerified } from "../lib/verifyEmail";
@@ -162,7 +162,7 @@ export function GoLivePage() {
       <MemberCountBox />
       <Notice>{tn("sign_in_to_go_live", <Link to="/login">{t("sign_in")}</Link>)}</Notice>
       <UploadButtons />
-      <MembersBox />
+      {seesPresence(user) && <MembersBox />}
       <FeaturesBox />
     </div>
   );
@@ -185,7 +185,7 @@ export function GoLivePage() {
       <PageTitle>Bingg Bongg</PageTitle>
       <MemberCountBox />
       <UploadButtons onGoLive={goLive} busy={busy} />
-      <MembersBox />
+      {seesPresence(user) && <MembersBox />}
       {sdEnabled && <SpeedDatingToggle on={speedDating} onChange={setSpeedDating} />}
       {error && <div style={{ margin: "12px 0" }}><Notice error>{error}</Notice></div>}
       {sdSheet}

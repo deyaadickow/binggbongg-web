@@ -2087,5 +2087,7 @@
  "online_waiting_for": "Agardando por %1$s…",
  "online_not_available": "%1$s non está dispoñible agora. Proba máis tarde.",
  "online_accepted_battle": "%1$s aceptou a túa batalla! ⚔️",
- "online_go_battle": "Á batalla"
+ "online_go_battle": "Á batalla",
+ "battle_asks_title": "Solicitudes de batalla",
+ "battle_asks_hint": "Deixar que os membros me envíen «Queres unha batalla?»"
 }

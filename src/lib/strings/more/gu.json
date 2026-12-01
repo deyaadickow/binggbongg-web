@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s ની રાહ…",
  "online_not_available": "%1$s અત્યારે ઉપલબ્ધ નથી. પછી પ્રયાસ કરો.",
  "online_accepted_battle": "%1$s એ તમારી બેટલ સ્વીકારી! ⚔️",
- "online_go_battle": "બેટલ શરૂ કરો"
+ "online_go_battle": "બેટલ શરૂ કરો",
+ "battle_asks_title": "બેટલ વિનંતીઓ",
+ "battle_asks_hint": "સભ્યોને મને “બેટલ કરવી છે?” મોકલવા દો"
 }

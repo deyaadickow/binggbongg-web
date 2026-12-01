@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s itxaroten…",
  "online_not_available": "%1$s ez dago orain eskuragarri. Saiatu geroago.",
  "online_accepted_battle": "%1$s(e)k zure borroka onartu du! ⚔️",
- "online_go_battle": "Borrokara"
+ "online_go_battle": "Borrokara",
+ "battle_asks_title": "Borroka-eskaerak",
+ "battle_asks_hint": "Utzi kideei “Borroka nahi duzu?” bidaltzen"
 }

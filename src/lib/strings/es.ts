@@ -2086,6 +2086,8 @@ export const es = {
   online_nobody_live: "Nadie está en vivo ahora",
   online_line_pick: "Elige un mensaje",
   online_line_battle: "¿Quieres una batalla?",
+  battle_asks_title: "Solicitudes de batalla",
+  battle_asks_hint: "Permitir que los miembros me envíen «¿Quieres una batalla?»",
   online_waiting_for: "Esperando a %1$s…",
   online_not_available: "%1$s no está disponible ahora. Inténtalo más tarde.",
   online_accepted_battle: "¡%1$s aceptó tu batalla! ⚔️",

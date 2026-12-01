@@ -2091,5 +2091,7 @@
  "online_waiting_for": "En attente de %1$s…",
  "online_not_available": "%1$s n'est pas disponible. Réessaie plus tard.",
  "online_accepted_battle": "%1$s a accepté ta battle ! ⚔️",
- "online_go_battle": "Go battle"
+ "online_go_battle": "Go battle",
+ "battle_asks_title": "Demandes de battle",
+ "battle_asks_hint": "Laisser les membres m’envoyer « Tu veux une battle ? »"
 }

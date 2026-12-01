@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s님을 기다리는 중…",
  "online_not_available": "%1$s님은 지금 참여할 수 없어요. 나중에 다시 시도하세요.",
  "online_accepted_battle": "%1$s님이 배틀을 수락했어요! ⚔️",
- "online_go_battle": "배틀 시작"
+ "online_go_battle": "배틀 시작",
+ "battle_asks_title": "배틀 신청",
+ "battle_asks_hint": "멤버가 나에게 “배틀할래?”를 보낼 수 있음"
 }

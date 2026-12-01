@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Czekam na %1$s…",
  "online_not_available": "%1$s jest teraz niedostępny. Spróbuj później.",
  "online_accepted_battle": "%1$s przyjął twoją bitwę! ⚔️",
- "online_go_battle": "Do bitwy"
+ "online_go_battle": "Do bitwy",
+ "battle_asks_title": "Zaproszenia do bitwy",
+ "battle_asks_hint": "Pozwól członkom wysyłać mi „Chcesz bitwę?”"
 }

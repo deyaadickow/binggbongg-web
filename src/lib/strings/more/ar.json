@@ -2462,5 +2462,7 @@
  "online_waiting_for": "بانتظار %1$s…",
  "online_not_available": "%1$s غير متاح الآن. حاول لاحقًا.",
  "online_accepted_battle": "%1$s قبل المعركة! ⚔️",
- "online_go_battle": "ابدأ المعركة"
+ "online_go_battle": "ابدأ المعركة",
+ "battle_asks_title": "طلبات المنافسة",
+ "battle_asks_hint": "السماح للأعضاء بإرسال «هل تريد المنافسة؟» إليّ"
 }

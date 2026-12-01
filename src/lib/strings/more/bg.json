@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Изчакване на %1$s…",
  "online_not_available": "%1$s не е на линия в момента. Опитай по-късно.",
  "online_accepted_battle": "%1$s прие битката ти! ⚔️",
- "online_go_battle": "Към битката"
+ "online_go_battle": "Към битката",
+ "battle_asks_title": "Покани за битка",
+ "battle_asks_hint": "Нека членовете ми пращат „Искаш ли битка?“"
 }

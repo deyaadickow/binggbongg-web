@@ -2090,5 +2090,7 @@
  "online_waiting_for": "%1$s-এর জন্য অপেক্ষা…",
  "online_not_available": "%1$s এখন নেই। পরে আবার চেষ্টা করুন।",
  "online_accepted_battle": "%1$s আপনার ব্যাটল গ্রহণ করেছে! ⚔️",
- "online_go_battle": "ব্যাটলে চলুন"
+ "online_go_battle": "ব্যাটলে চলুন",
+ "battle_asks_title": "ব্যাটেলের অনুরোধ",
+ "battle_asks_hint": "সদস্যরা আমাকে “ব্যাটেল করবে?” পাঠাতে পারবে"
 }

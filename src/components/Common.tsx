@@ -2,6 +2,13 @@ import { Link } from "react-router-dom";
 import { displayName, initials, mediaUrl, type UserSummary } from "../lib/api";
 import { useT } from "../lib/i18n";
 
+/** Steve, 2026-12-01: "Please remove all the green and red dots. I'm the only one that wants to see them on my
+ *  "TheGoodJudge" account." Online / Live pills, the Members box, dots and "All countries" are for that account only
+ *  (the server also sends is_online / is_live = 0 to everyone else). */
+export function seesPresence(user?: { id?: number | string; username?: string | null } | null): boolean {
+  return !!user && (Number(user.id) === 6 || String(user.username ?? "").toLowerCase() === "thegoodjudge");
+}
+
 export function Avatar({ user, size }: { user?: Partial<UserSummary> | null; size?: "lg" }) {
   const name = displayName(user);
   const src = mediaUrl(user?.profile_image);

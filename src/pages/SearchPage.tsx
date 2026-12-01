@@ -6,7 +6,7 @@ import {
   videosLabel, type SearchAll,
 } from "../lib/finding";
 import { useSession } from "../lib/session";
-import { Avatar, Loading, Notice, UserRow } from "../components/Common";
+import { Avatar, Loading, Notice, UserRow, seesPresence } from "../components/Common";
 import { PostCard } from "../components/PostCard";
 import { useT } from "../lib/i18n";
 import { PageTitle } from "../components/PageTitle";
@@ -52,6 +52,7 @@ export function SearchPage() {
     if (showParam === "live" || showParam === "online") { setShow(showParam); setTab("online"); setOnline(null); }
   }, [showParam]);
   const [country, setCountry] = useState("");
+  const sees = seesPresence(user);
   const [countries, setCountries] = useState<CountryOpt[]>([]);
   const [countryOpen, setCountryOpen] = useState(false);
   // How many are online in each group — a green dot on that box when > 0 (Steve, 2026-11-08).
@@ -61,8 +62,10 @@ export function SearchPage() {
     const load = () => {
       post<UserSummary[]>("fetchOnlineNowMembers", { search: "", scope: "all", with_countries: 1, ...(user ? { user_id: user.id } : {}) })
         .then((r) => {
-          const x = r as unknown as { counts?: Record<string, number>; countries?: CountryOpt[] };
+          const x = r as unknown as { counts?: Record<string, number>; countries?: CountryOpt[]; country?: string };
           if (alive && x.counts) setCounts(x.counts);
+          // Everyone but TheGoodJudge starts on their own country (Steve, 2026-12-01).
+          if (alive && !seesPresence(user) && x.country) setCountry((c) => c || x.country || "");
           if (alive && Array.isArray(x.countries)) setCountries(x.countries);
         })
         .catch(() => {});
@@ -245,7 +248,7 @@ export function SearchPage() {
       </form>
       <button type="button" className="online-country" aria-haspopup="dialog" aria-label={t("online_country_pick")}
         onClick={() => setCountryOpen(true)}>
-        <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : `🌍 ${t("online_country_all")}`}</span>
+        <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : sees ? `🌍 ${t("online_country_all")}` : "🌍"}</span>
         <span aria-hidden className="online-drop-caret">▾</span>
       </button>
       {countryOpen && (
@@ -254,11 +257,11 @@ export function SearchPage() {
           <div className="ol-country-card" onClick={(e) => e.stopPropagation()}>
             <div className="ol-country-title">✦ {t("online_country_pick")} ✦</div>
             <div className="ol-country-list">
-              {[{ name: "", flag: "🌍", members: 0, online: 0, live: 0 }, ...countries].map((c) => (
+              {[...(sees ? [{ name: "", flag: "🌍", members: 0, online: 0, live: 0 }] : []), ...countries].map((c) => (
                 <button key={c.name || "_all"} type="button" className={"ol-country-row" + (c.name === country ? " on" : "")}
                   onClick={() => { setCountry(c.name); setOnline(null); setTab("online"); setCountryOpen(false); }}>
                   <span>{c.flag} {c.name || t("online_country_all")}</span>
-                  <span className="ol-country-n">{c.live ? `🔴 ${c.live} ` : ""}{c.online ? `🟢 ${c.online}` : ""}</span>
+                  {sees && <span className="ol-country-n">{c.live ? `🔴 ${c.live} ` : ""}{c.online ? `🟢 ${c.online}` : ""}</span>}
                 </button>
               ))}
             </div>
@@ -275,13 +278,13 @@ export function SearchPage() {
         {(["all", "friends", "following", "followers"] as const).map((s) => (
           <button key={s} className={tab === "online" && scope === s ? "active" : ""}
             onClick={() => { setScope(s); setOnline(null); setTab("online"); }}>
-            {(counts[s] ?? 0) > 0 && <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#2ECC40", border: "1.5px solid #000", marginRight: 5, verticalAlign: "middle" }} />}
+            {sees && (counts[s] ?? 0) > 0 && <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#2ECC40", border: "1.5px solid #000", marginRight: 5, verticalAlign: "middle" }} />}
             {t(s === "all" ? "online_all_members" : s === "friends" ? "online_friends" : s === "following" ? "online_following" : "online_followers")}
           </button>
         ))}
       </div>
       {/* Steve, 2026-12-01: order = search, country, tabs, member filters, then Online / Live (bigger, bigger numbers) */}
-      <div className="online-live-row">
+      {sees && <div className="online-live-row">
         {(["online", "live"] as const).map((k) => (
           <button key={k} type="button" className={"online-live-btn" + (tab === "online" && show === k ? " active" : "")}
             onClick={() => { setShow(k); setOnline(null); setTab("online"); }}>
@@ -290,7 +293,7 @@ export function SearchPage() {
             {(k === "live" ? counts.live : counts.all) ? <span className="online-live-n">{k === "live" ? counts.live : counts.all}</span> : null}
           </button>
         ))}
-      </div>
+      </div>}
       {error && <Notice error>{error}</Notice>}
       {tab === "online" ? (
         online === null ? <Loading /> : (
@@ -373,7 +376,9 @@ export function SearchPage() {
 function OnlineRow({ u }: { u: UserSummary }) {
   const { t } = useT();
   const { user } = useSession();
-  const [line, setLine] = useState<(typeof QUICK_LINES)[number]>(QUICK_LINES[0]);
+  // Steve, 2026-12-01: a member who turned off battle requests never gets "Do you wanna battle?".
+  const lines = QUICK_LINES.filter((k) => !(k === "online_line_battle" && Number((u as { battle_asks_off?: number }).battle_asks_off) === 1));
+  const [line, setLine] = useState<(typeof QUICK_LINES)[number]>(lines[0]);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
@@ -381,7 +386,7 @@ function OnlineRow({ u }: { u: UserSummary }) {
   const custom = line === "online_line_custom";
   const boxRef = useRef<HTMLDivElement>(null);
   const live = Number(u.is_live) === 1;
-  const isOnline = live || Number((u as { is_online?: number }).is_online ?? 1) === 1;
+  const isOnline = seesPresence(user) && (live || Number((u as { is_online?: number }).is_online ?? 1) === 1);
   useEffect(() => {
     if (!open) return;
     const close = (e: MouseEvent) => { if (!boxRef.current?.contains(e.target as Node)) setOpen(false); };
@@ -422,7 +427,7 @@ function OnlineRow({ u }: { u: UserSummary }) {
         </button>
         {open && (
           <div className="online-drop-list" role="listbox">
-            {QUICK_LINES.map((k) => (
+            {lines.map((k) => (
               <button key={k} type="button" role="option" aria-selected={k === line} className={k === line ? "on" : ""}
                 onClick={() => { setLine(k); setOpen(false); }}>{t(k)}</button>
             ))}

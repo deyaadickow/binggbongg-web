@@ -2086,5 +2086,7 @@
  "online_waiting_for": "Se așteaptă %1$s…",
  "online_not_available": "%1$s nu e disponibil acum. Încearcă mai târziu.",
  "online_accepted_battle": "%1$s a acceptat battle-ul! ⚔️",
- "online_go_battle": "La battle"
+ "online_go_battle": "La battle",
+ "battle_asks_title": "Cereri de luptă",
+ "battle_asks_hint": "Lasă membrii să-mi trimită „Vrei o luptă?”"
 }

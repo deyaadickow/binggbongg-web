@@ -2089,5 +2089,7 @@
  "online_waiting_for": "Wag vir %1$s…",
  "online_not_available": "%1$s is nie nou beskikbaar nie. Probeer later weer.",
  "online_accepted_battle": "%1$s het jou battle aanvaar! ⚔️",
- "online_go_battle": "Gaan Battle"
+ "online_go_battle": "Gaan Battle",
+ "battle_asks_title": "Stryduitnodigings",
+ "battle_asks_hint": "Laat lede my “Wil jy battle?” stuur"
 }

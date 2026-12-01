@@ -2084,5 +2084,7 @@
  "online_waiting_for": "Várakozás: %1$s…",
  "online_not_available": "%1$s most nem elérhető. Próbáld később.",
  "online_accepted_battle": "%1$s elfogadta a battle-t! ⚔️",
- "online_go_battle": "Irány a battle"
+ "online_go_battle": "Irány a battle",
+ "battle_asks_title": "Csatakérések",
+ "battle_asks_hint": "A tagok küldhetik nekem: „Akarsz csatázni?”"
 }

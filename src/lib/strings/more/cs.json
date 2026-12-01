@@ -2090,5 +2090,7 @@
  "online_waiting_for": "Čekání na %1$s…",
  "online_not_available": "%1$s teď není k dispozici. Zkus to později.",
  "online_accepted_battle": "%1$s přijal(a) tvůj battle! ⚔️",
- "online_go_battle": "Do battlu"
+ "online_go_battle": "Do battlu",
+ "battle_asks_title": "Žádosti o bitvu",
+ "battle_asks_hint": "Členové mi mohou poslat „Chceš bitvu?“"
 }

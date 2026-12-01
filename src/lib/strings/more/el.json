@@ -2090,5 +2090,7 @@
  "online_waiting_for": "Αναμονή για %1$s…",
  "online_not_available": "Ο/Η %1$s δεν είναι διαθέσιμος/η τώρα. Δοκίμασε αργότερα.",
  "online_accepted_battle": "Ο/Η %1$s δέχτηκε τη μάχη σου! ⚔️",
- "online_go_battle": "Στη μάχη"
+ "online_go_battle": "Στη μάχη",
+ "battle_asks_title": "Αιτήματα μάχης",
+ "battle_asks_hint": "Τα μέλη μπορούν να μου στέλνουν «Θες μάχη;»"
 }

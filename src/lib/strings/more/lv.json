@@ -2087,5 +2087,7 @@
  "online_waiting_for": "Gaida %1$s…",
  "online_not_available": "%1$s pašlaik nav pieejams. Mēģini vēlāk.",
  "online_accepted_battle": "%1$s pieņēma tavu battle! ⚔️",
- "online_go_battle": "Uz battle"
+ "online_go_battle": "Uz battle",
+ "battle_asks_title": "Cīņas uzaicinājumi",
+ "battle_asks_hint": "Ļaut dalībniekiem sūtīt man “Gribi cīnīties?”"
 }

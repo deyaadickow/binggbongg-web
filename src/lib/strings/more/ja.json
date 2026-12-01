@@ -2090,5 +2090,7 @@
  "online_waiting_for": "%1$sを待っています…",
  "online_not_available": "%1$sは今は参加できません。後でもう一度お試しください。",
  "online_accepted_battle": "%1$sがバトルを受けました！⚔️",
- "online_go_battle": "バトル開始"
+ "online_go_battle": "バトル開始",
+ "battle_asks_title": "バトルの誘い",
+ "battle_asks_hint": "メンバーから「バトルしない？」を受け取る"
 }

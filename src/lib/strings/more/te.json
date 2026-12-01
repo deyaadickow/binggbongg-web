@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s కోసం ఎదురుచూస్తోంది…",
  "online_not_available": "%1$s ఇప్పుడు అందుబాటులో లేరు. తర్వాత ప్రయత్నించండి.",
  "online_accepted_battle": "%1$s మీ బ్యాటిల్‌ను అంగీకరించారు! ⚔️",
- "online_go_battle": "బ్యాటిల్ చేయండి"
+ "online_go_battle": "బ్యాటిల్ చేయండి",
+ "battle_asks_title": "బ్యాటిల్ అభ్యర్థనలు",
+ "battle_asks_hint": "సభ్యులు నాకు “బ్యాటిల్ చేద్దామా?” పంపవచ్చు"
 }

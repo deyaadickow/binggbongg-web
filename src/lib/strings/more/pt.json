@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Aguardando %1$s…",
  "online_not_available": "%1$s não está disponível agora. Tente mais tarde.",
  "online_accepted_battle": "%1$s aceitou sua batalha! ⚔️",
- "online_go_battle": "Bora batalhar"
+ "online_go_battle": "Bora batalhar",
+ "battle_asks_title": "Pedidos de batalha",
+ "battle_asks_hint": "Deixar os membros me enviarem “Quer uma batalha?”"
 }

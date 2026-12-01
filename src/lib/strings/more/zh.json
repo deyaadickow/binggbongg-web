@@ -2091,5 +2091,7 @@
  "online_waiting_for": "正在等待 %1$s…",
  "online_not_available": "%1$s 现在不在，请稍后再试。",
  "online_accepted_battle": "%1$s 接受了你的对战！⚔️",
- "online_go_battle": "开始对战"
+ "online_go_battle": "开始对战",
+ "battle_asks_title": "对战邀请",
+ "battle_asks_hint": "允许成员向我发送“要对战吗？”"
 }

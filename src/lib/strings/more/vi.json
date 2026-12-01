@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Đang chờ %1$s…",
  "online_not_available": "%1$s hiện không có mặt. Thử lại sau.",
  "online_accepted_battle": "%1$s đã nhận battle của bạn! ⚔️",
- "online_go_battle": "Vào battle"
+ "online_go_battle": "Vào battle",
+ "battle_asks_title": "Lời mời đấu",
+ "battle_asks_hint": "Cho phép thành viên gửi tôi “Đấu không?”"
 }

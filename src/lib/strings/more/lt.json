@@ -2088,5 +2088,7 @@
  "online_waiting_for": "Laukiama %1$s…",
  "online_not_available": "%1$s dabar nepasiekiamas. Bandyk vėliau.",
  "online_accepted_battle": "%1$s priėmė tavo battle! ⚔️",
- "online_go_battle": "Į battle"
+ "online_go_battle": "Į battle",
+ "battle_asks_title": "Kovos kvietimai",
+ "battle_asks_hint": "Leisti nariams siųsti man „Nori kovos?“"
 }

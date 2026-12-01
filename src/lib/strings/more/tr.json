@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s bekleniyor…",
  "online_not_available": "%1$s şu anda müsait değil. Sonra tekrar dene.",
  "online_accepted_battle": "%1$s battle'ını kabul etti! ⚔️",
- "online_go_battle": "Battle'a git"
+ "online_go_battle": "Battle'a git",
+ "battle_asks_title": "Düello istekleri",
+ "battle_asks_hint": "Üyeler bana “Düello yapalım mı?” gönderebilsin"
 }

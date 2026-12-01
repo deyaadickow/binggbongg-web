@@ -2088,5 +2088,7 @@
  "online_waiting_for": "Venter på %1$s…",
  "online_not_available": "%1$s er ikke tilgængelig lige nu. Prøv igen senere.",
  "online_accepted_battle": "%1$s har accepteret din battle! ⚔️",
- "online_go_battle": "Til battle"
+ "online_go_battle": "Til battle",
+ "battle_asks_title": "Battle-anmodninger",
+ "battle_asks_hint": "Lad medlemmer sende mig “Vil du battle?”"
 }

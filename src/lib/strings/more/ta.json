@@ -2091,5 +2091,7 @@
  "online_waiting_for": "%1$s க்காக காத்திருக்கிறது…",
  "online_not_available": "%1$s இப்போது இல்லை. பின்னர் முயற்சிக்கவும்.",
  "online_accepted_battle": "%1$s உங்கள் பேட்டிலை ஏற்றார்! ⚔️",
- "online_go_battle": "பேட்டில் தொடங்கு"
+ "online_go_battle": "பேட்டில் தொடங்கு",
+ "battle_asks_title": "பேட்டில் கோரிக்கைகள்",
+ "battle_asks_hint": "உறுப்பினர்கள் எனக்கு “பேட்டில் செய்யலாமா?” அனுப்பலாம்"
 }

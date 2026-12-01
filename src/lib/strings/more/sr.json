@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Чека се %1$s…",
  "online_not_available": "%1$s тренутно није доступан. Покушај касније.",
  "online_accepted_battle": "%1$s је прихватио битку! ⚔️",
- "online_go_battle": "У битку"
+ "online_go_battle": "У битку",
+ "battle_asks_title": "Позиви на битку",
+ "battle_asks_hint": "Дозволи члановима да ми шаљу „Хоћеш битку?“"
 }

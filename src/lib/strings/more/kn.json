@@ -2089,5 +2089,7 @@
  "online_waiting_for": "%1$s ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…",
  "online_not_available": "%1$s ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
  "online_accepted_battle": "%1$s ನಿಮ್ಮ ಬ್ಯಾಟಲ್ ಸ್ವೀಕರಿಸಿದರು! ⚔️",
- "online_go_battle": "ಬ್ಯಾಟಲ್ ಮಾಡಿ"
+ "online_go_battle": "ಬ್ಯಾಟಲ್ ಮಾಡಿ",
+ "battle_asks_title": "ಬ್ಯಾಟಲ್ ವಿನಂತಿಗಳು",
+ "battle_asks_hint": "ಸದಸ್ಯರು ನನಗೆ “ಬ್ಯಾಟಲ್ ಮಾಡುವೆಯಾ?” ಕಳುಹಿಸಲಿ"
 }

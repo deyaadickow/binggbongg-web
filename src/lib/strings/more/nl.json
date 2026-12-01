@@ -2091,5 +2091,7 @@
  "online_waiting_for": "Wachten op %1$s…",
  "online_not_available": "%1$s is nu niet beschikbaar. Probeer het later.",
  "online_accepted_battle": "%1$s heeft je battle geaccepteerd! ⚔️",
- "online_go_battle": "Naar de battle"
+ "online_go_battle": "Naar de battle",
+ "battle_asks_title": "Battle-verzoeken",
+ "battle_asks_hint": "Leden mogen mij “Zin in een battle?” sturen"
 }

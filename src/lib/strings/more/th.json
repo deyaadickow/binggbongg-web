@@ -2089,5 +2089,7 @@
  "online_waiting_for": "กำลังรอ %1$s…",
  "online_not_available": "ตอนนี้ %1$s ไม่ว่าง ลองใหม่ภายหลัง",
  "online_accepted_battle": "%1$s ยอมรับแบทเทิลของคุณแล้ว! ⚔️",
- "online_go_battle": "ไปแบทเทิล"
+ "online_go_battle": "ไปแบทเทิล",
+ "battle_asks_title": "คำขอแบทเทิล",
+ "battle_asks_hint": "ให้สมาชิกส่ง “อยากแบทเทิลไหม?” มาหาฉันได้"
 }

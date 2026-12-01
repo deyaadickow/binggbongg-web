@@ -2089,5 +2089,7 @@
  "online_waiting_for": "Väntar på %1$s…",
  "online_not_available": "%1$s är inte tillgänglig just nu. Försök senare.",
  "online_accepted_battle": "%1$s accepterade din battle! ⚔️",
- "online_go_battle": "Till battle"
+ "online_go_battle": "Till battle",
+ "battle_asks_title": "Battle-förfrågningar",
+ "battle_asks_hint": "Låt medlemmar skicka ”Vill du battla?” till mig"
 }

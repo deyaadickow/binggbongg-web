@@ -2088,5 +2088,7 @@
  "online_waiting_for": "Ootan kasutajat %1$s…",
  "online_not_available": "%1$s pole praegu saadaval. Proovi hiljem.",
  "online_accepted_battle": "%1$s võttis su battle'i vastu! ⚔️",
- "online_go_battle": "Battle'isse"
+ "online_go_battle": "Battle'isse",
+ "battle_asks_title": "Lahingukutsed",
+ "battle_asks_hint": "Luba liikmetel saata mulle „Tahad lahingut?“"
 }
