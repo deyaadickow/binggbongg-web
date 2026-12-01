@@ -2677,3 +2677,14 @@ button.online-country { display: flex; align-items: center; justify-content: spa
 .night-pop-btns button { flex: 1; height: 46px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; border: 2px solid var(--gold-bright); }
 .night-pop-ok, .night-pop-join { background: var(--gold-bright); color: #000; }
 .night-pop-ok.ghost { background: #000; color: var(--gold-bright); }
+
+/* Steve, 2026-12-01: "Do You Wanna Start Making Money With Bingg Bongg From Day One?" — the big black-and-gold banner. */
+.d1-back { position: fixed; inset: 0; z-index: 2600; background: rgba(0, 0, 0, .82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.d1-card { width: 100%; max-width: 440px; background: #000; border: 3px solid var(--gold); border-radius: 22px; padding: 26px 22px 18px; text-align: center; box-shadow: 0 0 36px rgba(240, 196, 32, .35); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.d1-logo { width: 92px; height: 92px; border-radius: 50%; }
+.d1-title { color: var(--gold-bright, #F0C420); font-size: 28px; font-weight: 800; line-height: 1.2; text-wrap: balance; animation: d1-glow 1.6s ease-in-out infinite alternate; }
+.d1-sub { color: #fff; font-size: 17px; line-height: 1.45; }
+.d1-yes { width: 100%; padding: 16px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #FFE27A, #F0C420); color: #000; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
+.d1-no { background: transparent; border: 0; color: var(--gold); font: inherit; font-size: 16px; cursor: pointer; padding: 6px 12px; }
+@keyframes d1-glow { from { text-shadow: 0 0 0 rgba(240, 196, 32, 0); } to { text-shadow: 0 0 14px rgba(240, 196, 32, .7); } }
+@media (prefers-reduced-motion: reduce) { .d1-title { animation: none; } }

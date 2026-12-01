@@ -110,6 +110,7 @@ import { SignupNudges } from "./components/SignupNudges";
 import { VerifyEmailModal } from "./components/VerifyEmailModal";
 import { OnlineLinePrompt } from "./components/OnlineLinePrompt";
 import { NightBanner } from "./components/NightBanner";
+import { DayOneMoneyBanner } from "./components/DayOneMoneyBanner";
 import { PodcastEpisodePage, PodcastsPage, StartPodcastPage } from "./pages/PodcastPages";
 import { PodcastPlayerProvider } from "./lib/podcastPlayer";
 import { PodcastMiniBar } from "./components/PodcastBits";
@@ -208,6 +209,8 @@ export default function App() {
         <VerifyEmailModal />
         <OnlineLinePrompt />
         <NightBanner />
+        {/* Steve, 2026-12-01: new members first see "Do You Wanna Start Making Money With Bingg Bongg From Day One?" */}
+        <DayOneMoneyBanner />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/exciting-news" element={<ExcitingNewsPage />} />
