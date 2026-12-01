@@ -286,6 +286,8 @@ export interface Post {
    *  `video` is then "" and must never be played (show the locked card). */
   locked?: PostLock | null;
   /** Set on any episode of a paid video series. */
+  /** Steve, 2026-12-01: the room this video's creator is live in right now, or null. */
+  creator_live_room?: string | null;
   series_info?: { id: number; title: string; episode_no: number; episodes_count: number } | null;
 }
 

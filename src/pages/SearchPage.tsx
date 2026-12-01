@@ -248,7 +248,7 @@ export function SearchPage() {
       </form>
       <button type="button" className="online-country" aria-haspopup="dialog" aria-label={t("online_country_pick")}
         onClick={() => setCountryOpen(true)}>
-        <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : sees ? `🌍 ${t("online_country_all")}` : "🌍"}</span>
+        <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : `🌍 ${t(sees ? "online_country_all" : "online_country_pick")}`}</span>
         <span aria-hidden className="online-drop-caret">▾</span>
       </button>
       {countryOpen && (

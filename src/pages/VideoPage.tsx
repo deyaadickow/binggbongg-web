@@ -332,7 +332,10 @@ export function VideoPage() {
   // Steve, 2026-10-25: "please add what country that video was uploaded from. So country and
   // local time." Under the menu's title: the post's country, then the poster's clock, worked
   // out here from their IANA zone and written in the viewer's own format.
-  const authorLive = item ? liveHosts.find((s) => Number(s.host_user_id) === Number(item.user_id)) ?? null : null;
+  // Steve, 2026-12-01: also the server's creator_live_room on the video itself, so a creator who went live after
+  // this page loaded (or who is a guest in someone's room) gets the blinking LIVE too.
+  const authorLive = item ? (liveHosts.find((s) => Number(s.host_user_id) === Number(item.user_id))
+    ?? (item.creator_live_room ? { room_name: item.creator_live_room } : null)) : null;
   const originLines: string[] = [];
   {
     const shown = item ?? (index >= 0 ? feed[index] : null);
