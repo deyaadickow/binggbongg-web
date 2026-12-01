@@ -2092,5 +2092,6 @@
  "online_accepted_battle": "%1$s přijal(a) tvůj battle! ⚔️",
  "online_go_battle": "Do battlu",
  "battle_asks_title": "Žádosti o bitvu",
- "battle_asks_hint": "Členové mi mohou poslat „Chceš bitvu?“"
+ "battle_asks_hint": "Členové mi mohou poslat „Chceš bitvu?“",
+ "info_all_member": "Všichni členové"
 }

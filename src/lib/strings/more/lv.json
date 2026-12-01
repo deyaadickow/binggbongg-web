@@ -2089,5 +2089,6 @@
  "online_accepted_battle": "%1$s pieņēma tavu battle! ⚔️",
  "online_go_battle": "Uz battle",
  "battle_asks_title": "Cīņas uzaicinājumi",
- "battle_asks_hint": "Ļaut dalībniekiem sūtīt man “Gribi cīnīties?”"
+ "battle_asks_hint": "Ļaut dalībniekiem sūtīt man “Gribi cīnīties?”",
+ "info_all_member": "Visi dalībnieki"
 }

@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s 接受了你的對戰！⚔️",
  "online_go_battle": "開始對戰",
  "battle_asks_title": "對戰邀請",
- "battle_asks_hint": "允許成員向我傳送「要對戰嗎？」"
+ "battle_asks_hint": "允許成員向我傳送「要對戰嗎？」",
+ "info_all_member": "所有成員"
 }

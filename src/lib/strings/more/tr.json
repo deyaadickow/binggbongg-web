@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s battle'ını kabul etti! ⚔️",
  "online_go_battle": "Battle'a git",
  "battle_asks_title": "Düello istekleri",
- "battle_asks_hint": "Üyeler bana “Düello yapalım mı?” gönderebilsin"
+ "battle_asks_hint": "Üyeler bana “Düello yapalım mı?” gönderebilsin",
+ "info_all_member": "Tüm Üyeler"
 }

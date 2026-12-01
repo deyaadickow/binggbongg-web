@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s przyjął twoją bitwę! ⚔️",
  "online_go_battle": "Do bitwy",
  "battle_asks_title": "Zaproszenia do bitwy",
- "battle_asks_hint": "Pozwól członkom wysyłać mi „Chcesz bitwę?”"
+ "battle_asks_hint": "Pozwól członkom wysyłać mi „Chcesz bitwę?”",
+ "info_all_member": "Wszyscy członkowie"
 }

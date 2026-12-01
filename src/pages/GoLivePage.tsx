@@ -46,6 +46,12 @@ function UploadButtons({ onGoLive, busy }: { onGoLive?: () => void; busy?: boole
         <span className="ic-label">📷 {t("upload_photos_2")}</span>
         <span className="ic-star" aria-hidden>★</span>
       </Link>
+      {/* Steve, 2026-12-01: "add a link to this page [Search, all members], under Upload Photos and call it All Member". */}
+      <Link to="/search?show=online" className="ic-btn">
+        <span className="ic-star" aria-hidden>★</span>
+        <span className="ic-label">👥 {t("info_all_member")}</span>
+        <span className="ic-star" aria-hidden>★</span>
+      </Link>
     </div>
   );
 }

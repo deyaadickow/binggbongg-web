@@ -2091,5 +2091,6 @@
  "online_accepted_battle": "%1$s ನಿಮ್ಮ ಬ್ಯಾಟಲ್ ಸ್ವೀಕರಿಸಿದರು! ⚔️",
  "online_go_battle": "ಬ್ಯಾಟಲ್ ಮಾಡಿ",
  "battle_asks_title": "ಬ್ಯಾಟಲ್ ವಿನಂತಿಗಳು",
- "battle_asks_hint": "ಸದಸ್ಯರು ನನಗೆ “ಬ್ಯಾಟಲ್ ಮಾಡುವೆಯಾ?” ಕಳುಹಿಸಲಿ"
+ "battle_asks_hint": "ಸದಸ್ಯರು ನನಗೆ “ಬ್ಯಾಟಲ್ ಮಾಡುವೆಯಾ?” ಕಳುಹಿಸಲಿ",
+ "info_all_member": "ಎಲ್ಲಾ ಸದಸ್ಯರು"
 }

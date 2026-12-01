@@ -2089,5 +2089,6 @@
  "online_accepted_battle": "%1$s aceptou a túa batalla! ⚔️",
  "online_go_battle": "Á batalla",
  "battle_asks_title": "Solicitudes de batalla",
- "battle_asks_hint": "Deixar que os membros me envíen «Queres unha batalla?»"
+ "battle_asks_hint": "Deixar que os membros me envíen «Queres unha batalla?»",
+ "info_all_member": "Todos os membros"
 }

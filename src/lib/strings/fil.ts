@@ -1429,6 +1429,7 @@ export const fil = {
   online_line_battle: "Gusto mo bang mag-battle?",
   battle_asks_title: "Mga battle request",
   battle_asks_hint: "Payagan ang mga miyembro na magpadala sa akin ng “Gusto mo bang mag-battle?”",
+  info_all_member: "Lahat ng Miyembro",
   online_waiting_for: "Hinihintay si %1$s…",
   online_not_available: "Wala pa si %1$s ngayon. Subukan ulit mamaya.",
   online_accepted_battle: "Tinanggap ni %1$s ang battle mo! ⚔️",

@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s је прихватио битку! ⚔️",
  "online_go_battle": "У битку",
  "battle_asks_title": "Позиви на битку",
- "battle_asks_hint": "Дозволи члановима да ми шаљу „Хоћеш битку?“"
+ "battle_asks_hint": "Дозволи члановима да ми шаљу „Хоћеш битку?“",
+ "info_all_member": "Сви чланови"
 }

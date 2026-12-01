@@ -2092,5 +2092,6 @@
  "online_accepted_battle": "%1$s ha accettato la tua battle! ⚔️",
  "online_go_battle": "Vai alla battle",
  "battle_asks_title": "Richieste di sfida",
- "battle_asks_hint": "Lascia che i membri mi inviino «Vuoi una sfida?»"
+ "battle_asks_hint": "Lascia che i membri mi inviino «Vuoi una sfida?»",
+ "info_all_member": "Tutti i membri"
 }

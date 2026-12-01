@@ -2092,5 +2092,6 @@
  "online_accepted_battle": "%1$s прийняв твій батл! ⚔️",
  "online_go_battle": "До батлу",
  "battle_asks_title": "Запрошення на батл",
- "battle_asks_hint": "Учасники можуть надсилати мені «Хочеш батл?»"
+ "battle_asks_hint": "Учасники можуть надсилати мені «Хочеш батл?»",
+ "info_all_member": "Усі учасники"
 }

@@ -2086,5 +2086,6 @@
  "online_accepted_battle": "%1$s elfogadta a battle-t! ⚔️",
  "online_go_battle": "Irány a battle",
  "battle_asks_title": "Csatakérések",
- "battle_asks_hint": "A tagok küldhetik nekem: „Akarsz csatázni?”"
+ "battle_asks_hint": "A tagok küldhetik nekem: „Akarsz csatázni?”",
+ "info_all_member": "Minden tag"
 }

@@ -2092,5 +2092,6 @@
  "online_accepted_battle": "%1$s আপনার ব্যাটল গ্রহণ করেছে! ⚔️",
  "online_go_battle": "ব্যাটলে চলুন",
  "battle_asks_title": "ব্যাটেলের অনুরোধ",
- "battle_asks_hint": "সদস্যরা আমাকে “ব্যাটেল করবে?” পাঠাতে পারবে"
+ "battle_asks_hint": "সদস্যরা আমাকে “ব্যাটেল করবে?” পাঠাতে পারবে",
+ "info_all_member": "সব সদস্য"
 }

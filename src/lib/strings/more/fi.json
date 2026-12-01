@@ -2084,5 +2084,6 @@
  "online_accepted_battle": "%1$s hyväksyi battlesi! ⚔️",
  "online_go_battle": "Battleen",
  "battle_asks_title": "Taistelupyynnöt",
- "battle_asks_hint": "Jäsenet voivat lähettää minulle ”Haluatko taistella?”"
+ "battle_asks_hint": "Jäsenet voivat lähettää minulle ”Haluatko taistella?”",
+ "info_all_member": "Kaikki jäsenet"
 }

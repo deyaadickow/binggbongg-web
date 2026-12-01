@@ -2091,5 +2091,6 @@
  "online_accepted_battle": "%1$s accepterade din battle! ⚔️",
  "online_go_battle": "Till battle",
  "battle_asks_title": "Battle-förfrågningar",
- "battle_asks_hint": "Låt medlemmar skicka ”Vill du battla?” till mig"
+ "battle_asks_hint": "Låt medlemmar skicka ”Vill du battla?” till mig",
+ "info_all_member": "Alla medlemmar"
 }

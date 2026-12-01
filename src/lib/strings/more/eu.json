@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s(e)k zure borroka onartu du! ⚔️",
  "online_go_battle": "Borrokara",
  "battle_asks_title": "Borroka-eskaerak",
- "battle_asks_hint": "Utzi kideei “Borroka nahi duzu?” bidaltzen"
+ "battle_asks_hint": "Utzi kideei “Borroka nahi duzu?” bidaltzen",
+ "info_all_member": "Kide guztiak"
 }

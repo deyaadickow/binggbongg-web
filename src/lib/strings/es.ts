@@ -2088,6 +2088,7 @@ export const es = {
   online_line_battle: "¿Quieres una batalla?",
   battle_asks_title: "Solicitudes de batalla",
   battle_asks_hint: "Permitir que los miembros me envíen «¿Quieres una batalla?»",
+  info_all_member: "Todos los miembros",
   online_waiting_for: "Esperando a %1$s…",
   online_not_available: "%1$s no está disponible ahora. Inténtalo más tarde.",
   online_accepted_battle: "¡%1$s aceptó tu batalla! ⚔️",

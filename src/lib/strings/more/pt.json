@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s aceitou sua batalha! ⚔️",
  "online_go_battle": "Bora batalhar",
  "battle_asks_title": "Pedidos de batalha",
- "battle_asks_hint": "Deixar os membros me enviarem “Quer uma batalha?”"
+ "battle_asks_hint": "Deixar os membros me enviarem “Quer uma batalha?”",
+ "info_all_member": "Todos os membros"
 }

@@ -2091,5 +2091,6 @@
  "online_accepted_battle": "%1$s ยอมรับแบทเทิลของคุณแล้ว! ⚔️",
  "online_go_battle": "ไปแบทเทิล",
  "battle_asks_title": "คำขอแบทเทิล",
- "battle_asks_hint": "ให้สมาชิกส่ง “อยากแบทเทิลไหม?” มาหาฉันได้"
+ "battle_asks_hint": "ให้สมาชิกส่ง “อยากแบทเทิลไหม?” มาหาฉันได้",
+ "info_all_member": "สมาชิกทั้งหมด"
 }

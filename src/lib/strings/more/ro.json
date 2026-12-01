@@ -2088,5 +2088,6 @@
  "online_accepted_battle": "%1$s a acceptat battle-ul! ⚔️",
  "online_go_battle": "La battle",
  "battle_asks_title": "Cereri de luptă",
- "battle_asks_hint": "Lasă membrii să-mi trimită „Vrei o luptă?”"
+ "battle_asks_hint": "Lasă membrii să-mi trimită „Vrei o luptă?”",
+ "info_all_member": "Toți membrii"
 }

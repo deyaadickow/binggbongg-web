@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s ने आपकी बैटल स्वीकार की! ⚔️",
  "online_go_battle": "बैटल करें",
  "battle_asks_title": "बैटल अनुरोध",
- "battle_asks_hint": "सदस्य मुझे “बैटल करोगे?” भेज सकें"
+ "battle_asks_hint": "सदस्य मुझे “बैटल करोगे?” भेज सकें",
+ "info_all_member": "सभी सदस्य"
 }

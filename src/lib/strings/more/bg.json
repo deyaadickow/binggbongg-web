@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s прие битката ти! ⚔️",
  "online_go_battle": "Към битката",
  "battle_asks_title": "Покани за битка",
- "battle_asks_hint": "Нека членовете ми пращат „Искаш ли битка?“"
+ "battle_asks_hint": "Нека членовете ми пращат „Искаш ли битка?“",
+ "info_all_member": "Всички членове"
 }

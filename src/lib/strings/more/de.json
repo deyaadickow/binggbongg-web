@@ -2096,5 +2096,6 @@
  "online_accepted_battle": "%1$s hat dein Battle angenommen! ⚔️",
  "online_go_battle": "Zum Battle",
  "battle_asks_title": "Battle-Anfragen",
- "battle_asks_hint": "Mitglieder dürfen mir „Willst du battlen?“ schicken"
+ "battle_asks_hint": "Mitglieder dürfen mir „Willst du battlen?“ schicken",
+ "info_all_member": "Alle Mitglieder"
 }

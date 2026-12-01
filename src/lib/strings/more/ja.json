@@ -2092,5 +2092,6 @@
  "online_accepted_battle": "%1$sがバトルを受けました！⚔️",
  "online_go_battle": "バトル開始",
  "battle_asks_title": "バトルの誘い",
- "battle_asks_hint": "メンバーから「バトルしない？」を受け取る"
+ "battle_asks_hint": "メンバーから「バトルしない？」を受け取る",
+ "info_all_member": "すべてのメンバー"
 }

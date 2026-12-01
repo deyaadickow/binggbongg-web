@@ -2090,5 +2090,6 @@
  "online_accepted_battle": "%1$s samþykkti battle-ið! ⚔️",
  "online_go_battle": "Í battle",
  "battle_asks_title": "Bardagabeiðnir",
- "battle_asks_hint": "Leyfa meðlimum að senda mér „Viltu bardaga?“"
+ "battle_asks_hint": "Leyfa meðlimum að senda mér „Viltu bardaga?“",
+ "info_all_member": "Allir meðlimir"
 }

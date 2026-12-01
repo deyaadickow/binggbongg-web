@@ -2090,5 +2090,6 @@
  "online_accepted_battle": "%1$s har godtatt battlen din! ⚔️",
  "online_go_battle": "Til battle",
  "battle_asks_title": "Battle-forespørsler",
- "battle_asks_hint": "La medlemmer sende meg «Vil du battle?»"
+ "battle_asks_hint": "La medlemmer sende meg «Vil du battle?»",
+ "info_all_member": "Alle medlemmer"
 }

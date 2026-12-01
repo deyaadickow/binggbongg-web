@@ -2093,5 +2093,6 @@
  "online_accepted_battle": "%1$s đã nhận battle của bạn! ⚔️",
  "online_go_battle": "Vào battle",
  "battle_asks_title": "Lời mời đấu",
- "battle_asks_hint": "Cho phép thành viên gửi tôi “Đấu không?”"
+ "battle_asks_hint": "Cho phép thành viên gửi tôi “Đấu không?”",
+ "info_all_member": "Tất cả thành viên"
 }
