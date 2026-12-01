@@ -2665,3 +2665,15 @@ button.online-country { display: flex; align-items: center; justify-content: spa
 .ol-country-cancel { align-self: center; padding: 8px 34px; border: 1.5px solid var(--gold); border-radius: 999px; background: #000; color: var(--gold); font: inherit; font-weight: 800; cursor: pointer; text-transform: uppercase; }
 .online-note { width: 100%; min-width: 0; resize: vertical; padding: 8px 10px; border: 2px solid var(--gold); border-radius: 10px; background: #000; color: #fff; font: inherit; font-size: 14px; }
 .ol-prompt-stop { justify-self: center; padding: 8px 16px; border: 1.5px solid #c0392b; border-radius: 999px; background: #000; color: #ff8a80; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+/* Bingg Bongg Night popup with OK (Steve, 2026-11-30) */
+.night-pop-backdrop { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.night-pop { width: 100%; max-width: 330px; background: #000; border: 2.5px solid var(--gold); border-radius: 18px; padding: 22px; text-align: center; display: grid; gap: 10px; }
+.night-pop.is-live { border-color: #ff3b3b; box-shadow: 0 0 18px rgba(255, 59, 59, .35); }
+.night-pop-ico { font-size: 40px; line-height: 1; }
+.night-pop-title { font-size: 22px; font-weight: 800; color: var(--gold-bright); }
+.night-pop-text { font-size: 16px; font-weight: 600; color: var(--gold-bright); }
+.night-pop-more { font-size: 15px; font-weight: 800; color: var(--gold); }
+.night-pop-btns { display: flex; gap: 12px; margin-top: 6px; }
+.night-pop-btns button { flex: 1; height: 46px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; border: 2px solid var(--gold-bright); }
+.night-pop-ok, .night-pop-join { background: var(--gold-bright); color: #000; }
+.night-pop-ok.ghost { background: #000; color: var(--gold-bright); }

@@ -15,7 +15,6 @@ import { Loading, Notice, StoreBadges } from "../components/Common";
 import { getFeedSource, setFeed, setFeedSource } from "../lib/feed";
 import { FeedPhotoCard } from "../components/FeedPhotoCard";
 import { PrelaunchBanner } from "../components/PrelaunchBanner";
-import { NightBanner } from "../components/NightBanner";
 import { ReferralOfferPopup } from "../components/ReferralOffer";
 import { HelpFeedCard } from "../components/HelpFeedCard";
 import { PaidAdCard, type FeedVideoAd } from "../components/PaidAdCard";
@@ -231,7 +230,6 @@ export function HomePage() {
       {error && <Notice error>{error}</Notice>}
       {/* Pre-Launch Special (Steve, 2026-11-10) — only while fetchPrelaunch says it is on. */}
       {/* Bingg Bongg Night (Steve, 2026-11-30) — only while the Community switch is on. */}
-      <NightBanner />
       <PrelaunchBanner />
       {/* The $100 referral offer video, once per member (2026-11-11). For You only: never over a live room. */}
       <ReferralOfferPopup />
