@@ -243,21 +243,6 @@ export function SearchPage() {
           onChange={(e) => onType(e.target.value)} style={{ minWidth: 0 }} />
         <button className="btn" type="submit">{t("search")}</button>
       </form>
-      <div className="tabs fnd-search-tabs" role="tablist">
-        {tabs.map((x) => (
-          <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} className={tab === x.key ? "active" : ""} onClick={() => setTab(x.key)}>{x.label}</button>
-        ))}
-      </div>
-      <div className="online-live-row">
-        {(["online", "live"] as const).map((k) => (
-          <button key={k} type="button" className={"online-live-btn" + (tab === "online" && show === k ? " active" : "")}
-            onClick={() => { setShow(k); setOnline(null); setTab("online"); }}>
-            <span className="online-live-dot" style={{ background: k === "live" ? "#FF2D2D" : "#2ECC40" }} />
-            {k === "live" ? t("online_live") : t("online_dot")}
-            {(k === "live" ? counts.live : counts.all) ? <span className="online-live-n">{k === "live" ? counts.live : counts.all}</span> : null}
-          </button>
-        ))}
-      </div>
       <button type="button" className="online-country" aria-haspopup="dialog" aria-label={t("online_country_pick")}
         onClick={() => setCountryOpen(true)}>
         <span>{country ? `${countries.find((c) => c.name === country)?.flag ?? ""} ${country}`.trim() : `🌍 ${t("online_country_all")}`}</span>
@@ -281,12 +266,28 @@ export function SearchPage() {
           </div>
         </div>
       )}
+      <div className="tabs fnd-search-tabs" role="tablist">
+        {tabs.map((x) => (
+          <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} className={tab === x.key ? "active" : ""} onClick={() => setTab(x.key)}>{x.label}</button>
+        ))}
+      </div>
       <div className="tabs search-uniform" style={{ marginBottom: 14 }}>
         {(["all", "friends", "following", "followers"] as const).map((s) => (
           <button key={s} className={tab === "online" && scope === s ? "active" : ""}
             onClick={() => { setScope(s); setOnline(null); setTab("online"); }}>
             {(counts[s] ?? 0) > 0 && <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#2ECC40", border: "1.5px solid #000", marginRight: 5, verticalAlign: "middle" }} />}
             {t(s === "all" ? "online_all_members" : s === "friends" ? "online_friends" : s === "following" ? "online_following" : "online_followers")}
+          </button>
+        ))}
+      </div>
+      {/* Steve, 2026-12-01: order = search, country, tabs, member filters, then Online / Live (bigger, bigger numbers) */}
+      <div className="online-live-row">
+        {(["online", "live"] as const).map((k) => (
+          <button key={k} type="button" className={"online-live-btn" + (tab === "online" && show === k ? " active" : "")}
+            onClick={() => { setShow(k); setOnline(null); setTab("online"); }}>
+            <span className="online-live-dot" style={{ background: k === "live" ? "#FF2D2D" : "#2ECC40" }} />
+            {k === "live" ? t("online_live") : t("online_dot")}
+            {(k === "live" ? counts.live : counts.all) ? <span className="online-live-n">{k === "live" ? counts.live : counts.all}</span> : null}
           </button>
         ))}
       </div>
